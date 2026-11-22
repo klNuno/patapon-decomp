@@ -1,10 +1,18 @@
 # Open questions
 
-Questions about how the three games work that the community has not settled and that the code can answer. A checked box is answered in the findings once the code is read. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md).
+[Back to the README](../README.md) · [Discoveries](discoveries.md) · [What the community already knows](community-knowledge.md)
+
+Questions about how the three games work that the community has not settled and that the code can answer. A box is checked once the code has answered it, with the answer in [Discoveries](discoveries.md). What the community already believes, with sources, is in [What the community already knows](community-knowledge.md).
+
+| Game | Questions | Answered |
+|---|---|---|
+| [Patapon 1](#patapon-1) | 1 to 9, 24 | 0 of 10 |
+| [Patapon 2](#patapon-2) | 10 to 15 | 0 of 6 |
+| [Patapon 3](#patapon-3) | 16 to 23 | 0 of 8 |
 
 ## Patapon 1
 
-- [ ] 1. The debug menu exists in every version, demos included, but nothing reaches it: is there a dead check (a button sequence, a build flag, a save flag) that once opened it, and does the code still hold both the English and Japanese menus?
+- [ ] 1. The debug menu exists in every version, demos included, but nothing reaches it: is there a dead check (a button sequence, a build flag, a save flag) that once opened it, and does the code still hold both the English and Japanese menus? Lead: [a test-scene menu in every build](discoveries.md#a-test-scene-menu-in-every-build).
 - [ ] 2. Is the mining minigame really gone from the executable, as TCRF says, or does a code path still load `cln325`?
 - [ ] 3. The "retry" texture beside "Mission Completed" and "Mission Failed": does any code index that part of the sheet, or was retry cut before code existed?
 - [ ] 4. Why does Meden's rescue-mission line never play: no trigger, a wrong sound id, or a removed event?
@@ -34,3 +42,5 @@ Questions about how the three games work that the community has not settled and 
 - [ ] 21. Which developer names give special hairstyles: the full list from the code, and is the comparison exact or by prefix?
 - [ ] 22. The invisible unused classes (DUMMY, Hatapon, Dekapon, Megapon, Mahopon, Chakapon): imported tables from Patapon 1 and 2 only, or code paths left for them?
 - [ ] 23. How much of Patapon 1 and 2 code, not only data ("Labo", "Labo2"), still ships inside Patapon 3?
+
+[Back to the README](../README.md)
