@@ -1,5 +1,5 @@
-typedef int s32;
+typedef unsigned int u32;
 
-s32 func_0887AFCC(void) {
+u32 func_0887AFCC(void *arg0) {
     return 0x012C0000;
 }

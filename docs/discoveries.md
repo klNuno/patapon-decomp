@@ -22,6 +22,10 @@ Cut and leftover content
 
 Developer leftovers
 - 🆕 [Twelve developer test scenes in every build](#-twelve-developer-test-scenes-in-every-build): from Sound Test to Model Test, registered by the trial and retail executables, with no known way in yet.
+- 🆕 [Window Test checks alignment when stepping back through colors](#-window-test-checks-alignment-when-stepping-back-through-colors). With left alignment, stepping back on the last row always selects the fifth color.
+
+Rhythm
+- 🆕 [The clock counts at most one half beat per update](#-the-clock-counts-at-most-one-half-beat-per-update). When a whole beat arrives at once, the second half waits for the next update.
 
 Deployment
 - 🆕 [Your army can be ready with an empty slot](#-your-army-can-be-ready-with-an-empty-slot). The hint depends on how many units remain in reserve and whether all three slots are full.
@@ -148,9 +152,100 @@ The trial and retail executables register the twelve scenes:
 `func_0886C018` adds each one with a pair of functions (a name getter such as `func_0886D32C` for "Sound Test", and a factory) through `func_0886ECC8`. It sits in slot 10 of the vtable `D_08A44EC4`, the vtable of the object that `func_089B4814` builds at boot (constructor `func_0886AD10`). The loading groups next to it include `LoadingGroup_Test`.
 
 - Proof: `func_0886C018`, `func_0886ECC8`, `func_0886D32C`, `D_08A44EC4`, `func_089B4814`, `func_0886AD10`.
-- Not checked: what calls that vtable slot, whether retail can reach it, and what each test scene does.
+- The [Window Test controls](#-window-test-checks-alignment-when-stepping-back-through-colors) are described below. What calls the registration slot and whether players can reach these scenes remain open.
 - Question: [1](mysteries.md#patapon-1).
 - Before us: players know a debug menu present in every Patapon 1 version, opened through a cheat, whose items are minigames, miracles, songs, money, items, units and jumps to a mission, the ending or the title (efonte/patapon-re, Patapedia); none of the sources lists these twelve test scenes, and whether the two are linked is question 1.
+
+</details>
+
+### 🆕 Window Test checks alignment when stepping back through colors
+
+The developers' Window Test has two rows of five colors. Imagine starting on the third color and stepping back once. The first row goes to the second color. On the last row, the same step jumps to the fifth color if the text is left aligned. With any other alignment, stepping back from the first color goes outside the list.
+
+📖 We ran the European executable's input instructions with synthetic settings. We have yet to enter this scene or see how it draws an invalid choice. [Question 29](mysteries.md#patapon-1) covers what happens next.
+
+<details><summary>Technical details</summary>
+
+[Scene registration](../src/f/func_0886C018.cpp) pairs the [name at `0x089F8FD8`](../src/f/func_0886CF74.c) with a [factory](../src/f/func_0886CF80.cpp) in slot 6. The [constructor](../src/f/func_088D3730.c) installs the table at `0x08A461DC`. Its words at `0x08A461F0` and `0x08A461F8` point to the [update](../src/f/func_088D3B48.cpp) and [drawing code](../src/f/func_088D3FEC.cpp). The constructor starts in file selection. The [loader](../src/f/func_088D3938.c) can clear the flag at `+0x1510` to show the settings.
+
+The drawing code uses `+0x1F7C` to pick one of four alignment names at `0x089FBA5C`. The two color indices at `+0x1F80` and `+0x1F84` both address the five names at `0x089FBA88`. All indices start at zero. These are the results of a single backward step on the last row, with indices counted from zero.
+
+| Alignment index | Start at 2 | Start at 0 |
+|---|---:|---:|
+| 0 (left) | 4 | 4 |
+| 1, 2 or 3 | 1 | `0xFFFFFFFF` |
+
+At `0x088D3F34` the first row checks its own index before wrapping. At `0x088D3F94` the last row loads **alignment** instead. When it is zero, the branch at `0x088D3F98` loads 4 in its delay slot and stores it at `0x088D3FB0`. Otherwise the code at `0x088D3FA0` through `0x088D3FAC` subtracts one from the last color index without checking for zero.
+
+To repeat the 80 cases in a MIPS debugger, map the European code at its linked addresses. Set `s1` to a zeroed scene buffer of `0x1F90` bytes and `sp` to a writable stack. Start at `0x088D3D3C` and stop before `0x088D3FB4`. For each run, set the row at `s1+0x1F78` to 3 or 4, alignment to 0 through 3 and both color indices to the same value from 0 through 4. Write just `0x20` or `0x80` to `sp+0x28` for the [input check](../src/f/func_0887ED98.c). Use 32-bit words. Both rows wrap forward from 4 to 0 with `0x20`. With `0x80` only row 3 wraps back from 0 to 4 for every alignment. The unselected row always stays put.
+
+After `make check`, inspect the branch and the two function pointers from the repository root.
+
+```sh
+elf=build/UCES-00995/boot.elf
+dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x088d3d3c --stop-address=0x088d3fb4 "$elf"
+"$dump" -s --start-address=0x08a461f0 --stop-address=0x08a461fc "$elf"
+```
+
+</details>
+
+## Rhythm
+
+### 🆕 The clock counts at most one half beat per update
+
+If a whole beat passes between two calls to the rhythm clock, the first call signals only a half beat. The next call can signal the full beat even if no more time passes. The clock keeps the extra time.
+
+📖 We ran the European clock instructions with invented timing inputs. We do not know whether a mission ever supplies such a long interval or whether it would affect drum timing. See [question 30](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [caller](../src/f/func_08956414.cpp) passes its third argument to the [clock update](../src/f/func_0887AA78.c) at `0x08956594`. The [position reader](../src/f/func_0887ADC8.c) divides the count at `+0x14` by two and adds the fraction of a beat in the phase at `+0x0C`. This is why we call each step a half beat. The threshold is half the [beat length](../src/f/func_0887AFCC.c), or 9,830,400 phase units. Eight steps make one bar, twice the [beat count](../src/f/func_0887AEC0.c).
+
+At `0x0887AD10` the update compares the phase with that threshold. It subtracts the threshold once at `0x0887AD24`, sets the half-beat flag at `0x0887AD2C` and stores the new count at `0x0887AD3C`. Even counts set the beat flag at `0x0887AD4C`. Multiples of eight set the bar flag at `0x0887AD8C`. There is no loop back to the comparison.
+
+Start with a zeroed clock, set the words at `+0x24` and `+0x28` to 120 and call the [scale calculation](../src/f/func_0887B2F8.c). This gives `4096 × 120 / 60 = 8192` at `+0x1C`. At that scale, 2,400 ticks add exactly one beat. The measured flags at `+0x30`, `+0x2E` and `+0x2D` were as follows.
+
+| Ticks supplied | Half beats counted | Phase left | Half beat | Beat | Bar |
+|---:|---:|---:|---:|---:|---:|
+| 2,400 | 1 | 9,830,400 | 1 | 0 | 0 |
+| 0 | 2 | 0 | 1 | 1 | 0 |
+| 0 | 2 | 0 | 0 | 0 | 0 |
+
+With a fresh clock and 60 calls of 160 ticks each, the half beats fell on calls 8, 15, 23, 30, 38, 45, 53 and 60. Every second one signaled a beat. Only call 60 signaled a bar.
+
+To repeat both checks on the matching C, run this from the repository root with a C99 compiler. The test sets the scale directly.
+
+```sh
+set -eu
+tmp=$(mktemp -d ./clock.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+cc -std=c99 -Iinclude -I. -x c - src/f/func_0887AFCC.c src/f/func_0887AEC0.c -o "$tmp/check" <<'C'
+#include <assert.h>
+#include "src/f/func_0887AA78.c"
+int main(void) {
+    Clock grouped = {0}, regular = {0};
+    grouped.scale = regular.scale = 8192.0f;
+    func_0887AA78(&grouped, 2400);
+    assert(grouped.halfBeats == 1 && grouped.phase == 9830400);
+    assert(grouped.halfBeatPulse && !grouped.beatPulse && !grouped.barPulse);
+    func_0887AA78(&grouped, 0);
+    assert(grouped.halfBeats == 2 && grouped.phase == 0);
+    assert(grouped.halfBeatPulse && grouped.beatPulse && !grouped.barPulse);
+    func_0887AA78(&grouped, 0);
+    assert(grouped.halfBeats == 2 && grouped.phase == 0);
+    assert(!grouped.halfBeatPulse && !grouped.beatPulse && !grouped.barPulse);
+    for (int i = 1; i <= 60; ++i) {
+        func_0887AA78(&regular, 160);
+        assert(regular.halfBeatPulse == (i % 15 == 8 || i % 15 == 0));
+        assert(regular.beatPulse == (i % 15 == 0));
+        assert(regular.barPulse == (i == 60));
+    }
+    assert(regular.halfBeats == 8 && regular.bars == 1 && regular.phase == 0);
+}
+C
+"$tmp/check"
+```
 
 </details>
 

@@ -29,7 +29,7 @@ u32 func_08945918(void *);
 void func_08945E64(S_089B22B0 *);
 void func_08945EC4(S_089B22B0 *, s32);
 void func_08946084(S_089B22B0 *);
-void func_08947BA8(S_089B22B0 *, u32);
+u8 *func_08947BA8(void *, s32);
 void func_089B131C(s32, u32);
 void func_089B16EC(void *);
 

@@ -68,7 +68,7 @@ s32 func_0887744C(G_089B8604 *, char *, s32);
 u32 func_0885AB08(s32, s32);
 R_089B8604 *func_0885AB7C(s32, s32, u32);
 s32 func_08998D18(s32);
-void func_08947BA8(s32, s32);
+u8 *func_08947BA8(void *, s32);
 
 void func_089B8604(A_089B8604 *arg0, B_089B8604 *arg1) {
     s32 *p;
@@ -97,7 +97,7 @@ void func_089B8604(A_089B8604 *arg0, B_089B8604 *arg1) {
     for (i = 0; i < n; i++) {
         e = func_0885AB7C(h, 0, i);
         id = e->unk_24;
-        func_08947BA8(func_08998D18(arg0->unk_1064), id);
+        func_08947BA8((void *)func_08998D18(arg0->unk_1064), id);
         if (t->unk_04[id].unk_00 > 0) {
             v = e->unk_24;
             q = arg1->unk_404.unk_00 + arg1->unk_404.unk_04;

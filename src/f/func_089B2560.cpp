@@ -23,7 +23,7 @@ s32 func_088586E8(void);
 s32 func_089B53D8(s32);
 void func_08878864(s32, s32, s32, f32, f32, f32);
 s32 func_0887EDA8(s32, s32);
-extern s32 func_089B22B0(s32);
+extern void func_089B22B0(s32);
 struct T089B3450;
 void func_089B3450(T089B3450 *arg0, s32 arg1, s32 arg2);
 s32 func_089B3748(T *);

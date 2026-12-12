@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_089B22B0(s32);
+extern void func_089B22B0(s32);
 extern s32 func_089B23BC(s32, s32);
 extern void func_089B170C(s32, s32);
 

@@ -1,7 +1,7 @@
-typedef int s32;
+#include "common.h"
 
-extern void func_08945908(char *, s32);
+s32 func_08945908(s32 *, s32);
 
-void func_08947BA8(char *arg0, s32 arg1) {
-    func_08945908(arg0 + 0x4, arg1);
+u8 *func_08947BA8(void *arg0, s32 arg1) {
+    return (u8 *)func_08945908((s32 *)((u8 *)arg0 + 4), arg1);
 }

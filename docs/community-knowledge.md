@@ -41,6 +41,14 @@ The sources above leave open whether the [colony messages](#colony-and-deploymen
 
 The two starting items have their own counters. In [a simulation of the European commands](discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts), clearing the roster after adding a fourth member left both counts at four. We chose the command sequence. The sources above give no example of it in play. [Question 28](mysteries.md#patapon-1) asks whether a player can use those extra copies.
 
+### Window Test
+
+The debug menu reports above give us no way to enter Window Test. We traced the [two color controls](discoveries.md#-window-test-checks-alignment-when-stepping-back-through-colors) from the European scene table to its input handler. The last row can select an index outside the five choices. [Question 29](mysteries.md#patapon-1) asks what the scene would display.
+
+### Rhythm clock
+
+The sources above do not describe how the game handles several half beats in one update. Our [clock test](discoveries.md#-the-clock-counts-at-most-one-half-beat-per-update) uses the European executable and synthetic intervals. Whether the delay can affect a player's timing remains [question 30](mysteries.md#patapon-1).
+
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).
