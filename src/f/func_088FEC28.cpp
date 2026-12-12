@@ -55,7 +55,8 @@ void func_08852EDC(void *, s32);
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
 s32 func_088C6454(u8 *);
-void func_088E3714(s32, s32, s32);
+struct S_088E3B20;
+void func_088E3714(struct S_088E3B20 *, s32, s32);
 void func_088E44CC(Obj_088FEC28 *, s32, s32);
 void func_088E478C(B_088FEC28 *, s32);
 
@@ -80,7 +81,7 @@ void func_088FEC28(Arg_088FEC28 *arg0, void *arg1) {
         b = func_0885356C(arg1, 1, 1, 4);
         c = (f32 *)func_0885356C(arg1, 2, 1, 4);
         d = (f32 *)func_0885356C(arg1, 3, 1, 4);
-        func_088E3714(h, *a, *b);
+        func_088E3714((S_088E3B20 *)h, *a, *b);
         func_088E44CC(&o, h, *a);
         x1 = *d;
         x0 = *c;

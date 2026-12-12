@@ -95,7 +95,7 @@ struct S_088E3B20 {
     SP_088E2D3C *unk_218;
     u8 pad_21C[0x20C];
     SP_088E2D3C *unk_428;
-    u8 pad_42C[4];
+    u32 unk_42C;
     s32 unk_430;
     s32 unk_434;
     u32 unk_438;

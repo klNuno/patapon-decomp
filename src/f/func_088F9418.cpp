@@ -1,4 +1,4 @@
-#include "common.h"
+#include "list_088E272C.h"
 
 extern "C" {
 
@@ -31,22 +31,17 @@ public:
     s32 unk_5EC;
 };
 
-typedef struct {
-    u8 pad_00[0x68];
-    s32 unk_68;
-} A_088F9418;
-
-void func_088E4894(D_088F9418 *, s32, A_088F9418 *);
+void *func_088E4894(void *, void *, A_088F9418 *, s32, s32);
 void func_0890A09C(void *, D_088F9418 *);
 extern u8 D_08A46744[];
 
 struct T {};
-static inline void func_088F9418_1(D_088F9418 *arg0, s32 arg1, A_088F9418 *arg2, const T &) {
-    func_088E4894(arg0, arg1, arg2);
+static inline void func_088F9418_1(D_088F9418 *arg0, void *arg1, A_088F9418 *arg2, s32 arg3, s32 arg4, const T &) {
+    func_088E4894(arg0, arg1, arg2, arg3, arg4);
 }
 
-D_088F9418 *func_088F9418(D_088F9418 *arg0, s32 arg1, A_088F9418 *arg2) {
-    func_088F9418_1(arg0, arg1, arg2, T());
+D_088F9418 *func_088F9418(D_088F9418 *arg0, void *arg1, A_088F9418 *arg2, s32 arg3, s32 arg4) {
+    func_088F9418_1(arg0, arg1, arg2, arg3, arg4, T());
     *(void **)&arg0->pad_00[0x28] = D_08A46744;
     arg0->unk_3E0 = -1;
     func_0890A09C(arg0->unk_3F0, arg0);

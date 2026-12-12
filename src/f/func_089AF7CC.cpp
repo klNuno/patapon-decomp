@@ -27,7 +27,8 @@ s32 func_089B53D8(s32);
 s8 *func_089B135C(s32);
 extern s32 func_089B3620(s32, s32);
 void func_08878864(s32, s32, s32, f32, f32, f32);
-void func_089B05D0(s32, s32);
+struct O_089B05D0;
+void func_089B05D0(O_089B05D0 *, s32);
 s32 func_089B0958(s32);
 
 void func_089AF7CC(S *arg0, s32 arg1) {
@@ -40,7 +41,7 @@ void func_089AF7CC(S *arg0, s32 arg1) {
         *func_089B135C(((A *)((u8 *)temp2 + arg1 * sizeof(A)))->unk_08) > 0) {
         func_08878864(func_089B53D8(func_088586E8()), 0, 2, 1.0f, 0.0f, 0.0f);
         temp3 = func_089B3620((s32)arg0, 6);
-        func_089B05D0(temp3, func_089B1314(((A *)((u8 *)temp2 + arg1 * sizeof(A)))->unk_08));
+        func_089B05D0((O_089B05D0 *)temp3, func_089B1314(((A *)((u8 *)temp2 + arg1 * sizeof(A)))->unk_08));
         temp4 = func_089B135C(((A *)((u8 *)temp2 + arg1 * sizeof(A)))->unk_08);
         --*temp4;
         if ((u8)func_089B0958(temp3) == 1) {
