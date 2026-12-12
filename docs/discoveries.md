@@ -27,6 +27,10 @@ Developer leftovers
 
 Rhythm
 - 🆕 [The clock counts at most one half beat per update](#-the-clock-counts-at-most-one-half-beat-per-update). When a whole beat arrives at once, the second half waits for the next update.
+- 🆕 [The beat pulse can turn a 3 into a 4](#-the-beat-pulse-can-turn-a-3-into-a-4). With the clock in the same position, the timing check gave 4 on the beat update and 3 on the next one.
+
+Disc access
+- 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
 
 Deployment
 - 🆕 [Your army can be ready with an empty slot](#-your-army-can-be-ready-with-an-empty-slot). The hint depends on how many units remain in reserve and whether all three slots are full.
@@ -307,6 +311,142 @@ int main(void) {
         assert(regular.barPulse == (i == 60));
     }
     assert(regular.halfBeats == 8 && regular.bars == 1 && regular.phase == 0);
+}
+C
+"$tmp/check"
+```
+
+</details>
+
+### 🆕 The beat pulse can turn a 3 into a 4
+
+A drum hit just after the beat could still get the highest timing grade. On the update that marked the beat, the clock had already advanced another sixteenth of a beat. The timing check treated the hit as exactly on time. On the next update, with no more time added, the grade fell from 4 to 3.
+
+📖 We tested the European code with synthetic timing. We do not know whether a mission samples input on both updates or which grade the player would see. See [question 38](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [clock](../src/f/func_0887AA78.c) sets its beat pulse at `0x0887AD4C`. The [distance calculation](../src/f/func_0887B188.c) measures time in half beats. On an even half-beat count it divides the phase by 9,830,400. On an odd count it takes the distance back from 1. It clamps the result to the range 0 to 1. The store at `0x0887B284` reports which half of the beat the clock is in. The test at `0x0887B28C` makes the distance zero whenever the pulse at `+0x2E` is set. The stored half stays the same.
+
+At `0x088797A4` one path through `func_08879618` calls that reader. At `0x088797B0` it moves the result to the floating-point argument of the [grading function](../src/f/func_0894BBE8.cpp) called at `0x088797B4`. The other path at `0x08879794` uses a [different reader](../src/f/func_0887B0A8.c) that checks the half-beat pulse. The grader squares `1 - distance` and takes the highest threshold it reaches. The four thresholds for grades 1 through 4 at `0x08A04168` through `0x08A04174` are 0, 0.5, 0.72 and 0.9, stored as single-precision floats.
+
+| Update | Half beats | Phase left | Beat pulse | Distance | Squared value | Grade |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15 calls of 170 ticks | 2 | 1,228,800 | 1 | 0 | 1 | 4 |
+| One more call of 0 ticks | 2 | 1,228,800 | 0 | 0.125 | 0.765625 | 3 |
+
+The [record builder](../src/f/func_08952350.c) calls `func_08879618` at `0x089523FC`. Can it erase this grade? The stores at `0x08952430` and `0x08952434` clear the grade and a second value only when the list is empty, the word at `+0x08` is 1 and the word at `+0x18` is odd. The branch at `0x08879788` takes the beat path when `+0x08` differs from 1, so that path skips both stores.
+
+We also traced the original instructions from `0x08952350` with an empty list, the byte at `0x08ADA270` clear and the last three arguments set to 1, 4 and 2. We repeated the test with 5 in place of 4. In both runs the word at `+0x08` was 2 and the grade at `+0x04` reached the [callback dispatcher](../src/f/func_088A3BA0.cpp) at `0x08952488` unchanged. We simulated the settings lookup and stopped following the grade at the dispatcher.
+
+To repeat the calculation from the repository root, use a C++11 compiler. The test copies the three fields the reader uses and supplies a dummy scale of 80 for the separate output at `+0x10`. The clamp constants come from `0x089F96E0` and `0x089F96EC` through `0x089F96F8`. The first element of `D_08A04160` is unused. The last column printed is the grade.
+
+```sh
+set -eu
+tmp=$(mktemp -d ./beat.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+c++ -std=c++11 -Iinclude -I. -x c++ - -o "$tmp/check" <<'CPP'
+#include <cassert>
+#include <cstdio>
+#include "src/f/func_0887AA78.c"
+#include "src/f/func_0887AFCC.c"
+#include "src/f/func_0887AEC0.c"
+#include "src/f/func_0887B188.c"
+#include "src/f/func_0894BBE8.cpp"
+
+s32 D_089F96E0[] = {0};
+f32 D_089F96EC[] = {1}, D_089F96F0[] = {1};
+f32 D_089F96F4[] = {1}, D_089F96F8[] = {0};
+const f32 D_08A04160[] = {0, -1}, D_08A04168[] = {0, .5f};
+const f32 D_08A04170[] = {.72f}, D_08A04174[] = {.9f};
+S0 *func_08958DE0(void *) {
+    static S0 settings = {};
+    settings.unk_30 = 80;
+    return &settings;
+}
+int main() {
+    Clock c = {};
+    c.scale = 8192;
+    for (int i = 0; i < 15; ++i) func_0887AA78(&c, 170);
+    for (int i = 0; i < 2; ++i) {
+        BeatClock b = {};
+        b.phase = c.phase;
+        b.halfBeats = c.halfBeats;
+        b.beatPulse = c.beatPulse;
+        float d = func_0887B188(&b, NULL);
+        S1 context = {};
+        S2 result = {};
+        func_0894BBE8(&context, d, &result);
+        std::printf("%u %u %u %.3f %d\n", c.halfBeats, c.phase,
+                    unsigned(c.beatPulse), d, result.grade);
+        assert(c.halfBeats == 2 && c.phase == 1228800);
+        assert(c.beatPulse == 1 - i && d == i * .125f && result.grade == 4 - i);
+        func_0887AA78(&c, 0);
+    }
+}
+CPP
+"$tmp/check"
+```
+
+</details>
+
+## Disc access
+
+### 🆕 A one-second disc wait can repeat
+
+If the PSP cannot read the disc yet, a second can pass and the game can keep waiting. One path waits for the disc before activation, then waits for the drive to become readable. Each wait has its own one-second timeout. Neither loop counts how many times it has tried.
+
+📖 We traced the European code with simulated drive replies. We have no measurements from a PSP and have not seen what appears on screen while the game waits. See [question 39](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [drive routine](../src/f/func_08863980.c) returns 0 immediately when the byte at `+0x3D` is set. With that byte clear, it returns 1 without touching the drive if the index at `+0x49B48` is negative or the selected entry's word at `+0x30` differs from 1. The table pointer is at `+0xDC` and the stride is 360 bytes.
+
+| Call in UCES-00995 | Action | What repeats |
+| --- | --- | --- |
+| `0x088639FC` | Check for a disc | A zero result leads to the first wait. |
+| `0x08863A14` | Wait for mask 2, timeout 1,000,000 microseconds | Any nonzero result branches back at `0x08863A1C`. |
+| `0x08863A2C` | Activate the drive | A negative result returns to the caller immediately. |
+| `0x08863A50` | Wait for mask 32, timeout 1,000,000 microseconds | Any nonzero result branches back at `0x08863A58`. |
+
+The [import names](../config/UCES-00995/symbol_addrs.boot.txt) identify the two waits as `sceUmdWaitDriveStatCB`. The second loop can only exit with zero, so the extra test at `0x08863A60` skips the instruction that would request another activation. The store at `0x08863A78` marks the drive active.
+
+After a negative activation result, the [file size lookup](../src/f/func_08861E28.c) requests a 10 ms delay at `0x08861EE4` and tries again at `0x08861EEC` before opening the file at `0x08861F04`. The [other caller](../src/f/func_08861770.c) leaves its flag at `+0x34` clear after a failed attempt at `0x088617A4`. If the flag stays clear it returns 40,000. Its [thread loop](../src/f/func_08860A78.c) passes that value to the delay call at `0x08860AC8`, requesting 40 ms. These are requested intervals. Callbacks and scheduling can change elapsed time.
+
+To reproduce the drive routine from the repository root with a C99 compiler, make each wait fail once before succeeding. Make activation fail once too. The first attempt prints two waits for 2 and one activation. The second prints the same three lines followed by two waits for 32. The final call skips the drive. The test uses no PSP services.
+
+```sh
+set -eu
+tmp=$(mktemp -d ./drive.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+cc -std=c99 -Iinclude -I. -x c - -o "$tmp/check" <<'C'
+#include <assert.h>
+#include <stdio.h>
+#include "src/f/func_08863980.c"
+
+char D_089F8AC0[] = "dummy";
+static int waits, attempts;
+s32 sceUmdCheckMedium(void) { return 0; }
+s32 sceUmdWaitDriveStatCB(s32 mask, u32 timeout) {
+    assert(timeout == 1000000 && waits < 6);
+    assert(mask == (attempts == 2 ? 0x20 : 2));
+    printf("wait %d\n", mask);
+    return ++waits % 2 ? -1 : 0;
+}
+s32 sceUmdActivate(s32 mode, const char *path) {
+    assert(mode == 1 && path == D_089F8AC0);
+    printf("activate\n");
+    return ++attempts == 1 ? -7 : 0;
+}
+int main(void) {
+    static State s;
+    Entry entry = {0};
+    s.unk_DC = &entry;
+    assert(func_08863980(&s) == 1 && !waits && !attempts);
+    entry.unk_30 = 1;
+    assert(func_08863980(&s) == -7 && !s.activated && waits == 2);
+    assert(func_08863980(&s) == 0 && s.activated && waits == 6);
+    assert(func_08863980(&s) == 0 && attempts == 2 && waits == 6);
 }
 C
 "$tmp/check"

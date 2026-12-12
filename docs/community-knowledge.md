@@ -65,6 +65,12 @@ The debug menu reports above give us no way to enter Window Test. We traced the 
 
 The sources above do not describe how the game handles several half beats in one update. Our [clock test](discoveries.md#-the-clock-counts-at-most-one-half-beat-per-update) uses the European executable and synthetic intervals. Whether the delay can affect a player's timing remains [question 30](mysteries.md#patapon-1).
 
+In our European clock test, the [beat pulse](discoveries.md#-the-beat-pulse-can-turn-a-3-into-a-4) gave the highest internal grade even with time left over on the clock. The sources above do not tie that grade to player feedback. [Question 38](mysteries.md#patapon-1) asks whether a drum hit can keep the higher grade.
+
+### Disc access
+
+The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.
+
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).

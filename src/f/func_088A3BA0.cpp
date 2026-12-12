@@ -7,7 +7,7 @@ public:
     virtual void unk_08();
     virtual void unk_0C();
     virtual void unk_10();
-    virtual void unk_14(s32);
+    virtual void unk_14(void *);
 };
 
 class Obj_088A3BA0 {
@@ -17,7 +17,7 @@ public:
     s32 unk_18;
 };
 
-void func_088A3BA0(Obj_088A3BA0 *arg0, s32 arg1) {
+void func_088A3BA0(Obj_088A3BA0 *arg0, void *arg1) {
     Elem_088A3BA0 **temp;
     Elem_088A3BA0 ***data;
     s32 *size;
