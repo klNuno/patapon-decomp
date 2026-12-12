@@ -16,13 +16,16 @@ typedef struct {
     s32 unk_10;
 } T;
 
+struct S_0892BFA4;
+struct Object_0892BFA4;
+
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
 void func_08853894(void *, u8 *);
 s32 func_0892AB90(s32, s32);
 s32 func_0892A498(s32, s32, V *, W *, s32, s32, f32);
 void func_0892BF8C(s32, s32, s32);
-void func_0892BFA4(s32, s32, u8 *);
+void func_0892BFA4(struct S_0892BFA4 *, struct Object_0892BFA4 *, u8 *);
 
 void func_0892F8E4(T *arg0, void *arg1) {
     u8 temp[0x20];
@@ -48,7 +51,7 @@ void func_0892F8E4(T *arg0, void *arg1) {
     y = func_0892A498(arg0->unk_10, *b, &v, &w, -1, 0, 0.0f);
     if (y != 0) {
         func_0892BF8C(y, *c, *d == 1);
-        func_0892BFA4(x, y, temp);
+        func_0892BFA4((struct S_0892BFA4 *)x, (struct Object_0892BFA4 *)y, temp);
     }
     func_08852F00(arg1, 0);
 }

@@ -29,8 +29,8 @@ void *func_0886095C(void);
 void func_08861924(void *, void *, s32);
 void *func_088619B0(void *, s32);
 void *func_08861E28(void *, void *, s32);
-void func_0886207C(void *, void *, s32);
-void *func_088623D4(void *, s32, void *, s32, s32, void *);
+void func_0886207C(void *, s32, s32);
+s32 func_088623D4(void *, s32, void *, s32, s32, void *);
 u8 *func_088860C0(void *);
 void func_088860C8(void *);
 void *func_088860D0(void *);
@@ -44,7 +44,7 @@ void func_088AC44C(Obj_088AC44C *arg0) {
     Str_088AC44C a;
     Str_088AC44C b;
     Str_088AC44C c;
-    void *t;
+    s32 t;
     s32 x;
 
     arg0->unk_2A4 = 1;

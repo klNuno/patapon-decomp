@@ -18,14 +18,107 @@ The script that compares the builds is `tools/compare_builds.py`.
 ## The findings at a glance
 
 Cut and leftover content
+- 🆕 [The European disc still carries the colony messages](#-the-european-disc-still-carries-the-colony-messages). The Japanese bank has fifteen extra entries that mention three characters linked to unused voices.
 
 Developer leftovers
 - 🆕 [Twelve developer test scenes in every build](#-twelve-developer-test-scenes-in-every-build): from Sound Test to Model Test, registered by the trial and retail executables, with no known way in yet.
+
+Deployment
+- 🆕 [Your army can be ready with an empty slot](#-your-army-can-be-ready-with-an-empty-slot). The hint depends on how many units remain in reserve and whether all three slots are full.
 
 Play time
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 
 ## Cut and leftover content
+
+### 🆕 The European disc still carries the colony messages
+
+The European edition includes colony dialogue in nine language banks. The Japanese bank has 15 more entries than any of the others. Those entries mention Ramuja, Capeta and Geito, three characters whose unused voices players had already found. The archive named after them is empty in Europe: the European disc stores them in the main archive.
+
+📖 Measured on the European disc. We have yet to identify which lines players can see.
+
+<details><summary>Technical details</summary>
+
+On the US trial and European retail discs, `DATA_TLK.BND` under `PSP_GAME/USRDIR` is a 2,048-byte BND with zero entries, although the executable still names `colony_msg.lbnd`. We checked the following location only on European retail UCES-00995.
+
+In `DATA_CMN.BND` (SHA-1 `de910753bf4ae79827b576b37c832f3e74fa5611`), record `0x898` points to a 112,981-byte entry at `0x499E000`. Its gzip stream expands to 378,816 bytes. Open `colony_msg.lbnd` again inside that BND, then each language's `.bnd`, then `colonymsg.pac`.
+
+| Bank | Entries | Bytes in the message file |
+|---|---:|---:|
+| jp | 365 | 29,564 |
+| cn | 350 | 21,388 |
+| de | 350 | 48,544 |
+| fr | 350 | 50,724 |
+| it | 350 | 48,964 |
+| kr | 350 | 27,056 |
+| sp | 350 | 52,424 |
+| uk | 350 | 48,136 |
+| us | 350 | 49,784 |
+
+**The fifteen extra entries**
+
+Indices start at zero. In the Japanese table, entries 350 to 364 form three groups of five. Each begins with three entries sharing a seven-character prefix, followed by two without it. To check the names, read the 32-bit offset at `8 + 4 * index` and decode UTF-16LE up to the first zero code unit.
+
+| Indices | First offset in the PAC | Name found | Indices containing that name |
+|---|---|---|---|
+| 350 to 354 | `0x6F3E` | Ramuja | 351, 353, 354 |
+| 355 to 359 | `0x70BE` | Capeta | 355, 356, 358 |
+| 360 to 364 | `0x721E` | Geito | 360, 361, 362, 363 |
+
+The names agree with the TCRF report on unused voices. We have no audio match or evidence that these lines trigger in play. A search of the 16 preceding instructions and the delay slot at each of 112 direct jumps or calls to `0x089A8B5C`, `0x089A8B74` and `0x089A8D10` found no `addiu` or `ori` from zero with an immediate from 350 to 364. Computed IDs, tables, scripts and indirect calls are outside that check.
+
+The executable also pairs two archive names. At `0x08876A20`, `func_088769F4` passes the names at `0x089F93A8` and `0x089F93C4` to [0x08864148](../src/f/func_08864148.c). That function looks up both records and can queue a read spanning the difference between their offsets. On this disc the two starts are `0x473C000` for `basesdata.bnd` and `0x499E000` for `colony_msg.lbnd`. The latter serves as a boundary here. This call alone cannot tell us when any dialogue appears.
+
+**How to check both message archives**
+
+Run this Python code from the repository root after extracting your own European disc with `make extract`. Skip the first word of each 16-byte directory record and read the name offset, data offset and size. All offsets are relative to the current BND. The checks read the counts and offsets without writing any game text.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+import mmap
+import zlib
+
+def entries(data):
+    assert data[:4] == b"BND\0"
+    end, = unpack_from("<I", data, 16)
+    for pos in range(40, end, 16):
+        _, name, start, size = unpack_from("<4I", data, pos)
+        if size:
+            key = data[name + 7:data.find(b"\0", name + 7)].decode("ascii")
+            yield key, start, size
+
+def read(data, *path):
+    for key in path:
+        start, size = next((p, n) for k, p, n in entries(data) if k == key)
+        data = data[start:start + size]
+        if data.startswith(b"\x1f\x8b"):
+            data = zlib.decompress(data, 31)
+    return data
+
+def check(data, table):
+    count, tag = unpack_from("<2I", data)
+    assert tag == table
+    offsets = unpack_from(f"<{count}I", data, 8)
+    assert offsets[0] >= 8 + 4 * count
+    for a, b in zip(offsets, offsets[1:] + (len(data),)):
+        assert a % 2 == 0 and a < b <= len(data) and data[a:b].strip(b"\0")
+    return count, len(data)
+
+root = Path("extract/PSP_GAME/USRDIR")
+talk = (root / "DATA_TLK.BND").read_bytes()
+assert len(talk) == 2048 and unpack_from("<I", talk, 32)[0] == 0
+with (root / "DATA_CMN.BND").open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as disc:
+    colony = read(disc, "colony_msg.lbnd", "colony_msg.lbnd")
+    system = read(disc, "systemlocalizedata.bnd", "localize.lbnd")
+    for lang, _, _ in sorted(entries(colony)):
+        print(lang, check(read(colony, lang, "colonymsg.pac"), 0))
+        assert check(read(system, lang, "scriptlist.bnd", "systemmsg.msg"), 2)[0] == 75
+```
+
+[Question 24](mysteries.md#patapon-1) tracks the extra Japanese entries and their triggers. The [community sources](community-knowledge.md#colony-and-deployment-messages) cover unused voices and graphics. They do not identify the retail message bank.
+
+</details>
 
 ## Developer leftovers
 
@@ -51,6 +144,64 @@ The trial and retail executables register the twelve scenes:
 - Not checked: what calls that vtable slot, whether retail can reach it, and what each test scene does.
 - Question: [1](mysteries.md#patapon-1).
 - Before us: players know a debug menu present in every Patapon 1 version, opened through a cheat, whose items are minigames, miracles, songs, money, items, units and jumps to a mission, the ending or the title (efonte/patapon-re, Patapedia); none of the sources lists these twelve test scenes, and whether the two are linked is question 1.
+
+</details>
+
+## Deployment
+
+### 🆕 Your army can be ready with an empty slot
+
+Imagine you have two units, one with six members and one with a single survivor. Deploy both and the game can say preparations are complete, even with a third slot still open. Keep one unit in reserve and the hint changes to tell you there is more to deploy. Fill all three slots and the army gets a different ready message, even if a fourth unit is waiting.
+
+📖 Read in the European code and checked against the British English and French message tables. We simulated the selection logic with synthetic rosters. We have yet to see the hints on screen.
+
+<details><summary>Technical details</summary>
+
+[0x089990C8](../src/f/func_089990C8.c) counts nonempty groups in the roster and subtracts the number of occupied slots. Six members in the same group contribute one to the first count. [0x0899904C](../src/f/func_0899904C.c) counts just the occupied slots.
+
+- The roster starts at `D_08AD1F14[0] + 0x14A8`. Fields `+0xFB0` and `+0xFB4` give the array and its length. Each record spans `0x28` bytes. A nonzero word at `+0x24` counts once.
+- The formation holds a pointer at `+0x4A5B4` to three 16-byte slots. [0x08998080](../src/f/func_08998080.c) reads the pointer at `+8` in a slot. [0x0899A900](../src/f/func_0899A900.c) reads the count at `+0xF98` in that object. [0x08999BC0](../src/f/func_08999BC0.cpp) copies the roster record's `+0x24` field there and uses it as the loop bound for the members.
+
+[0x08998E78](../src/f/func_08998E78.c) skips this update when [0x08996818](../src/f/func_08996818.c) returns 3. Otherwise it calls the two counters at `0x08998EA8` and `0x08998EB4`, in that order. The first matching row wins.
+
+| Condition | Table 2 entry | Meaning in both languages |
+|---|---|---|
+| All three slots occupied | `0x1B` | The army is ready to leave |
+| Fewer than three occupied and the difference is zero | `0x1A` | Preparations are complete |
+| Fewer than three occupied and the difference is nonzero | `0x19` | More units can deploy |
+
+The subtraction at `0x0899918C` can return a negative value. The code tests for zero, so a negative result would also take the last row with fewer than three slots occupied. We have no evidence of an inconsistent roster in play.
+
+[0x08995438](../src/f/func_08995438.c) handles a selection separately. For an index other than 3, a zero difference leads to `0x1C` (no unit available). With a nonzero difference it also checks [0x08999AB0](../src/f/func_08999AB0.c) before requesting `0x18` (choose a unit) and passing ID `0x210004` to [0x08878864](../src/f/func_08878864.c). We have yet to identify that ID. Both [the selection message setter](../src/f/func_08998D30.c) and the hint routine skip a repeated message ID at `+0x6D2E4`.
+
+**How to check**
+
+1. After `make check`, inspect the counters and the branches in `build/UCES-00995/boot.elf` with the command below. The calls to [0x089A8B5C](../src/f/func_089A8B5C.c) at `0x08998F20`, `0x08998FA4` and `0x0899901C` set the message ID in the delay slot.
+2. Use the [archive reader above](#-the-european-disc-still-carries-the-colony-messages). In `systemlocalizedata.bnd` at `0x51000` in `DATA_CMN.BND`, follow `localize.lbnd` → `uk.bnd` or `fr.bnd` → `scriptlist.bnd` → `systemmsg.msg`. Both files begin with the little-endian words 75 and 2. [0x08883C80](../src/f/func_08883C80.c) hands a buffer to [0x089A8B48](../src/f/func_089A8B48.c), which uses the second word as the table number. [0x089A8D10](../src/f/func_089A8D10.c) reads the relative offset at `8 + 4 * id`. For IDs `0x19`, `0x1A` and `0x1B` the UTF-16LE text starts at bytes 782, 892 and 946 in the British file and 908, 998 and 1080 in the French file.
+3. For the simulation, give each of four roster records a count of 0, 1 or 6. Try every three-bit slot mask that fits the nonempty groups, assigning them in roster order. Start at `0x08998E78` with a formation pointer in `a0`, mode 0 at `+0x4836C`, a fresh ID at `+0x6D2E4` and an existing message object at `+0x6D2E8`. Stop at [0x088D450C](../src/f/func_088D450C.cpp) before drawing and check which message pointer it receives in `a1`. Of 585 cases per language, 48 selected `0x1B`, 97 selected `0x1A` and 440 selected `0x19`. Repeating with the chosen ID already cached, or with mode 3, skipped the draw call in every case.
+
+```sh
+tools/bin/mipsel-linux-gnu-objdump -d --start-address=0x08998E78 --stop-address=0x089991B0 build/UCES-00995/boot.elf
+```
+
+The following independent count gives the expected distribution for the simulation. It runs only the rule described above.
+
+```python
+from collections import Counter
+from itertools import product
+
+messages = Counter()
+for sizes in product((0, 1, 6), repeat=4):
+    groups = sum(size != 0 for size in sizes)
+    for mask in range(8):
+        occupied = mask.bit_count()
+        if occupied <= groups:
+            key = 0x1B if occupied == 3 else 0x1A if occupied == groups else 0x19
+            messages[key] += 1
+assert messages == {0x1B: 48, 0x1A: 97, 0x19: 440}
+```
+
+The [community reports](community-knowledge.md#colony-and-deployment-messages) concern class voices. [Question 6](mysteries.md#patapon-1) remains open.
 
 </details>
 
