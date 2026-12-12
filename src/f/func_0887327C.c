@@ -9,7 +9,7 @@ typedef struct {
 
 extern s32 D_08AD1EEC[];
 
-s32 func_0887327C(A_0887327C *arg0) {
+s32 func_0887327C(A_0887327C *arg0, u32 arg1) {
     s32 x;
     s32 r;
 

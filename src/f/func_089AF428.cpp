@@ -54,7 +54,7 @@ s32 func_08945924(char *arg0, s32 arg1);
 s32 func_089A8B5C(u8 *, s32, s32);
 void func_0882687C(u16 *, u16 *);
 void func_08826830(u16 *, u16 *);
-void func_088AF2FC(V *, T *, u16 *);
+s32 func_088AF2FC(V *, T *, u16 *);
 
 static inline u8 *func_089AF428_1(void) {
     u8 *p = D_08AD1F14[0];

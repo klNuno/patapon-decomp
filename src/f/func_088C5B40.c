@@ -17,14 +17,14 @@ typedef struct {
 } A_088C5B40;
 
 extern G_088C5B40 *D_08AD1F14[];
-s32 func_0886E580(A_088C5B40 *);
+s32 func_0886E580(A_088C5B40 *, s32);
 void func_0886F33C(A_088C5B40 *, s32, s32);
 
-s32 func_088C5B40(A_088C5B40 *arg0) {
+s32 func_088C5B40(A_088C5B40 *arg0, s32 arg1) {
     s32 v;
     M_088C5B40 *m;
 
-    v = func_0886E580(arg0);
+    v = func_0886E580(arg0, arg1);
     if (v == 0x10001 && arg0->unk_19D4 == 0) {
         v = 1;
         m = (D_08AD1F14[0] != NULL ? D_08AD1F14[0] : NULL)->unk_14A0;

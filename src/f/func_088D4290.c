@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0892CBB4(void *);
+void *func_0892CBB4(void *, s32);
 extern void *D_08A46228[];
 
 typedef struct {
@@ -23,9 +23,9 @@ typedef struct {
     u8 unk_8ED;
 } T;
 
-T *func_088D4290(T *arg0)
+T *func_088D4290(T *arg0, s32 arg1)
 {
-    func_0892CBB4(arg0);
+    func_0892CBB4(arg0, arg1);
     arg0->unk_00 = D_08A46228;
     arg0->unk_8D0 = 0;
     arg0->unk_8D4 = 0;

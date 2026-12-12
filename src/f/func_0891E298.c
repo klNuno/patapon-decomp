@@ -74,7 +74,7 @@ typedef struct T0891E1DC T0891E1DC;
 void *func_08807190(s32, void *);
 void func_0881F5C0(void *, s32, s32);
 f32 func_0887ADC8(void *);
-void func_088AF7D0(S0 *, T *, u16, P *, f32, f32);
+void func_088AF7D0(S0 *, T *, f32, f32, u16, P *);
 void func_0891E1DC(T0891E1DC *arg0, volatile u16 *arg1, s32 arg2);
 S0 *func_0891E47C(S0 *arg0, S0 *arg1);
 s32 func_0891E52C(char *arg0, s32 arg1);
@@ -124,7 +124,7 @@ void func_0891E298(T *arg0, void *arg1) {
                 }
                 arg0->unk_28D4 = 1;
             } else if (temp13 != 0x5F) {
-                func_088AF7D0(&temp2.unk_00, arg0, temp13, &temp, arg0->unk_2890, arg0->unk_2894);
+                func_088AF7D0(&temp2.unk_00, arg0, arg0->unk_2890, arg0->unk_2894, temp13, &temp);
                 temp12 = func_08807190(0x50, (void *)func_0891E52C(arg0->unk_80, func_0891E544(arg0->unk_80)));
                 if (temp12 != NULL) {
                     func_0891E47C(temp12, &temp2.unk_00);
@@ -145,4 +145,3 @@ void func_0891E298(T *arg0, void *arg1) {
         }
     } while (temp6 != *temp5 + *temp4);
 }
-

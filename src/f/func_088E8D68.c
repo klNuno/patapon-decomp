@@ -15,7 +15,7 @@ s32 *func_0885356C(s32, s32, s32, s32);
 s32 func_08899E18(s32, s32);
 s32 func_08894FBC(s32, s32, s32);
 u8 *func_08890D90(s32, s32);
-void func_0889D88C(u8 *, s32, s32);
+s32 func_0889D88C(u8 *, s32, u8);
 
 void func_088E8D68(S088E8D68 *arg0, s32 arg1) {
     s32 *a;

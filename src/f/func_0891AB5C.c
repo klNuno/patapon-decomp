@@ -15,10 +15,10 @@ typedef struct {
 extern u8 D_08A46B5C[];
 extern u8 *D_08AD1F14[];
 void func_0891A95C(S_0891AB5C *);
-void func_088F232C(void *, s32);
+void *func_088F232C(void *, s32);
 void func_0891AA50(S_0891AB5C *, void *);
-void func_0891AAAC(S_0891AB5C *, void *, s32, s32, s32);
-s32 func_0891AB50(S_0891AB5C *);
+void func_0891AAAC(S_0891AB5C *, void *, u16 *, f32 *, s32);
+u8 *func_0891AB50(S_0891AB5C *);
 E_0891AB5C *func_08945908(s32, s32);
 s32 func_089A8B5C(u8 *, s32, s32);
 
@@ -35,11 +35,11 @@ S_0891AB5C *func_0891AB5C(S_0891AB5C *arg0, s32 arg1, s32 arg2) {
         e = func_08945908(arg2, arg1);
         func_0891AA50(arg0, arg0->unk_6E0);
         v = func_089A8B5C(p, 0, e->unk_78);
-        func_0891AAAC(arg0, arg0->unk_6E0, v, func_0891AB50(arg0), 0x10);
+        func_0891AAAC(arg0, arg0->unk_6E0, (u16 *)v, (f32 *)func_0891AB50(arg0), 0x10);
     } else {
         func_0891AA50(arg0, arg0->unk_6E0);
         v = func_089A8B5C(p, 2, 0x10);
-        func_0891AAAC(arg0, arg0->unk_6E0, v, func_0891AB50(arg0), 0x10);
+        func_0891AAAC(arg0, arg0->unk_6E0, (u16 *)v, (f32 *)func_0891AB50(arg0), 0x10);
     }
     return arg0;
 }

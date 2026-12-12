@@ -18,7 +18,7 @@ typedef struct {
     f32 unk_34;
 } Unk;
 
-void func_088AF2FC(Unk1 *, void *, u8 *);
+s32 func_088AF2FC(Unk1 *, void *, u8 *);
 void func_088AE388(void *, void *, f32 *, u8 *, f32, f32);
 
 s32 func_088F1AD8(void *arg0, Unk *arg1) {

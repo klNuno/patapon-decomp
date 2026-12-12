@@ -21,7 +21,7 @@ u32 func_089B5464(s32);
 extern f32 D_08A02E94[];
 extern f32 D_08A02E98[];
 
-void func_08934010(T *arg0) {
+void func_08934010(T *arg0, s32 arg1) {
     f32 temp;
 
     func_0890988C(arg0);

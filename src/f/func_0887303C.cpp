@@ -31,7 +31,7 @@ void func_088BC764(void *, s32, s32);
 void func_0891B3C8(s32);
 void func_08929F94(void *, s32);
 
-s32 func_0887303C(O_0887303C *arg0) {
+s32 func_0887303C(O_0887303C *arg0, u32 arg1) {
     void *g;
     s32 *a;
     s32 *b;

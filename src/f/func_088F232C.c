@@ -20,7 +20,7 @@ void func_0893DD44(void);
 void func_08804690(u8 *, void (*)(void), u8 *);
 void func_088F2470(Obj_088F232C *);
 
-Obj_088F232C *func_088F232C(Obj_088F232C *arg0) {
+Obj_088F232C *func_088F232C(Obj_088F232C *arg0, s32 arg1) {
     func_088AEF6C(arg0);
     arg0->unk_00 = D_08A4667C;
     arg0->unk_684 = (u8 *)(((u32)arg0->unk_80 & 3) + (u32)arg0 + 0x80);

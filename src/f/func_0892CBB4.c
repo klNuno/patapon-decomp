@@ -29,10 +29,10 @@ typedef struct S {
 
 extern u8 D_08A46FD0[];
 void func_08865EE0(void *);
-void func_088D4E2C(S *);
+S *func_088D4E2C(S *, s32);
 
-S *func_0892CBB4(S *arg0) {
-    func_088D4E2C(arg0);
+S *func_0892CBB4(S *arg0, s32 arg1) {
+    func_088D4E2C(arg0, arg1);
     arg0->unk_00 = D_08A46FD0;
     func_08865EE0(arg0->unk_740);
     func_08865EE0(arg0->unk_7D0);

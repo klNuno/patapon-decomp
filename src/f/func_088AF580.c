@@ -27,8 +27,8 @@ typedef struct { S0 unk_00; u8 pad_44[0xC]; } R;
 
 u16 *func_088AD774(u16 *, u16 *);
 u16 *func_088AD8BC(u16 *, P *);
-void func_088AC958(A *, A *, u16 *, u32, s32);
-void func_088AF7D0(S0 *, T *, u16, P *, f32, f32);
+s32 func_088AC958(A *, const A *, const u16 *, u32, s32);
+void func_088AF7D0(S0 *, T *, f32, f32, u16, P *);
 
 s32 func_088AF580(A *arg0, T *arg1, u16 *arg2, P *arg3) {
     u16 temp[0x180];
@@ -74,7 +74,7 @@ s32 func_088AF580(A *arg0, T *arg1, u16 *arg2, P *arg3) {
                 func_088AC958(&temp2.unk_00, &temp4.unk_08, temp7, temp5.unk_18, arg1->unk_6C);
                 temp14 = (f32)*(volatile u32 *)&temp5.unk_18;
                 temp13 = *(volatile f32 *)&arg0->unk_00;
-                func_088AF7D0(&temp6.unk_00, arg1, *temp7, &temp5, temp13, temp14);
+                func_088AF7D0(&temp6.unk_00, arg1, temp13, temp14, *temp7, &temp5);
                 arg0->unk_00 += temp6.unk_00.unk_28 + arg1->unk_10 * temp2.unk_00.unk_00;
                 temp2.unk_0C = temp6.unk_00.unk_2C + arg1->unk_14 * temp2.unk_00.unk_04;
                 temp12 = arg0->unk_04 < temp2.unk_0C ? &temp2.unk_0C : &arg0->unk_04;
@@ -98,6 +98,3 @@ s32 func_088AF580(A *arg0, T *arg1, u16 *arg2, P *arg3) {
     } while (temp10 == 0);
     return 0;
 }
-
-
-

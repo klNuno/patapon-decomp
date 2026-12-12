@@ -31,15 +31,15 @@ typedef struct {
     L0886E614 unk_1930;
 } T0886E614;
 
-s32 func_0886E580(T0886E614 *);
+s32 func_0886E580(T0886E614 *, s32);
 void func_0886F33C(T0886E614 *, s32, s32);
 
-s32 func_0886E614(T0886E614 *arg0) {
+s32 func_0886E614(T0886E614 *arg0, s32 arg1) {
     s32 r;
     u32 i;
     V0886E614 *v;
 
-    r = func_0886E580(arg0);
+    r = func_0886E580(arg0, arg1);
     i = 0;
     v = &arg0->unk_A4;
     for (; i < arg0->unk_1930.size(); i++) {

@@ -25,7 +25,7 @@ extern B_08873160 *func_08873BA4(A_08873160 *, s32, s32, s32);
 extern s32 func_08852BA8(B_08873160 *);
 extern void func_088BCF84(void *, s32);
 
-s32 func_08873160(A_08873160 *arg0) {
+s32 func_08873160(A_08873160 *arg0, u32 arg1) {
     s32 x;
 
     func_08937878(arg0->unk_36B4C);

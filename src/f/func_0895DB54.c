@@ -7,7 +7,7 @@ typedef struct {
 
 void func_0895E730(Obj_0895DB54 *, s32);
 void func_0895E80C(Obj_0895DB54 *);
-void func_0895EA7C(Obj_0895DB54 *);
+s32 func_0895EA7C(Obj_0895DB54 *);
 
 void func_0895DB54(Obj_0895DB54 *arg0) {
     s32 prev;

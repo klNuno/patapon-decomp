@@ -5,7 +5,7 @@ typedef struct {
     void *unk_6D0;
 } S_0891AB5C;
 
-void func_088F232C(void *, s32);
+void *func_088F232C(void *, s32);
 void func_0891AA50(S_0891AB5C *, void *);
 extern u8 D_08A46B48[];
 

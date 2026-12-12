@@ -59,7 +59,7 @@ s32 func_089A8B5C(u8 *, s32, s32);
 void func_0899B698(s32);
 void func_0899B900(void *, void *);
 L *func_089BA7BC(S *);
-void func_088AF2FC(V *, T *, u16 *);
+s32 func_088AF2FC(V *, T *, u16 *);
 
 static inline const u32 &func_00(const u32 &arg0, const u32 &arg1) {
     if (arg0 < arg1) {

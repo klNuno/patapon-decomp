@@ -26,7 +26,7 @@ typedef struct {
 
 s32 sceMpegRingbufferQueryMemSize(s32);
 s32 sceMpegQueryMemSize(s32);
-void func_0895CD38(void *, s32, void *, void *);
+s32 func_0895CD38(void *, u32, void *, void *);
 void func_0881F5C0(void *, s32, s32);
 
 s32 func_0895DC08(T0895DC08 *arg0) {

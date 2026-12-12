@@ -52,7 +52,7 @@ s32 func_0890ACA4(s32);
 O_08909BEC *func_0892E80C(void *, s32);
 extern void *D_08AD8DD8[];
 
-void func_08909DB4(T_08909BEC *arg0) {
+void func_08909DB4(T_08909BEC *arg0, s32 arg1) {
     s32 temp;
     s32 r;
     void *g;

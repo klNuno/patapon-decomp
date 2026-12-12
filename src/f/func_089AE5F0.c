@@ -4,7 +4,7 @@ void func_089B32D0(void *, s32);
 extern s32 func_08975794(s32);
 void func_08865EE0(void *);
 void func_089457D8(void *);
-void func_088F232C(void *, s32);
+void *func_088F232C(void *, s32);
 extern u8 D_08A4883C[];
 
 typedef struct {

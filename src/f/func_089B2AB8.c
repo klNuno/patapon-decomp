@@ -27,7 +27,7 @@ typedef struct {
 extern u8 D_08A489CC[];
 void func_089B32D0(void *, s32);
 void func_089457D8(void *);
-void func_088F232C(void *, s32);
+void *func_088F232C(void *, s32);
 void func_088F2288(void *);
 void func_088AF260(void *, s32);
 

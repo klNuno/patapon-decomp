@@ -114,7 +114,7 @@ void func_08865EE0(void *);
 void func_08865F78(void *, s32);
 void func_088AF260(void *, s32);
 void func_088F2288(void *);
-void func_088F232C(void *, s32);
+void *func_088F232C(void *, s32);
 void func_08925AB0(void *);
 void func_08925F04(void *, s32, s32);
 void func_0899404C(void *, void *, s32);

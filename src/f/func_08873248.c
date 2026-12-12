@@ -5,7 +5,7 @@ typedef struct {
     s32 unk_151C;
 } S;
 
-s32 func_08873248(S *arg0)
+s32 func_08873248(S *arg0, u32 arg1)
 {
     s32 temp = arg0->unk_151C + 1;
     if (temp > 10) {

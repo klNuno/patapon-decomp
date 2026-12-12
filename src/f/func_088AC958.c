@@ -5,7 +5,7 @@ typedef struct {
     f32 unk_04;
 } T;
 
-s32 func_088AC958(T *arg0, const T *arg1, const u16 *arg2) {
+s32 func_088AC958(T *arg0, const T *arg1, const u16 *arg2, u32 arg3, s32 arg4) {
     u16 temp;
 
     arg0->unk_00 = arg1->unk_00;

@@ -53,7 +53,7 @@ void func_08826830(u16 *, void *);
 void func_0882687C(u16 *, s32);
 T089B8764_3 *func_0885AB7C(s32, s32, s32);
 s32 func_0887744C(u8 *, char *, s32);
-void func_088AF2FC(f32 *, T *, u16 *);
+s32 func_088AF2FC(f32 *, T *, u16 *);
 void func_088B3120(u8 *, s32, char *);
 s32 func_08998080(s32, s32);
 u32 func_0899A900(s32);

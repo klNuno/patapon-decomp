@@ -6,7 +6,7 @@ typedef struct {
     u8 unk_66A8C;
 } T;
 
-s32 func_088733C8(T *arg0) {
+s32 func_088733C8(T *arg0, u32 arg1) {
     s32 temp;
     arg0->unk_66A8C = 1;
     temp = arg0->unk_151C + 1;

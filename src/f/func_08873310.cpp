@@ -16,7 +16,7 @@ inline s32 wrap_08873310(s32 x) {
     return x > 10 ? 0 : (x < 0 ? 10 : x);
 }
 
-s32 func_08873310(Obj_08873310 *arg0) {
+s32 func_08873310(Obj_08873310 *arg0, u32 arg1) {
     s32 temp;
 
     if (func_0891C1B4(arg0->unk_55428) == 1) {

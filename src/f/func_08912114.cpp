@@ -30,7 +30,7 @@ typedef struct {
 } T;
 
 void func_088AF260(void *, s32);
-void func_088F232C(void *, s32);
+void *func_088F232C(void *, s32);
 void func_088FC214(void *);
 
 struct U {};

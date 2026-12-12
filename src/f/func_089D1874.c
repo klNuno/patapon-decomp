@@ -23,7 +23,7 @@ typedef struct {
     f32 unk_34;
 } Unk089D1874;
 
-extern void func_088AF2FC(f32 *, s32, u8 *);
+extern s32 func_088AF2FC(f32 *, s32, u8 *);
 
 s32 func_089D1874(Unk089D1874Vec *arg0, Unk089D1874 *arg1) {
     f32 temp[2];
