@@ -1,11 +1,12 @@
 #include "common.h"
 
 void func_08925AB0(void *);
-void func_08865EE0(void *);
+void *func_08865EE0(void *);
 void func_0899EA7C(void *);
 s32 func_08998BF8(char *);
 void func_089A05D4(void *, void *, s32);
-void func_0899D1F0(void *, s32, char *);
+struct Obj_0899D1F0;
+struct Obj_0899D1F0 *func_0899D1F0(struct Obj_0899D1F0 *, s32 *, char *);
 void func_08925F04(void *, s32, s32);
 extern u8 D_08A485BC[];
 extern u8 D_08A48B20[];
@@ -43,11 +44,11 @@ extern f32 D_08A08C10[];
 extern f32 D_08A08C14[];
 
 
-typedef struct {
+typedef struct Obj_089B6BE8 {
     u8 pad_00[0x1058];
     u8 *unk_1058;
     s32 unk_105C;
-    s32 unk_1060;
+    void *unk_1060;
     char *unk_1064;
     u8 unk_1068;
     u8 unk_1069;
@@ -71,7 +72,7 @@ typedef struct {
     s32 unk_678C;
 } Unk;
 
-Unk *func_089B6BE8(Unk *arg0, s32 arg1, s32 arg2, char *arg3)
+Unk *func_089B6BE8(Unk *arg0, void *arg1, s32 arg2, char *arg3)
 {
     s32 temp;
     f32 temp0[3];
@@ -110,7 +111,7 @@ Unk *func_089B6BE8(Unk *arg0, s32 arg1, s32 arg2, char *arg3)
     func_0899EA7C(arg0->unk_1460);
     temp = func_08998BF8(arg3);
     func_089A05D4(arg0->unk_1758, arg0->unk_1460, temp);
-    func_0899D1F0(arg0->unk_2670, 0, arg3);
+    func_0899D1F0((struct Obj_0899D1F0 *)arg0->unk_2670, NULL, arg3);
     arg0->unk_2E60 = 0;
     arg0->unk_2E64 = 0;
     arg0->unk_2E68 = 0;

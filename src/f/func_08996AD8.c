@@ -70,7 +70,8 @@ void func_08925F04(void *, s32, s32);
 void func_08945E64(void *);
 void func_08992DB4(void *);
 void func_089932F4(void *);
-void func_08994B64(void *, s32, s32, void *);
+struct Obj_08994B64;
+struct Obj_08994B64 *func_08994B64(struct Obj_08994B64 *, s32, s32, s32);
 void func_089BB7C8(void *, s32, void *);
 void func_089C4E54(void *);
 void func_089C6634(void *, s32, void *);
@@ -101,7 +102,7 @@ S_08996AD8 *func_08996AD8(S_08996AD8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     arg0->unk_14 = 0;
     func_089932F4(arg0->unk_20);
     func_089BB7C8(arg0->unk_1B0, arg2, arg0);
-    func_08994B64(arg0->unk_21E0, arg2, arg1, arg0);
+    func_08994B64((struct Obj_08994B64 *)arg0->unk_21E0, arg2, arg1, (s32)arg0);
     arg0->unk_4A5B4 = ((S_08996AD8 *)(((u32)arg0->unk_4A580 & 3) + (u32)arg0))->unk_4A580;
     arg0->unk_4A5B8 = 0;
     func_089C4E54(arg0->unk_4A5BC);

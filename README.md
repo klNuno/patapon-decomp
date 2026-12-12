@@ -4,22 +4,23 @@ A matching decompilation of **Patapon** (PlayStation Portable, Pyramid and SCE J
 
 ## At a glance
 
-- **8,728 of 9,755 game functions in C** (89.5 %), **73.56 % of game code bytes** (1,263,676 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
+- **8,734 of 9,755 game functions in C** (89.5 %), **73.64 % of game code bytes** (1,265,112 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
 - **11,068 functions in `BOOT.BIN`**, a plain ELF of 2,381,348 bytes that needs no decryption: 9,755 of the game and 1,313 in Sony's libraries.
 - **One compiler, measured on the game's own functions**: Metrowerks CodeWarrior for PSP, `mwccpsp` 3.0.1 build 219 at `-O4,p`; builds 180 to 219 give the same code, 121 to 151 do not.
-- **6,434 C and 2,294 C++ units** in `src/f/`, one file per unit, named after its first function.
-- **6 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **27 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
+- **6,440 C and 2,294 C++ units** in `src/f/`, one file per unit, named after its first function.
+- **7 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **28 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
 
 ## Progress
 
 [![Progress map: one rectangle per function of BOOT.BIN, sized by its code bytes](docs/progress/treemap.svg)](docs/progress/treemap.svg)
 
-One rectangle per game function, sized by its code bytes and grouped by 64 KB of address. Grey is still assembly. Mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`). Light green is C where every name is ours: no function has reached it yet, and `progress.json` still counts 29,468 `unk_` fields, 16,185 m2c names, 4,675 `D_` globals and 17,318 `func_` calls in the C. Open the map to hover each function. [docs/progress/progress.json](docs/progress/progress.json) holds the totals and one row per C function under `c_functions` (columns named in `c_columns`); `tools/progress_map.py` regenerates both after a green `make check`.
+One rectangle per game function, sized by its code bytes and grouped by 64 KB of address. Grey is still assembly. Mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`). Light green is C where every name is ours: no function has reached it yet, and `progress.json` still counts 29,510 `unk_` fields, 16,197 m2c names, 4,677 `D_` globals and 17,335 `func_` calls in the C. Open the map to hover each function. [docs/progress/progress.json](docs/progress/progress.json) holds the totals and one row per C function under `c_functions` (columns named in `c_columns`); `tools/progress_map.py` regenerates both after a green `make check`.
 
 The bar under the map is the whole executable's code. About 10 % of it is Sony's libraries: 1,313 functions and 196,584 bytes in 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF. They were built with another compiler than the game's, they stay in assembly, and they are not part of Patapon's own figures above.
 
 ## Highlights from the findings
 
+- [Clearing the roster keeps the higher equipment counts](docs/discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the roster went back to three members while both starting item counts stayed at four.
 - [Clearing the colony roster leaves three Patapons](docs/discoveries.md#-clearing-the-colony-roster-leaves-three-patapons). The command resets 400 slots, then fills the first three with the same type and equipment.
 - [Each cap marks one Patapon for recovery](docs/discoveries.md#-each-cap-marks-one-patapon-for-recovery). Recording the same cap twice before recovery still brings back just one member.
 - [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](docs/discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script clock has the same limit and counts time separately.
@@ -32,7 +33,7 @@ The bar under the map is the whole executable's code. About 10 % of it is Sony's
 | Page | What it holds |
 | --- | --- |
 | [docs/discoveries.md](docs/discoveries.md) | The findings, for players first, with the proof folded under each one |
-| [docs/mysteries.md](docs/mysteries.md) | 27 questions about Patapon 1, 2 and 3, with leads on six of them |
+| [docs/mysteries.md](docs/mysteries.md) | 28 questions about Patapon 1, 2 and 3, with leads on seven of them |
 | [docs/community-knowledge.md](docs/community-knowledge.md) | What players, wikis and earlier projects knew before, with sources |
 | [docs/how-it-works.md](docs/how-it-works.md) | The build pipeline, the compiler settings, how one function is matched, the tools, the repository layout and its checks |
 | [disks/README.md](disks/README.md) | Where your own dump goes and what `make check-disk` does with it |

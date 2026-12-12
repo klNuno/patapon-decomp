@@ -33,6 +33,7 @@ Colony roster
 - 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
 
 Play time
+- 🆕 [Clearing the roster keeps the higher equipment counts](#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the fourth member disappeared but both starting item counts stayed at four.
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 
 ## Cut and leftover content
@@ -318,7 +319,7 @@ All three members receive the same identifiers. The prefixes suggest that the tw
 | First item | Pointer at `0x089F9344` | `+0x74` | `+0x94` |
 | Second item | Pointer at `0x089F9348` | `+0xA4` | `+0xC4` |
 
-The broader initialization routine at `0x08876C60` passes `save + 8` to `0x08876F24` at `0x08876C88`. That routine fills the same three slots through the call at `0x08876FC8`, then initializes 256 four-byte records at `save + 0x19CE4`. Records 81 and 161 each get a count of three and two flags set to one. The script command leaves those records alone. What the counters represent remains open.
+The broader initialization routine at `0x08876C60` passes `save + 8` to `0x08876F24` at `0x08876C88`. That routine fills the same three slots through the call at `0x08876FC8`, then initializes 256 four-byte records at `save + 0x19CE4`. Records 81 and 161 each get a count of three and two flags set to one. The script command leaves those records alone. These records count [the items assigned to the starting members](#-clearing-the-roster-keeps-the-higher-equipment-counts).
 
 [getColonyBattleUnitCount](../src/f/func_08902C4C.cpp) answers a different question. It hashes the requested name at `0x08902CA0`, sets the answer to zero at `0x08902CA8` and searches a sorted table in the formation. The pointer and length sit at `state + 0x2458` and `state + 0x245C`. A match returns field `+0x24` of the matching 40-byte record at `0x08902DB0`.
 
@@ -348,6 +349,105 @@ To test the two commands together, start with 3, 18 or 400 members and one forma
 In all 45 sequences the first query returned the old count. The second returned three if the type appeared once or twice in the list and zero if it was absent. For a hit, the table held the addresses of slots 0, 1 and 2. We have yet to check which names the game supplies or how it orders the commands in play.
 
 [Question 27](mysteries.md#patapon-1) asks when the game runs these steps. The [community sources](community-knowledge.md#colony-roster) leave the connection to the colony messages open.
+
+</details>
+
+### 🆕 Clearing the roster keeps the higher equipment counts
+
+In a simulation, adding a fourth Patapon of the starting type raised both starting item counts from three to four. Clearing the colony roster brought the army back to three members. The game still counted four copies of each item. Repeating the two commands took both counts to 99.
+
+📖 We ran the European instructions in isolation with two tables from the retail disc. We chose the order of the commands. We have yet to find an event that runs them this way or see whether the extra copies appear in the equipment menu, can be equipped or survive a reload.
+
+<details>
+<summary>Technical details</summary>
+
+[The add command](../src/f/func_0890285C.c) takes the first free slot and copies the requested type into it. How does one type select two items? The call at `0x089029CC` measures the requested name. At `0x089029FC` the game compares only that many bytes of each node name. It keeps looking after a match. The starting type has 13 bytes. Two different 15-byte names in group 1 of `NodeNameParam.dat` begin with those 13 bytes.
+
+| Node row, counting from zero | Slot at `+0x34` | Item index from the name at `+0xA0` | Counter in memory |
+|---|---|---|---|
+| 5 | 0 | 81 | `save + 0x19E28` |
+| 6 | 1 | 161 | `save + 0x19F68` |
+
+Both identifiers match the ones copied into [the three starting members](../src/f/func_08877260.cpp). The [item lookup](../src/f/func_08947BF0.c) at `0x08902A10` requires an exact name match and a value of 2 at item offset `+4`. For a hit the call at `0x08902A2C` passes an increment of one. The command writes the equipment name and its CRC-32 to the member even if the lookup misses. At `0x08902A90` it asks for a formation update.
+
+[The inventory constructor](../src/f/func_08945E64.c) points at `save + 0x19CE0`. [The increment routine](../src/f/func_08945F18.c) reads a signed byte at `save + 0x19CE4 + 4 * index`, compares the sum with the word at `0x089E9418` and writes the smaller value at `0x08945F9C`. The two items avoid both special cases. Neither has category 5, which resets the count, or -1 at `+0x76`, which clears the flags.
+
+To check the links, keep the imports, `root` and `read` from the [colony archive check](#-the-european-disc-still-carries-the-colony-messages). The names at `0x089FF828` and `0x08A03E68` identify the two files. The archive reader decompresses each nested file as needed. [The group count](../src/f/func_0885AB08.c) and [row lookup](../src/f/func_0885AB7C.c) give the node offsets. [The item loader](../src/f/func_089457D8.c) starts at +32 and [the index lookup](../src/f/func_08945908.c) steps by 128.
+
+```python
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+base = 0x08803FAC
+
+def word(address):
+    return unpack_from("<I", boot, address - base)[0]
+
+def text(data, start):
+    return data[start:data.index(b"\0", start)]
+
+assert word(0x089FED74) == 0x0890285C
+assert text(boot, 0x089FED78 - base) == b"addColonyBattleUnit"
+assert word(0x089E9418) == 99
+assert text(boot, 0x089FF828 - base).lower() == b"nodenameparam.dat"
+assert text(boot, 0x08A03E68 - base).lower() == b"itemtable.pac"
+with (root / "DATA_CMN.BND").open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as disc:
+    nodes = read(disc, "basesdata.bnd", "loadinggroupcmn.bnd", "paramlist.bnd", "nodenameparam.dat")
+    items = read(disc, "systemdata.bnd", "loadinggroupcmn.bnd", "scriptlist.bnd", "itemtable.pac")
+
+assert (len(nodes), len(items)) == (34112, 25048)
+start, = unpack_from("<I", nodes, 8)
+prior, width, count, stride = unpack_from("<4I", nodes, 32)
+start += prior * width
+assert (start, count, stride) == (12864, 35, 256)
+key = text(boot, 0x089DD510 - base)
+assert len(key) == 13
+rows = [start + i * stride for i in range(count)]
+assert [i for i, p in enumerate(rows) if text(nodes, p).startswith(key)] == [5, 6]
+limit = next(i for i in range(195) if unpack_from("<h", items, 32 + 128*i)[0] == -1)
+assert limit == 194
+for slot, row in enumerate((5, 6)):
+    p = rows[row]
+    full = text(nodes, p)
+    assert len(full) == 15
+    assert [i for i, q in enumerate(rows) if text(nodes, q).startswith(full)] == [row]
+    assert unpack_from("<I", nodes, p + 0x34)[0] == slot
+    item = text(nodes, p + 0xA0)
+    assert item == text(boot, word(0x089F9344 + 4*slot) - base)
+    index = word(0x089F934C + 4*slot)
+    assert index == (81, 161)[slot]
+    assert [i for i in range(limit) if text(items, 40 + 128*i) == item] == [index]
+    q = 32 + 128*index
+    assert unpack_from("<h", items, q + 4)[0] == 2
+    assert unpack_from("<h", items, q + 0x76)[0] != -1
+    print(row, slot, index, hex(0x19CE4 + 4*index))
+```
+
+After `make check`, inspect the length check, the two calls for each matching row and the upper bound.
+
+```sh
+elf=build/UCES-00995/boot.elf
+dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x0890285C --stop-address=0x08902AE0 "$elf"
+"$dump" -d --start-address=0x08945F18 --stop-address=0x08945FEC "$elf"
+```
+
+For the command test, use the memory layout from [the roster reset](#-clearing-the-colony-roster-leaves-three-patapons). Start with `0x08876F24(save + 8)` and the two loader counts at `0x08AD98DC` and `0x08AD98E0` set to zero. Supply the node table at `0x0887744C` and a pointer to the item table pointer at `0x08868E8C`. We simulated the script services, memory fill and formation resource lookups. We interpreted the original string routines, item loader, roster commands and formation update, including branch delay slots.
+
+Run `addColonyBattleUnit` with the starting type, then `clearColonyBattleUnit`. Query the type with `getColonyBattleUnitCount` after each command. Repeat for 97 pairs. Give the formation lookup either the single matching filename from the reset test or an empty list. With a match we saw the following values.
+
+| After | Occupied slots | Item 81 | Item 161 | Formation query |
+|---|---:|---:|---:|---:|
+| First add | 4 | 4 | 4 | 4 |
+| First clear | 3 | 4 | 4 | 4 |
+| Second clear | 3 | 5 | 5 | 4 |
+| Clear 95 | 3 | 98 | 98 | 4 |
+| Clear 96 | 3 | 99 | 99 | 4 |
+| Clear 97 | 3 | 99 | 99 | 4 |
+
+With the empty list every query returned zero. The same two counters advanced in both runs. Every clear left all 256 inventory records unchanged. We checked the equipment names and CRC-32 values on every occupied slot after each command.
+
+We also ran the add command separately with the formation update replaced by a call counter. Start both item counts at 3, 98 or 99. The shared prefix selected both items, the full name of row 5 selected only 81, row 6 only 161 and an unknown name neither. Each of these 12 runs allocated a slot. With all 400 slots occupied, the command left the roster and inventory unchanged and skipped the formation update.
+
+[Question 28](mysteries.md#patapon-1) asks whether the equipment screen or a later save uses those counts. The [community sources](community-knowledge.md#colony-roster) do not document this sequence.
 
 </details>
 

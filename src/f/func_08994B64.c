@@ -1,6 +1,6 @@
 #include "common.h"
 
-typedef struct {
+typedef struct Obj_08994B64 {
     u8 pad_00[0x1058];
     void *unk_1058;
     s32 unk_105C;
@@ -18,7 +18,8 @@ void func_08925AB0(void *);
 void func_08925F04(void *, s32, s32);
 void *func_08995730(void *, s32, s32);
 void func_089A2C3C(void *, void *, s32, s32);
-void func_089B6BE8(void *, void *, s32, s32);
+struct Obj_089B6BE8;
+struct Obj_089B6BE8 *func_089B6BE8(struct Obj_089B6BE8 *, void *, s32, char *);
 void func_089B8AEC(void *, void *, s32, s32);
 
 extern u8 D_08A485BC[];
@@ -70,7 +71,7 @@ S *func_08994B64(S *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk_1058 = D_08A485CC;
     arg0->unk_105C = arg1;
     arg0->unk_1060 = arg3;
-    func_089B6BE8(arg0->unk_1070, arg0, arg1, arg3);
+    func_089B6BE8((struct Obj_089B6BE8 *)arg0->unk_1070, arg0, arg1, (char *)arg3);
     func_089B8AEC(arg0->unk_7800, arg0, arg1, arg3);
     func_089A2C3C(arg0->unk_AA90, arg0, arg1, arg3);
     func_08995730(arg0->unk_46180, arg1, (s32)arg0);

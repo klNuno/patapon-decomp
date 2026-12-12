@@ -39,6 +39,8 @@ The sources above leave open how the game links a cap to a member of the army. T
 
 The sources above leave open whether the [colony messages](#colony-and-deployment-messages) ever accompany a change in the army. The European executable has a command that [resets the roster to three members](discoveries.md#-clearing-the-colony-roster-leaves-three-patapons) and a separate command that looks up a count in the formation. [Question 27](mysteries.md#patapon-1) asks which events use them.
 
+The two starting items have their own counters. In [a simulation of the European commands](discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts), clearing the roster after adding a fourth member left both counts at four. We chose the command sequence. The sources above give no example of it in play. [Question 28](mysteries.md#patapon-1) asks whether a player can use those extra copies.
+
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).

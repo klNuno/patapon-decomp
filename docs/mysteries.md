@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 27 open questions, 13 concern Patapon 1 (1 to 9 and 24 to 27), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6, 24, 25, 26 and 27 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 28 open questions, 14 concern Patapon 1 (1 to 9 and 24 to 28), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6, 24, 25, 26, 27 and 28 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -17,6 +17,7 @@ Of the 27 open questions, 13 concern Patapon 1 (1 to 9 and 24 to 27), 6 concern 
 - [ ] 25. If the clock passes 10,000 hours, how many ticks does the game recover after saving and loading? The [save description and script command](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) both cap their answers. Compare the 64-bit field at `+0x321C8` just before saving with the field after loading, before the next update.
 - [ ] 26. Which mission outcomes [restore the battle snapshot](discoveries.md#-each-cap-marks-one-patapon-for-recovery) in modes 2 and 3? Trace the writes to `battle + 0x260` and compare the roster after cap recovery with the roster after saving and loading.
 - [ ] 27. Which events [reset the colony roster to three members](discoveries.md#-clearing-the-colony-roster-leaves-three-patapons)? Do any of them display the colony messages? Check whether any script calls `getColonyBattleUnitCount` between `clearColonyBattleUnit` and the next formation update at `0x0896B980`. Which type names does `0x0896AA80` supply at that point?
+- [ ] 28. Can the player equip a fourth copy of either starting item after [a reset leaves three members](discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts)? Look for a script that adds the starting type before clearing the roster. Compare the equipment menu with the bytes at `save + 0x19E28` and `save + 0x19F68` before and after a reload.
 
 ## Patapon 2
 

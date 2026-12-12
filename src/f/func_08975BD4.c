@@ -1,7 +1,5 @@
-typedef int s32;
+#include "table_088CB068.h"
 
-extern void func_088CB068(s32, s32);
-
-void func_08975BD4(char *arg0, s32 arg1) {
-    func_088CB068(*(s32 *)((*(s32 *)arg0) + 0x10), arg1);
+f32 func_08975BD4(Holder_088CB068 **arg0, s32 arg1) {
+    return func_088CB068((*arg0)->unk_10, arg1);
 }
