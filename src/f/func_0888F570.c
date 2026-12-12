@@ -1,7 +1,6 @@
-typedef int s32;
+struct Object_0888D0FC;
+void func_0888D0FC(struct Object_0888D0FC *);
 
-extern s32 func_0888D0FC(s32);
-
-void func_0888F570(s32 arg0) {
+void func_0888F570(struct Object_0888D0FC *arg0) {
     func_0888D0FC(arg0);
 }

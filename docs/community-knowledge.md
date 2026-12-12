@@ -35,6 +35,10 @@ Our [deployment check](discoveries.md#-your-army-can-be-ready-with-an-empty-slot
 
 The sources above leave open how the game links a cap to a member of the army. The European executable's [two cap commands](discoveries.md#-each-cap-marks-one-patapon-for-recovery) share a flag for each battle slot. A comparison of the roster after different mission outcomes and after reloading would help answer [question 26](mysteries.md#patapon-1).
 
+### Colony roster
+
+The sources above leave open whether the [colony messages](#colony-and-deployment-messages) ever accompany a change in the army. The European executable has a command that [resets the roster to three members](discoveries.md#-clearing-the-colony-roster-leaves-three-patapons) and a separate command that looks up a count in the formation. [Question 27](mysteries.md#patapon-1) asks which events use them.
+
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).

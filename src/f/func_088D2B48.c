@@ -1,7 +1,7 @@
-typedef int s32;
+#include "common.h"
 
-extern s32 func_088D1B24(s32);
+void func_088D1B24(void *, u32);
 
-void func_088D2B48(s32 arg0) {
-    func_088D1B24(arg0);
+void func_088D2B48(void *arg0, u32 ticks) {
+    func_088D1B24(arg0, ticks);
 }

@@ -17,7 +17,7 @@ public:
     virtual s32 unk_08();
 };
 
-void func_088D1B24(S *arg0) {
+void func_088D1B24(S *arg0, u32) {
     if (arg0->unk_10 != 0) {
         s32 temp = arg0->unk_08();
         func_08882F6C(arg0->unk_10, (u8)temp);

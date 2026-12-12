@@ -40,7 +40,8 @@ s32 func_089A67D8(s32, K_0889667C *);
 s32 func_089429F0(s32, s32, void *);
 void *func_0893D428(char *, s32, s32, s32);
 u8 func_088E61FC(void *, const void *);
-s32 func_0888D0FC(s32);
+struct Object_0888D0FC;
+void func_0888D0FC(struct Object_0888D0FC *);
 s32 func_089608FC(K_0889667C *, void *);
 
 inline void Ptr_0889667C::release() {
@@ -143,7 +144,7 @@ void func_0888CC08(K_0889667C *arg0) {
                 func_08891578(h0.unk_08, h0.unk_00);
             }
         }
-        func_0888D0FC((s32)arg0);
+        func_0888D0FC((Object_0888D0FC *)arg0);
         arg0->unk_380 = 1;
     }
 }

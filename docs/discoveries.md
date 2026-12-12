@@ -29,6 +29,9 @@ Deployment
 Caps
 - 🆕 [Each cap marks one Patapon for recovery](#-each-cap-marks-one-patapon-for-recovery). Two calls for the same battle slot before recovery still save just one member.
 
+Colony roster
+- 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
+
 Play time
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 
@@ -272,6 +275,79 @@ We interpreted the original MIPS instructions at `0x088EBEEC` and `0x088DE800` i
 - Start everyone active with no cap. Vary both binary flags independently on slots 0, 5 and 6 across the first group boundary. Run each combination with model requests always succeeding and again with them always returning null. In 128 runs, 74 reached `0x0896B980`, exactly those with at least one removal.
 
 [Question 26](mysteries.md#patapon-1) covers the mission results and saving. The [community sources](community-knowledge.md#cap-recovery) leave these details open.
+
+</details>
+
+## Colony roster
+
+### 🆕 Clearing the colony roster leaves three Patapons
+
+Even if the army starts full, the script command that clears the colony roster leaves three Patapons of the same type with the same equipment. It resets all 400 slots, then fills the first three again. The other 397 stay free. A script that immediately asks how many Patapons of that type are in the formation can still get the old answer.
+
+📖 Read in the European executable and tested with synthetic rosters. We supplied the list of types for the formation test. We have yet to find which events run these commands or whether players ever see the army in this state.
+
+<details>
+<summary>Technical details</summary>
+
+Check the two script entries and the pair of counter indices in the European `BOOT.BIN`. Each command name follows its function pointer.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+for address, target, name in (
+    (0x089FEDBC, 0x08902AE0, b"clearColonyBattleUnit"),
+    (0x089FED94, 0x08902C4C, b"getColonyBattleUnitCount"),
+):
+    offset = address - 0x08803FAC
+    assert unpack_from("<I", boot, offset)[0] == target
+    assert boot[offset + 4:].split(b"\0", 1)[0] == name
+assert unpack_from("<II", boot, 0x089F934C - 0x08803FAC) == (81, 161)
+```
+
+[clearColonyBattleUnit](../src/f/func_08902AE0.c) follows the state pointer at `D_08AD1E28[0] + 0x42820` and the in-memory save pointer at `state + 0x1498`. Slot `i` starts at `save + 0x20 + 0x104 * i`. The [address helper](../src/f/func_08807190.c) returns that slot and [the reset routine](../src/f/func_088766F0.c) sets its ID at `+0x20` to -1. The stores at `0x08902B68` and `0x08902B6C` write -1 to a separate array at `save + 0x19660 + 4 * i` and the slot number to the member's `+0x24`. The loop bound at `0x08902B74` is 400.
+
+The count at `save + 0x14` falls to zero at `0x08902B9C`. The call at `0x08902BA4` passes `save + 0x0C` to [the routine that fills the roster](../src/f/func_08877260.cpp). It scans from the start for a negative ID at `0x088772CC`, copies the slot number into the ID at `0x088772D8` and increments the count at `0x088772E8`. The outer loop stops after three passes at `0x08877368`.
+
+All three members receive the same identifiers. The prefixes suggest that the two equipment slots hold a weapon and a helmet. The inner loop checks for two entries at `0x08877354` and advances by `0x30` at `0x08877360`. [The hash function](../src/f/func_0888AFAC.c) computes each identifier's CRC-32.
+
+| Identifier | Source | Member field | CRC-32 field |
+|---|---|---|---|
+| Type | `0x089DD510` | `+0x50` | `+0x70` |
+| First item | Pointer at `0x089F9344` | `+0x74` | `+0x94` |
+| Second item | Pointer at `0x089F9348` | `+0xA4` | `+0xC4` |
+
+The broader initialization routine at `0x08876C60` passes `save + 8` to `0x08876F24` at `0x08876C88`. That routine fills the same three slots through the call at `0x08876FC8`, then initializes 256 four-byte records at `save + 0x19CE4`. Records 81 and 161 each get a count of three and two flags set to one. The script command leaves those records alone. What the counters represent remains open.
+
+[getColonyBattleUnitCount](../src/f/func_08902C4C.cpp) answers a different question. It hashes the requested name at `0x08902CA0`, sets the answer to zero at `0x08902CA8` and searches a sorted table in the formation. The pointer and length sit at `state + 0x2458` and `state + 0x245C`. A match returns field `+0x24` of the matching 40-byte record at `0x08902DB0`.
+
+At `0x08876DE0` the broader initialization calls `0x0896B980` with the formation at `state + 0x14A8`. The clear command has no such direct call. `0x0896B980` also runs after a [loss during cap recovery](#-each-cap-marks-one-patapon-for-recovery). It rebuilds the table in three steps.
+
+1. Clear the member counts at `0x0896BA1C` and the number of keys at `0x0896BA48`.
+2. Take a list from `0x0896AA80`, [strip the last extension](../src/f/func_0893D8A8.c) from each name at `0x0896BAD8` and hash it at `0x0896BAE0`.
+3. Read the roster count at `0x0896BB38`. Skip free slots at `0x0896BBD8` and skip types whose hash is absent from the list at `0x0896BC18`. For a match, [look up the type](../src/f/func_0896BFF8.c) at `0x0896BC2C`, [add an entry](../src/f/func_0896BEA4.cpp) if needed at `0x0896BC6C`, store the member pointer at `0x0896BCDC` and update the count at `0x0896BCEC`.
+
+After `make check`, inspect both paths and the count lookup.
+
+```sh
+elf=build/UCES-00995/boot.elf
+dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x08876C60 --stop-address=0x0887739C "$elf"
+"$dump" -d --start-address=0x08902AE0 --stop-address=0x08902DD8 "$elf"
+"$dump" -d --start-address=0x0896B980 --stop-address=0x0896BDB4 "$elf"
+```
+
+We interpreted the original MIPS instructions in isolation, including branch delay slots. We simulated the memory fill, string copy and script argument and return services. To repeat the checks, start with memory filled with `0x55` and set up the pointers above.
+
+- Start with 0, 1, 2, 3, 18, 399 or 400 members. Set the count accordingly, give the occupied slots IDs `1000 + i`, the rest -1 and every slot the reversed index `399 - i`. Run the clear command and `0x08876F24` separately from each starting state. All 14 runs wrote counts 0, 1, 2 and 3 in order and produced identical bytes from `save + 0x0C` up to but excluding `save + 0x19CE0`. We checked the identifiers and their hashes against Python's `zlib.crc32`.
+- For rosters of 0, 1, 3, 18, 77 or 400 members, query the shared type with hash `K`. Try an empty table, either neighbor `K - 1` or `K + 1` alone, both neighbors together, `K` alone with count 7, and all three keys with count 5 for `K`. In all 36 runs the command returned the table value for a hit and zero for a miss.
+
+To test the two commands together, start with 3, 18 or 400 members and one formation entry for `K`. Set its count to 0, 1 or 5 and its pointer at `+0x20` to an array of that many member addresses. Clear the roster, query `K`, run `0x0896B980` and query `K` again. We simulated [the resource pointer](../src/f/func_0886095C.c) and the results of `0x0896AA80`. Supply 136-byte entries with a name at `+4`, using the type identifier followed by `.tmp` for a match. Try an empty list, one match, one unrelated name, an unrelated name followed by a match and two copies of the match.
+
+In all 45 sequences the first query returned the old count. The second returned three if the type appeared once or twice in the list and zero if it was absent. For a hit, the table held the addresses of slots 0, 1 and 2. We have yet to check which names the game supplies or how it orders the commands in play.
+
+[Question 27](mysteries.md#patapon-1) asks when the game runs these steps. The [community sources](community-knowledge.md#colony-roster) leave the connection to the colony messages open.
 
 </details>
 

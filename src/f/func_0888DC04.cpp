@@ -127,7 +127,8 @@ void func_0887100C(void *);
 void func_08871034(void *);
 void func_08871058(void *);
 void func_08871080(void *);
-extern s32 func_0888D0FC(s32);
+struct Object_0888D0FC;
+void func_0888D0FC(struct Object_0888D0FC *);
 void func_0888DFF8(E *, f32);
 s32 func_0888E050(void *, void *);
 R *func_0888E0BC(void *);
@@ -183,7 +184,7 @@ void func_0888DC04(W *arg0, s32 arg1, B *arg2) {
     void *temp15;
     void *temp16;
 
-    func_0888D0FC((s32)arg0);
+    func_0888D0FC((Object_0888D0FC *)arg0);
     func_0896937C((s32)arg0, arg1);
     func_08960AE4(arg0, func_08976100(0, D_089FA2F0));
     temp4 = (arg0->unk_694 = func_08976100(0x1A, (char *)arg2->unk_60));
