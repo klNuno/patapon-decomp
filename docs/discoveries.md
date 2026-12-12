@@ -36,6 +36,7 @@ Caps
 Pickups
 - 🆕 [The pickup list stops at 32 items](#-the-pickup-list-stops-at-32-items). In a simulation, three more items still reached the inventory. Caps had their own count.
 - 🆕 [Subtracting an item can raise the stock count](#-subtracting-an-item-can-raise-the-stock-count). In a simulation the stock rose from three copies to four after one subtraction.
+- 🆕 [Two commands named itemSub can change stock in opposite directions](#-two-commands-named-itemsub-can-change-stock-in-opposite-directions). With three copies in stock, the same request left two or four in a simulation.
 
 Colony roster
 - 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
@@ -497,6 +498,91 @@ int main(void) {
 C
 "$tmp/check"
 ```
+
+</details>
+
+### 🆕 Two commands named itemSub can change stock in opposite directions
+
+Start with three copies of an item and ask to spend one. One version of the command leaves two copies immediately. The other records a loss of one for the battle, yet the inventory can end up with four. At the usual limit of 99, the second version can even leave 100 copies in memory.
+
+📖 We ran both versions of the European code with test inventories. We chose the commands and the mode. We have yet to see a mission produce this result or a menu show 100 copies. [Question 33](mysteries.md#patapon-1) tracks what the player would see.
+
+<details><summary>Technical details</summary>
+
+The European executable pairs the same two names with different functions. Each address in the first column points to a little-endian function pointer followed by the command name.
+
+| Address | Command | Effect |
+|---|---|---|
+| `0x089FB208` | [itemAdd](../src/f/func_088ABF08.c) | Queue +1 per copy |
+| `0x089FB21C` | [itemSub](../src/f/func_088ABFD0.c) | Queue -1 per copy |
+| `0x08A001F0` | [itemAdd](../src/f/func_08911A0C.c) | Add directly at `0x08911A5C` |
+| `0x08A00204` | [itemSub](../src/f/func_08911A88.cpp) | Subtract directly at `0x08911AD8` |
+| `0x08A00218` | [itemGetBelongNum](../src/f/func_08911B04.cpp) | Read stock at `0x08911B54` |
+
+The direct call loads the requested quantity into `a2` at `0x08911AD4`. For one copy it passes 1 to [the subtraction routine](../src/f/func_08945FEC.c). The [battle update](../src/f/func_0891BFFC.c) passes -1 to the same routine at `0x0891C100` in mode 1. Mode 2 discards the queued changes. [The stock reader](../src/f/func_08946070.c) loads a signed byte at `0x08946080`.
+
+Order matters near the limit. [Addition](../src/f/func_08945F18.c) compares the sum with 99 at `0x08945F7C` and stores the smaller value at `0x08945F9C`. Subtraction only checks the lower bound of zero. Starting from 99, a queued addition followed by a queued subtraction gives 99 then 100. In reverse order it gives 100 then 99. [The temporary count](../src/f/func_088AC098.c) reports zero change in both orders.
+
+| Starting stock | Commands for item 81 | Direct | Queued, mode 1 | Queued, mode 2 |
+|---:|---|---:|---:|---:|
+| 3 | Subtract one | 2 | 4 | 3 |
+| 99 | Subtract one | 98 | 100 | 99 |
+| 99 | Add one, subtract one | 98 | 100 | 99 |
+| 99 | Subtract one, add one | 99 | 99 | 99 |
+
+To reproduce the instruction trace, start each column with fresh buffers from the [pickup test](#-the-pickup-list-stops-at-32-items). Set the byte at `save + 0x19E28` to the starting stock. Item 81 has category 2 and avoids the special reset for category 5.
+
+1. For the direct commands, pass a context in `a0` with pointers to `save + 0x19CE0` and the first item row at offsets `+0x10` and `+0x14`. Pass two words in `a1`, the item ID and a positive quantity. Use the same argument and return stubs as in the pickup test. The battle queue stays empty.
+2. For the queued commands, keep the same arguments and follow the pickup test through the inventory update. Check that the stock byte stays unchanged until the update.
+3. Read back through `itemGetBelongNum` with the direct context, 81 in the first argument word and a writable second word. The store at `0x08911B5C` fills that word. It agreed with the byte in all 60 runs, covering five starting counts (0, 3, 97, 98 and 99), four sequences (the three above and subtracting two) and the three paths.
+
+Run this independent check from the repository root with Python 3. It reads the names, call targets and bounds from your dump and repeats the arithmetic for the last two rows. It does not execute the game.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+base = 0x08803FAC
+
+def word(address):
+    return unpack_from("<I", boot, address - base)[0]
+
+for address, target, name in (
+    (0x089FB208, 0x088ABF08, b"itemAdd"),
+    (0x089FB21C, 0x088ABFD0, b"itemSub"),
+    (0x08A001F0, 0x08911A0C, b"itemAdd"),
+    (0x08A00204, 0x08911A88, b"itemSub"),
+    (0x08A00218, 0x08911B04, b"itemGetBelongNum"),
+):
+    assert word(address) == target
+    assert boot[address - base + 4:].split(b"\0", 1)[0] == name
+
+for pc, target in (
+    (0x08911A5C, 0x08945F18), (0x0891C0E4, 0x08945F18),
+    (0x08911AD8, 0x08945FEC), (0x0891C100, 0x08945FEC),
+    (0x08911B54, 0x08946070),
+):
+    assert word(pc) == (3 << 26) | (target >> 2)
+
+low, high = word(0x08A03F74), word(0x089E9418)
+assert (low, high) == (0, 99)
+
+def stock(changes, queued):
+    count = high
+    for change in changes:
+        if change > 0:
+            count = min(high, count + change)
+        else:
+            quantity = change if queued else -change
+            count = max(low, count - quantity)
+    return count
+
+for changes in ((1, -1), (-1, 1)):
+    print(changes, stock(changes, False), stock(changes, True))
+```
+
+The two lines end in `98 100` and `99 99`.
 
 </details>
 

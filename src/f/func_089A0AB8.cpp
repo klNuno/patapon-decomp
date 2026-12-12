@@ -76,7 +76,7 @@ s32 func_0888AFF4(s32);
 void func_08993614(void *);
 s32 func_0899F140(s32);
 void func_089A0D04(F *, s32, E *);
-extern f32 D_08A06F10[], D_08A06F18[], D_08A06F1C[];
+extern f32 D_08A06F14[], D_08A06F18[], D_08A06F1C[];
 extern u8 D_08A44A3C[], D_08A48658[];
 
 void func_089A0AB8(S *arg0, s32 arg1) {
@@ -111,7 +111,7 @@ void func_089A0AB8(S *arg0, s32 arg1) {
     t = func_08858BB4();
     if ((o = (O *)func_08827A50(0x24, func_08858BB4())) != NULL) {
         x = func_0888AFF4(arg1);
-        a[0] = D_08A06F10[1];
+        a[0] = D_08A06F14[0];
         a[1] = D_08A06F18[0];
         a[2] = D_08A06F1C[0];
         o->unk_10 = D_08A44A3C;

@@ -39,6 +39,8 @@ The sources above leave open how the game links a cap to a member of the army. T
 
 The sources above leave the pickup limit open. In a test of the European executable, [the list stopped at 32 entries](discoveries.md#-the-pickup-list-stops-at-32-items). The cap count used a separate command. A [subtraction raised the inventory count](discoveries.md#-subtracting-an-item-can-raise-the-stock-count) in one mode. [Questions 31 and 32](mysteries.md#patapon-1) ask when a player could see either effect.
 
+The reports above give no example of stock passing 99. In the European executable, [two commands share the name `itemSub`](discoveries.md#-two-commands-named-itemsub-can-change-stock-in-opposite-directions). In our test the direct command reduced 99 copies to 98, while a queued subtraction in mode 1 left 100. [Question 33](mysteries.md#patapon-1) asks whether the equipment menu can show that count.
+
 ### Colony roster
 
 The sources above leave open whether the [colony messages](#colony-and-deployment-messages) ever accompany a change in the army. The European executable has a command that [resets the roster to three members](discoveries.md#-clearing-the-colony-roster-leaves-three-patapons) and a separate command that looks up a count in the formation. [Question 27](mysteries.md#patapon-1) asks which events use them.

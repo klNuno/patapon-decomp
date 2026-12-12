@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 32 open questions, 18 concern Patapon 1 (1 to 9 and 24 to 32), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 32 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 33 open questions, 19 concern Patapon 1 (1 to 9 and 24 to 33), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 33 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -22,6 +22,7 @@ Of the 32 open questions, 18 concern Patapon 1 (1 to 9 and 24 to 32), 6 concern 
 - [ ] 30. Can a mission ever pass a whole beat in one call to the [rhythm clock](discoveries.md#-the-clock-counts-at-most-one-half-beat-per-update)? Log the tick count passed at `0x08956594` and the scale at `+0x1C`. Compare the beat flag at `+0x2E` with the timing of the next accepted drum hit.
 - [ ] 31. Can a mission award more than 32 items, and which of them appear on screen? Compare the [pickup list](discoveries.md#-the-pickup-list-stops-at-32-items) at `0x0891FE28` with the quantities passed to the inventory at `0x0891C0E4`. Check caps separately with `getPickupCapCount`.
 - [ ] 32. Does any mission send [a subtraction](discoveries.md#-subtracting-an-item-can-raise-the-stock-count) from `itemSub` to the inventory in mode 1? Trace the negative quantity from `0x088AC058` to `0x0891C100` and compare the affected count before and after a reload.
+- [ ] 33. Can the equipment menu show [100 copies of an item](discoveries.md#-two-commands-named-itemsub-can-change-stock-in-opposite-directions)? Starting with 99, watch which `itemSub` runs and compare the byte at `save + 0x19E28` for item 81 with the result of `itemGetBelongNum` and the number on screen. Check again after one more pickup.
 
 ## Patapon 2
 
