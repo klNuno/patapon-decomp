@@ -77,6 +77,8 @@ In a separate test, [a repeated request delayed a pending event](discoveries.md#
 
 The [two positions for code 3](discoveries.md#-code-3-can-put-a-point-halfway-down-the-left-edge) come from a test of the European executable with synthetic coordinates. The sources listed here do not identify what the two routines position. [Question 42](mysteries.md#patapon-1) follows the points to the next calls.
 
+The [delay between full size and placement](discoveries.md#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents) comes from tracing the timer and drawing calls with sample data. [Question 43](mysteries.md#patapon-1) asks whether that sequence occurs during play. None of the sources here identifies the screen.
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.

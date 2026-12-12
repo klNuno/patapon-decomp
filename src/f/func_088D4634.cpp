@@ -32,7 +32,8 @@ public:
     u32 unk_8E4;
 };
 
-void func_0892D030(S_088D4634 *, s32);
+class S_0892D030;
+void func_0892D030(S_0892D030 *, s32);
 
 void func_088D4634(S_088D4634 *arg0, s32 arg1) {
     s32 s;
@@ -44,7 +45,7 @@ void func_088D4634(S_088D4634 *arg0, s32 arg1) {
         }
         arg0->unk_8E4 += arg1;
     }
-    func_0892D030(arg0, arg1);
+    func_0892D030((S_0892D030 *)arg0, arg1);
     if (arg0->unk_718 == 4) {
         arg0->unk_6E0->v4(arg1);
     }

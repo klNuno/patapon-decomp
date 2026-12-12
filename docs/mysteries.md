@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 42 open questions, 28 concern Patapon 1 (1 to 9 and 24 to 42), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 42 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 43 open questions, 29 concern Patapon 1 (1 to 9 and 24 to 43), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 43 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -32,6 +32,7 @@ Of the 42 open questions, 28 concern Patapon 1 (1 to 9 and 24 to 42), 6 concern 
 - [ ] 40. Can a mission reuse [old layout values](discoveries.md#-a-layout-query-can-leave-two-old-values-in-place) after a group disappears? Trace `getLivingLayoutInfo` at `0x088E7E0C` across the last member's departure. If both flags clear, watch whether the script reads slots 4 and 5 before writing them again, and record any visible change.
 - [ ] 41. Which mission uses [the delayed event](discoveries.md#-a-second-request-can-delay-a-pending-event)? Look for a 2 at offset `+0x10` in the records read by `0x088D2DCC`. Watch requests at `0x088D2B50` and count updates at `0x088D1B24` between them. Can a repeat delay a visible event, and how often does the object update?
 - [ ] 42. What uses [the two positions for code 3](discoveries.md#-code-3-can-put-a-point-halfway-down-the-left-edge)? Trace the points passed to the virtual calls at `0x088D4834` and `0x0891ECEC` when the caller reads code 3. Does either point reach the screen?
+- [ ] 43. Which screen uses [the growing rectangle](discoveries.md#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents)? Watch the object at `+0x28C60` during play. Does the timer ever hit its duration exactly with `+0x734` clear, and does a draw fall between that update and the next one?
 
 ## Patapon 2
 

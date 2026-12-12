@@ -1,13 +1,6 @@
 #include "point_088D5794.h"
 
 typedef struct {
-    u8 pad_00[0xC];
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-} T;
-
-typedef struct {
     u8 pad_00[0x708];
     f32 unk_708;
     f32 unk_70C;
@@ -20,13 +13,11 @@ typedef struct {
     f32 unk_87C;
 } S;
 
-extern const T D_08A02A3C[];
-
 void func_0892DE0C(Point_088D5794 *arg0, S *arg1, s32 arg2) {
-    T t;
+    Row_08A02A3C t;
     f32 x;
     f32 y;
-    const T *p;
+    const Row_08A02A3C *p;
 
     p = &D_08A02A3C[arg1->unk_868];
     t = *p;

@@ -27,6 +27,15 @@ typedef struct Point_088D5794 {
 extern "C" {
 #endif
 
+typedef struct {
+    u8 pad_00[0xC];
+    f32 unk_0C;
+    f32 unk_10;
+    f32 unk_14;
+} Row_08A02A3C;
+
+extern const Row_08A02A3C D_08A02A3C[];
+
 Point_088D5794 func_088D5794(const void *, s32);
 
 #ifdef __cplusplus

@@ -35,6 +35,7 @@ Mission scripts
 
 Positioning
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
+- 🆕 [A rectangle can reach full size before the game places its contents](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). The two steps can fall on separate updates when the timer lands exactly on its limit.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -562,7 +563,7 @@ We also replayed these rows against the original instructions through both virtu
 
 Imagine a rectangle around an object. Two routines agree on three places along its top edge, at the left corner, the middle and the right corner. Give both routines code 3 and one picks the middle of the left edge. The other goes back to the top left corner.
 
-📖 We traced the European code with sample coordinates and stopped where each routine hands off the point. We used smaller Y values for the top of the rectangle. We have yet to identify what the game places there or whether a player can see the difference. See [question 42](mysteries.md#patapon-1).
+📖 The table below shows where each routine hands off the point in a trace of the European code with sample coordinates. We used smaller Y values for the top of the rectangle. We have yet to identify what the game places there or whether a player can see the difference. See [question 42](mysteries.md#patapon-1).
 
 <details><summary>Technical details</summary>
 
@@ -582,6 +583,8 @@ To follow the calls in a local European `BOOT.BIN`, subtract `0x08803FAC` from e
 3. [The shared calculation](../src/f/func_088D5794.cpp) at `0x088D5794` reads X, Y, width and height from four floats starting at `+0x700`. Its six jump targets start at `0x089E0D70`. Selector 2 goes to `0x088D5804` and subtracts half the width from X. Selector 3 goes to `0x088D5838` and also subtracts half the height from Y. [The entry at `0x088D58F0`](../src/f/func_088D58F0.c) jumps straight to this calculation.
 
 A [related routine](../src/f/func_0892DE0C.c) at `0x0892DE0C` uses the same six offsets from a different starting point. It reads a row number at `+0x868` and copies a 24-byte row from `0x08A02A3C`. It subtracts the last two floats in the row times the scale factors at `+0x878` and `+0x87C` from the coordinates at `+0x860` and `+0x864`, respectively. Its jump table starts at `0x089E6FCC`. The two direct calls above bypass this adjustment.
+
+The [update at `0x0892D030`](../src/f/func_0892D030.cpp) uses those same two floats at `+0x878` as its target. The sign of target X decides which axis it limits. To check this, set mode `+0x718` to 2, the timer at `+0x710` to 2 of 4, byte `+0x899` to 1 and the starting point at `+0x870` to `(2, 4)`. Pass a time step of zero and let the two child calls return without changing the object. With target `(-1, 1)`, the midpoint is `(0.5, 2.5)`. At `0x0892D384`, the code caps Y at the float near -0.01 stored at `0x08A02A6C`. The point at `+0x880` becomes `(0.5, -0.01)` to two decimal places. For nonnegative target X, the call at `0x0892D36C` instead sets a lower bound on X from `0x089E6FC8`, about 0.01. These are intermediate values. We have yet to trace them to a screen.
 
 We also traced a path that uses the adjustment. The tables at [`0x08A46228`](../src/f/func_088D4300.c) and [`0x08A4694C`](../src/f/func_0890FD98.cpp) both have the first caller at `+0x2C` and the related routine at `+0x1C`. To repeat the test with either table, put its address at the start of the object. Keep code 3, the dimensions above and the byte at `+0x899` set to 1. Set `+0x734` to 1, `+0x718` to 5 and `+0x714` to 0. Put `(100, 60)` at `+0x860`, row 0 at `+0x868` and scales `(2, 0.5)` at `+0x878`. The virtual call at `0x088D4D08` uses selector 2. Row 0 ends in `(0, 72)`, so the adjusted center is `(100, 24)`. With both tables the point passed on at `0x088D4D74` was `(80, 24)`.
 
@@ -612,6 +615,62 @@ int main() {
 }
 CPP
 "$tmp/check"
+```
+
+</details>
+
+### 🆕 A rectangle can reach full size before the game places its contents
+
+A growing rectangle can finish expanding and still wait for another update to pass on the point where its contents go. It happens when the timer lands exactly on the duration. Jump straight past it and both steps can happen together.
+
+📖 We traced the European game code with a sample rectangle and one item. We stopped at the drawing calls. We have yet to identify the screen, the time between calls or what a player can see there. See [question 43](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+Start in mode 2 with elapsed time 0 and duration 4. Set the center to `(100, 60)`, width to 40 and height to 20. Run one update followed by one draw on each row, keeping the timer and mode from the previous row. Leave the flag at `+0x734` at zero and use [code 3](#-code-3-can-put-a-point-halfway-down-the-left-edge) with zero offsets.
+
+| Time added | Elapsed after update | Mode | Rectangle | Point sent to child | Child updated before timer |
+| ---: | ---: | ---: | --- | --- | --- |
+| 3 | 3 | 2 | 30 × 15 | None | No |
+| 1 | 4 | 2 | 40 × 20 | None | No |
+| 1 | 4 | 4 | 40 × 20 | (80, 50) | No |
+| 1 | 4 | 4 | 40 × 20 | (80, 50) | Yes |
+
+To trace it in a local UCES-00995 `BOOT.BIN`, subtract `0x08803FAC` from the addresses below for file offsets. Read words in little-endian order.
+
+1. At `0x088D81E4`, the game calls [the initializer](../src/f/func_0891EA10.c) with the object at offset `+0x28C60`. It sets the method table to `0x08A46BE8` and the pointer at `+0x4E30` to the child at `+0x940`. [The base initializer](../src/f/func_088D4ED4.cpp) clears `+0x734`. The timer and dimensions above are test inputs.
+2. [The update](../src/f/func_088DE1D4.cpp) passes that object to [the timer wrapper](../src/f/func_0891EBCC.c) at `0x088DE270`. It calls `0x0891E298` at `0x0891EBF4` only if mode `+0x718` is already 4. The call at `0x0891EC00` then [advances the timer](../src/f/func_088D4F70.cpp). At `0x088D4F8C` it tests whether duration `+0x714` is strictly less than the new elapsed time `+0x710`. If so, modes 2 and 3 become 4 and the timer resets to the duration.
+3. [The draw path](../src/f/func_088DE2E4.cpp) calls slot `+0x14` at `0x088DE3E8`. [The dispatcher](../src/f/func_088D5264.cpp) calls slot `+0x28` first at `0x088D5278`. [The rectangle routine](../src/f/func_088D5000.c) scales the width and height at `+0x708` and `+0x70C` by elapsed time divided by duration in modes 2 and 3, or uses full size in mode 4. If the 48-byte allocation succeeds, inspect the four XYZ triples through `t0` on entry to `0x08814E2C` after the call at `0x088D523C` and its delay slot.
+4. With the flag clear, only mode 4 reaches slot `+0x2C` at `0x088D52A4`. With the flag set, the dispatcher calls that slot regardless of mode at `0x088D52B8`. [The point routine](../src/f/func_0891EC3C.cpp) passes `(80, 50)` to [the child](../src/f/func_0891E54C.cpp) at `0x0891ECEC`.
+
+The child can still move the point. Here is how to reproduce the next call. For code 3 at child offset `+4`, set the float pointed to by `+8` to 8, the floats at `+0x18` and `+0x10` to zero, `+0x48` to 40 and the count at `+0x28CC` to 3. The child adds `(40 - 8 × 3) / 2` to X and 16 to Y. Give it one 80-byte record through `+0x2884`, count 1 at `+0x2888`, with local coordinates `(2, 3)` at record offset `+0x20`. At `0x0891E83C`, the copy passed to `0x088B0338` has `(90, 69)` at `a1 + 0x20`.
+
+The reverse transition has its own boundary. Start in mode 5 with 3 of 4 units elapsed. Adding 1 puts all four vertices at `(100, 60, 0)` and the call still goes through. Adding 2 instead switches to mode 1 and skips even the allocation. This concerns the rectangle call only.
+
+Run this Python 3 example from the repository root with your own European executable. It checks the method slots and the unsigned comparison, then models the table above. It leaves out allocation, the child code and rendering.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08803FAC)[0]
+
+assert [word(0x08A46BE8 + slot) for slot in (0x14, 0x28, 0x2C)] == [
+    0x088D5264, 0x088D5000, 0x0891EC3C
+]
+assert word(0x088D4F8C) == 0x0065082B  # sltu at, v1, a1
+elapsed, duration, mode = 0, 4, 2
+for step in (3, 1, 1, 1):
+    update = mode == 4
+    elapsed += step
+    if elapsed > duration:
+        elapsed, mode = duration, 4
+    scale = elapsed / duration
+    point = (80, 50) if mode == 4 else None
+    print(step, elapsed, mode, 40 * scale, 20 * scale, point, update)
 ```
 
 </details>
