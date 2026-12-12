@@ -42,7 +42,8 @@ void func_08852EDC(void *, s32);
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
 s32 func_088C6454(u8 *);
-void func_088E41A4(s32, s32);
+struct S_088E3B20;
+void func_088E41A4(struct S_088E3B20 *, s32);
 void func_088E44CC(Obj_088FEF10 *, s32, s32);
 void func_088E478C(u8 *, s32);
 s32 func_088E4ED4(u8 *);
@@ -61,7 +62,7 @@ void func_088FEF10(Arg_088FEF10 *arg0, void *arg1) {
         a = func_0885356C(arg1, 0, 1, 4);
         func_088E44CC(&o, h, *a);
         if (func_088E4ED4(o.unk_08.unk_00) != 0) {
-            func_088E41A4(h, *a);
+            func_088E41A4((struct S_088E3B20 *)h, *a);
         }
         func_08852EDC(arg1, n + 1);
         func_08852F00(arg1, 0);

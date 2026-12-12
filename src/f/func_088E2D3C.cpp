@@ -1,4 +1,4 @@
-#include "common.h"
+#include "list_088E2D3C.h"
 
 extern "C" {
 
@@ -9,37 +9,6 @@ typedef struct S088CE0C0 {
     s32 unk_20;
 } S088CE0C0;
 
-class V_088E2D3C {
-public:
-    u8 pad_00[0x28];
-    virtual void unk_08();
-    virtual void unk_0C();
-    virtual void unk_10();
-    virtual void unk_14();
-    virtual void unk_18();
-    virtual void unk_1C();
-    virtual void unk_20();
-    virtual void unk_24();
-    virtual void unk_28();
-    virtual void unk_2C();
-};
-
-struct SP_088E2D3C {
-    s32 unk_00;
-    s32 unk_04;
-    V_088E2D3C *unk_08;
-    s32 *unk_0C;
-    SP_088E2D3C(const SP_088E2D3C &o) {
-        unk_00 = o.unk_00;
-        unk_04 = o.unk_04;
-        unk_08 = o.unk_08;
-        unk_0C = o.unk_0C;
-        if (unk_08 != NULL) {
-            ++*unk_0C;
-        }
-    }
-};
-
 typedef struct N_088E2D3C {
     struct N_088E2D3C *unk_00;
     struct N_088E2D3C *unk_04;
@@ -49,12 +18,12 @@ typedef struct N_088E2D3C {
     SP_088E2D3C unk_20;
 } N_088E2D3C;
 
-typedef struct {
+struct T_088E2D3C {
     u8 pad_00[0x14];
     S088CE0C0 unk_14;
     u8 pad_38[0x4];
     S088CE0C0 unk_3C;
-} T_088E2D3C;
+};
 
 void func_088802D0(s32 *, S088CE0C0 *, s32);
 void func_088804B4(s32 *, S088CE0C0 *);
@@ -77,7 +46,7 @@ inline s32 func_088E2D3C_link(S088CE0C0 *l, N_088E2D3C *n) {
     return r;
 }
 
-SP_088E2D3C func_088E2D3C(T_088E2D3C *arg1) {
+void func_088E2D3C(SP_088E2D3C *out, T_088E2D3C *arg1) {
     s32 sp1C;
     s32 sp18;
     N_088E2D3C *n;
@@ -92,7 +61,7 @@ SP_088E2D3C func_088E2D3C(T_088E2D3C *arg1) {
         }
     }
     n->unk_20.unk_08->unk_2C();
-    return n->unk_20;
+    out->copy(n->unk_20);
 }
 
 }

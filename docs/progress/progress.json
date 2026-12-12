@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "commit": "40248c2",
+ "commit": "6ce8b10",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function of BOOT.BIN .text (config/<VERSION>/functions.tsv). asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 1717912,
   "levels": {
    "asm": {
-    "functions": 1064,
-    "bytes": 476460
+    "functions": 1059,
+    "bytes": 473364
    },
    "c": {
-    "functions": 8691,
-    "bytes": 1241452
+    "functions": 8696,
+    "bytes": 1244548
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 29110,
-   "m2c_names": 16102,
-   "d_globals": 4641,
-   "func_calls": 17054
+   "unk_fields": 29158,
+   "m2c_names": 16113,
+   "d_globals": 4644,
+   "func_calls": 17098
   },
   "sony_functions": 1313,
   "sony_bytes": 196584,
@@ -3815,7 +3815,9 @@
   ["func_088E35D0","0x088E35D0",252,"src/f/func_088E35D0.cpp",6,2,0,0,"c"],
   ["func_088E36CC","0x088E36CC",72,"src/f/func_088E36CC.c",2,3,0,0,"c"],
   ["func_088E399C","0x088E399C",68,"src/f/func_088E399C.c",2,6,0,0,"c"],
+  ["func_088E3B20","0x088E3B20",772,"src/f/func_088E3B20.cpp",9,3,0,9,"c"],
   ["func_088E3E24","0x088E3E24",84,"src/f/func_088E3E24.c",2,3,0,3,"c"],
+  ["func_088E41A4","0x088E41A4",808,"src/f/func_088E41A4.cpp",10,2,0,11,"c"],
   ["func_088E44CC","0x088E44CC",80,"src/f/func_088E44CC.c",3,5,0,0,"c"],
   ["func_088E451C","0x088E451C",8,"src/f/func_088E451C.c",1,1,0,0,"c"],
   ["func_088E4524","0x088E4524",420,"src/f/func_088E4524.cpp",5,3,0,7,"c"],
@@ -6365,6 +6367,7 @@
   ["func_08959EE4","0x08959EE4",188,"src/f/func_08959EE4.cpp",5,2,0,2,"c"],
   ["func_08959FA0","0x08959FA0",172,"src/f/func_08959FA0.cpp",4,3,0,0,"c"],
   ["func_0895A04C","0x0895A04C",8,"src/f/func_0895A04C.c",1,2,0,0,"c"],
+  ["func_0895A064","0x0895A064",580,"src/f/func_0895A064.cpp",8,1,0,8,"c"],
   ["func_0895A2A8","0x0895A2A8",12,"src/f/func_0895A2A8.c",1,1,0,0,"c"],
   ["func_0895A2B4","0x0895A2B4",16,"src/f/func_0895A2B4.c",1,1,0,0,"c"],
   ["func_0895A2C4","0x0895A2C4",8,"src/f/func_0895A2C4.c",1,1,0,0,"c"],
@@ -7665,6 +7668,7 @@
   ["func_08996A60","0x08996A60",120,"src/f/func_08996A60.c",0,1,0,0,"c"],
   ["func_08996AD8","0x08996AD8",924,"src/f/func_08996AD8.c",40,5,13,11,"c"],
   ["func_08996E74","0x08996E74",536,"src/f/func_08996E74.cpp",7,2,1,12,"c"],
+  ["func_0899708C","0x0899708C",640,"src/f/func_0899708C.cpp",12,4,0,11,"c"],
   ["func_0899730C","0x0899730C",188,"src/f/func_0899730C.cpp",4,2,0,2,"c"],
   ["func_08997830","0x08997830",568,"src/f/func_08997830.cpp",12,1,0,10,"c"],
   ["func_08997A68","0x08997A68",8,"src/f/func_08997A68.c",1,1,0,0,"c"],
@@ -8178,6 +8182,7 @@
   ["func_089B73B4","0x089B73B4",56,"src/f/func_089B73B4.cpp",0,1,0,3,"c"],
   ["func_089B73EC","0x089B73EC",164,"src/f/func_089B73EC.c",6,2,1,3,"c"],
   ["func_089B7490","0x089B7490",1344,"src/f/func_089B7490.c",18,2,5,22,"c"],
+  ["func_089B79D0","0x089B79D0",296,"src/f/func_089B79D0.cpp",9,1,3,5,"c"],
   ["func_089B7FA4","0x089B7FA4",240,"src/f/func_089B7FA4.c",3,3,4,4,"c"],
   ["func_089B8094","0x089B8094",260,"src/f/func_089B8094.c",3,3,4,4,"c"],
   ["func_089B84A4","0x089B84A4",352,"src/f/func_089B84A4.cpp",5,2,2,5,"c"],
