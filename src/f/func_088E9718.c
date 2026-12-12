@@ -19,7 +19,7 @@ extern void func_08852F00(void *, s32);
 extern s32 *func_0885356C(void *, s32, s32, s32);
 extern s32 func_08852BA8(void *);
 extern void *func_08899E18(s32, s32);
-extern void func_088B4788(u8 *, s32, s32, f32, f32);
+extern void func_088B4788(u8 *, char *, s32, f32, f32);
 
 void func_088E9718(S *arg0, void *arg1) {
     s32 *a = func_0885356C(arg1, 0, 1, 4);
@@ -31,7 +31,7 @@ void func_088E9718(S *arg0, void *arg1) {
     s32 u;
     U *v;
     u8 *w;
- 
+
     t += *d;
     p = arg0->unk_14;
 
@@ -42,7 +42,7 @@ void func_088E9718(S *arg0, void *arg1) {
             if (v != NULL) {
                 w = v->unk_7D50;
                 if (w != NULL) {
-                    func_088B4788(w, t, 0, *b, *c);
+                    func_088B4788(w, (char *)t, 0, *b, *c);
                 }
             }
         }

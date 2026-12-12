@@ -37,7 +37,7 @@ extern void *D_08AD8DD8[];
 void func_08864A30(L *);
 void func_08864A68(L *, s32);
 
-void func_088DDDFC(void) {
+void func_088DDDFC(void *arg0) {
     L temp;
     func_08864A30(&temp);
     S *temp2 = (S *)D_08AD8DD8[0];

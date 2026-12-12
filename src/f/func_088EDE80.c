@@ -22,7 +22,7 @@ s32 func_089A8D10(s32, s32);
 void func_088AE2A8(void *);
 void func_0882687C(u16 *, void *);
 R_088EDE80 *func_08899E18(s32, s32);
-void func_088B47F4(u8 *, f32, f32, u16 *, s32);
+void *func_088B47F4(u8 *, u16 *, f32, s32, f32);
 
 void func_088EDE80(A_088EDE80 *arg0, void *arg1) {
     u16 buf[0x400];
@@ -48,7 +48,7 @@ void func_088EDE80(A_088EDE80 *arg0, void *arg1) {
         if (r != NULL) {
             q = r->unk_7D50;
             if (q != NULL) {
-                func_088B47F4(q, *b, *c, buf, 0);
+                func_088B47F4(q, buf, *b, 0, *c);
             }
         }
     }

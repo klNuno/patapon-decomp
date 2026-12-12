@@ -13,7 +13,7 @@ typedef struct {
 
 void func_08924230(U *, T *);
 
-void func_08920CFC(U *arg0, s32 arg1) {
+void func_08920CFC(U *arg0, s32 arg1, f32 arg2, f32 arg3) {
     T temp;
 
     temp.unk_08 = 1;

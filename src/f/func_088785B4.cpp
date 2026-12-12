@@ -45,7 +45,7 @@ struct T {
 s32 func_088586E8(void);
 u8 *func_089B53CC(s32);
 f32 func_08866564(f32, s32, s32);
-void func_0887B9C0(f32, u8 *);
+void func_0887B9C0(u8 *, f32);
 void func_0883D7C4(s32, s32);
 s32 func_0883C8A4(s32);
 void func_088793A0(void *);
@@ -54,7 +54,7 @@ void func_0898E1AC(Unk0 *);
 void func_08923298(void *, s32);
 void func_0897BCA0(void *, s32);
 void func_088A4040(void *, s32);
-void func_088792C0(f32, T *);
+void func_088792C0(T *, f32);
 void func_089233F4(void *);
 
 void func_088785B4(T *arg0, s32 arg1) {
@@ -71,7 +71,7 @@ void func_088785B4(T *arg0, s32 arg1) {
         f = func_08866564(1.0f, arg1, 0x12C0);
         g = arg0->unk_10;
         g *= f;
-        func_0887B9C0(g, func_089B53CC(func_088586E8()));
+        func_0887B9C0(func_089B53CC(func_088586E8()), g);
         return;
     }
     func_0883D7C4(0x80, 0x80);
@@ -117,7 +117,7 @@ void func_088785B4(T *arg0, s32 arg1) {
     func_0897BCA0(arg0->unk_14, arg1);
     func_088A4040(arg0->unk_C4, arg1);
     if (arg0->unk_283C != 0) {
-        func_088792C0(-1.0f, arg0);
+        func_088792C0(arg0, -1.0f);
         func_089233F4(arg0->unk_2844);
         arg0->unk_283C = 0;
     }
@@ -135,7 +135,7 @@ void func_088785B4(T *arg0, s32 arg1) {
     f = func_08866564(1.0f, arg1, 0x12C0);
     g = arg0->unk_10;
     g *= f;
-    func_0887B9C0(g, func_089B53CC(func_088586E8()));
+    func_0887B9C0(func_089B53CC(func_088586E8()), g);
     arg0->unk_3098 = 0;
 }
 }

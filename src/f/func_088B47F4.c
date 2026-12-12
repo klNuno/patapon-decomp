@@ -22,13 +22,13 @@ typedef struct {
     T1 unk_B50;
 } T;
 
-void func_0893C6E4(void *);
+void func_0893C6E4(void *, u8 *, f32);
 void func_0893C604(void *, s32);
 extern const f32 D_089DD508[];
 
-T1 *func_088B47F4(T *arg0, f32 arg1, f32 arg2) {
+T1 *func_088B47F4(T *arg0, u16 *text, f32 arg1, s32 flag, f32 arg2) {
     T0 *temp;
-    func_0893C6E4(&arg0->unk_B50);
+    func_0893C6E4(&arg0->unk_B50, (u8 *)text, arg1);
     arg0->unk_B50.unk_30 = 0;
     temp = &arg0->unk_440;
     arg0->unk_B50.unk_34 = temp;
