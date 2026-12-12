@@ -1,9 +1,9 @@
-typedef int s32;
+#include "viewer_089A9410.h"
 
-extern s32 func_089A95B0(s32, s32);
+s32 func_089A95B0(s32 *, s32 *);
 
-void func_089A9F6C(char *arg0) {
-    if ((*(s32 *)(arg0 + 0x10) == 1) && (func_089A95B0((s32) (arg0 + 0x14), (s32) (arg0 + 0x18)) < 0)) {
-        *(s32 *)(arg0 + 0x10) = 2;
+void func_089A9F6C(Viewer *arg0) {
+    if (arg0->state == 1 && func_089A95B0(&arg0->result, &arg0->error) < 0) {
+        arg0->state = 2;
     }
 }

@@ -27,7 +27,7 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 
 ### Movie languages
 
-[TCRF's regional comparison](https://tcrf.net/Patapon) reports that the European title screen adds a language option and that the Japanese release shows a tutorial video before the title. Our [European disc check](discoveries.md#-only-one-movie-has-five-language-versions) found five versions of `mov02` and a single version each of `mov01` and the credits in the main archive. The code also formats `promotion_uk.pmf`. We have yet to identify what that name refers to.
+[TCRF's regional comparison](https://tcrf.net/Patapon) reports that the European title screen adds a language option and that the Japanese release shows a tutorial video before the title. Our [European disc check](discoveries.md#-only-one-movie-has-five-language-versions) found five versions of `mov02` and a single version each of `mov01` and the credits in the main archive. The code that formats `promotion_uk.pmf` can lead to a save prompt. The comparison gives us no way to identify this file as the Japanese tutorial.
 
 ### Colony and deployment messages
 
@@ -51,6 +51,10 @@ The sources above leave open whether the [colony messages](#colony-and-deploymen
 
 The two starting items have their own counters. In [a simulation of the European commands](discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts), clearing the roster after adding a fourth member left both counts at four. We chose the command sequence. The sources above give no example of it in play. [Question 28](mysteries.md#patapon-1) asks whether a player can use those extra copies.
 
+### Browser Test
+
+The debug menu lists from Patapedia and efonte above give no entry point for [Browser Test](discoveries.md#-browser-test-asks-the-psp-for-8-mib). The 8 MiB request and the two starting addresses come from the European executable. We checked the scene offline. [Question 36](mysteries.md#patapon-1) asks what happens when startup fails.
+
 ### Window Test
 
 The debug menu reports above give us no way to enter Window Test. We traced the [two color controls](discoveries.md#-window-test-checks-alignment-when-stepping-back-through-colors) from the European scene table to its input handler. The last row can select an index outside the five choices. [Question 29](mysteries.md#patapon-1) asks what the scene would display.
@@ -62,6 +66,8 @@ The sources above do not describe how the game handles several half beats in one
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).
+
+We also found that the [credits advance the save clock](discoveries.md#-the-credits-count-toward-play-time). The reports above do not say how much of that time a player keeps after reloading. We track this separately in [question 35](mysteries.md#patapon-1).
 
 ## Patapon 2
 

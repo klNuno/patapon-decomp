@@ -1,30 +1,15 @@
-#include "common.h"
+#include "viewer_089A9410.h"
 
 extern "C" {
 
-class A_089A9E84 {
-public:
-    virtual void *v08(s32, s32);
-    virtual void v0C();
-    virtual void v10(void *);
-};
-
-typedef struct {
-    A_089A9E84 *unk_00;
-    void *unk_04;
-    A_089A9E84 *unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-} T_089A9E84;
-
 s32 func_089A96E8(void);
 s32 func_089A91E0(void);
-void func_089A9824(void);
-s32 func_089A9410(void *, s32, s32);
-void func_089A9FB8(T_089A9E84 *);
+s32 func_089A9824(void);
+s32 func_089A9410(void *, s32, const char *);
+void func_089A9FB8(Viewer *);
 
-s32 func_089A9E84(T_089A9E84 *arg0, s32 arg1) {
-    A_089A9E84 *a;
+s32 func_089A9E84(Viewer *arg0, const char *arg1) {
+    ViewerAllocator *a;
     void *p;
 
     if (func_089A96E8() < 0) {
@@ -34,17 +19,17 @@ s32 func_089A9E84(T_089A9E84 *arg0, s32 arg1) {
         func_089A9824();
         return 0;
     }
-    a = arg0->unk_00;
-    p = a->v08(arg0->unk_0C, 4);
-    if (arg0->unk_04 != p) {
-        if (arg0->unk_04 != NULL) {
-            arg0->unk_08->v10(arg0->unk_04);
+    a = arg0->allocator;
+    p = a->v08(arg0->memorySize, 4);
+    if (arg0->memory != p) {
+        if (arg0->memory != NULL) {
+            arg0->owner->v10(arg0->memory);
         }
-        arg0->unk_04 = p;
-        arg0->unk_08 = a;
+        arg0->memory = p;
+        arg0->owner = a;
     }
-    arg0->unk_10 = 1;
-    if (func_089A9410(arg0->unk_04, arg0->unk_0C, arg1) != 0) {
+    arg0->state = 1;
+    if (func_089A9410(arg0->memory, arg0->memorySize, arg1) != 0) {
         func_089A9FB8(arg0);
         return 0;
     }

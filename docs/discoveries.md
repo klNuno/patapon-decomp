@@ -22,6 +22,7 @@ Cut and leftover content
 
 Developer leftovers
 - 🆕 [Twelve developer test scenes in every build](#-twelve-developer-test-scenes-in-every-build): from Sound Test to Model Test, registered by the trial and retail executables, with no known way in yet.
+- 🆕 [Browser Test asks the PSP for 8 MiB](#-browser-test-asks-the-psp-for-8-mib). The test supplies its own starting address.
 - 🆕 [Window Test checks alignment when stepping back through colors](#-window-test-checks-alignment-when-stepping-back-through-colors). With left alignment, stepping back on the last row always selects the fifth color.
 
 Rhythm
@@ -44,6 +45,7 @@ Colony roster
 
 Play time
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
+- 🆕 [The credits count toward play time](#-the-credits-count-toward-play-time). The clock advances for three more updates after the movie player reports status 3.
 
 Movie languages
 - 🆕 [Only one movie has five language versions](#-only-one-movie-has-five-language-versions). With French active, the game builds the name `mov02_fr.pmf` but keeps the `uk` suffix for `mov01` and the credits.
@@ -163,6 +165,60 @@ The trial and retail executables register the twelve scenes:
 - The [Window Test controls](#-window-test-checks-alignment-when-stepping-back-through-colors) are described below. What calls the registration slot and whether players can reach these scenes remain open.
 - Question: [1](mysteries.md#patapon-1).
 - Before us: players know a debug menu present in every Patapon 1 version, opened through a cheat, whose items are minigames, miracles, songs, money, items, units and jumps to a mission, the ending or the title (efonte/patapon-re, Patapedia); none of the sources lists these twelve test scenes, and whether the two are linked is question 1.
+
+</details>
+
+### 🆕 Browser Test asks the PSP for 8 MiB
+
+One of the twelve developer scenes tries to open the PSP web browser. It asks for 8 MiB of memory and supplies a fixed starting address. The browser code has a second address in reserve. It takes that path only when the caller supplies no address, so a failed page load would not trigger the switch here.
+
+📖 We traced the European code offline with simulated PSP services. We have yet to enter Browser Test on a PSP or in an emulator. We made no network requests.
+
+<details><summary>Technical details</summary>
+
+In case 3 of the [scene list](../src/f/func_0886C018.cpp), the call at `0x0886C52C` registers slot 10 with a [name getter](../src/f/func_0886CCB4.c) and a [factory](../src/f/func_0886CCC0.cpp). The factory calls the [constructor](../src/f/func_089A8D48.c) at `0x0886CD00`. It sets the viewer's memory budget at `0x089A8D84` and passes a pointer to a string at `0x08A0797C` at `0x089A8DB8`.
+
+The [startup routine](../src/f/func_089A9E84.cpp) loads [six modules](../src/f/func_089A96E8.c) at `0x089A9EA0` and [initializes networking](../src/f/func_089A91E0.c) at `0x089A9EB8`. If both succeed, the virtual call at `0x089A9EE8` requests the stored size. At `0x089A9F34`, the [viewer setup](../src/f/func_089A9410.c) returns early if it gets no memory. Otherwise it copies the supplied string at `0x089A9488` or the fallback at `0x089A9474` into the buffer at `0x08ADBAE8`. Two fields of the [168-byte parameter block](../include/viewer_089A9410.h) point to that same buffer. The call at `0x089A9550` passes the block to `sceUtilityHtmlViewerInitStart`.
+
+After `make check`, run this offline check from the repository root with Python 3. It reads the name and follows the two address loads without printing or opening either destination. The PSP executes the instruction just after a call before it enters the function. That is where the constructor sets the memory size and the low half of the address.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("build/UCES-00995/BOOT.BIN").read_bytes()
+def word(a):
+    return unpack_from("<I", boot, a - 0x08804000 + 0x54)[0]
+
+def address(hi, lo):
+    assert word(hi) >> 26 == 15 and word(lo) >> 26 == 9
+    return ((word(hi) & 65535) << 16) + ((word(lo) & 65535) ^ 32768) - 32768
+
+def string(a):
+    start = a - 0x08804000 + 0x54
+    return boot[start:boot.index(b"\0", start)]
+
+assert address(0x0886C510, 0x0886C524) == 0x0886CCC0
+assert address(0x0886C514, 0x0886C528) == 0x0886CCB4
+assert word(0x0886C51C) == 0x2405000A
+assert word(0x089A8D88) >> 16 == 0x3C06
+name = string(address(0x0886CCB4, 0x0886CCBC))
+size = (word(0x089A8D88) & 65535) << 16
+first = string(address(0x089A8DAC, 0x089A8DBC))
+fallback = string(address(0x089A946C, 0x089A9478))
+assert first and fallback and first != fallback
+print(name.decode(), size, len(first), len(fallback))
+```
+
+```text
+Browser Test 8388608 37 24
+```
+
+The word at `0x08A48718` points to the [scene update](../src/f/func_089A8E74.c). While the [viewer is active](../src/f/func_089A9F6C.c), the [status check](../src/f/func_089A95B0.c) calls update for status 2 and starts shutdown for status 3. Status 0 ends the scene even if the viewer result is zero. A negative return from update or shutdown also ends it.
+
+We replayed the setup with 12 combinations of memory, address and service result. We also replayed 324 scene updates with different states and simulated replies. We then started at `0x089A8D48` with dummy objects and returned an error at each of the six module loads, five network setup steps and the viewer launch in turn. We also tried an allocation failure and a successful launch.
+
+In all 13 failure cases, the constructor returned the scene even though startup failed. The [viewer initializer](../src/f/func_089A9DEC.c) sets state 0 at `0x089A9DFC`. An early failure leaves it there. A failed launch after allocation resets it at `0x089AA00C`. The next three updates each returned `0x10000` without checking the browser status. On the successful path the same updates checked the status three times. We supplied status 1 each time. The [exit test](../src/f/func_089AA020.c) looks for state 2. Whether a player could leave that screen is [question 36](mysteries.md#patapon-1). The [debug menu reports](community-knowledge.md#browser-test) do not establish how to enter this scene.
 
 </details>
 
@@ -830,6 +886,70 @@ None of the [player reports we collected](community-knowledge.md#play-time) ment
 
 </details>
 
+### 🆕 The credits count toward play time
+
+The credits scene adds time to the counter used in the save description. When the scene starts to close, that update still counts. So do the next three updates. The fourth returns without adding time.
+
+📖 We checked the European code with simulated player replies. We have yet to measure how much time a real credits sequence adds or check whether it survives a save and reload.
+
+<details><summary>Technical details</summary>
+
+Case 6 of the [scene list](../src/f/func_0886C018.cpp) calls the [constructor](../src/f/func_0893C808.c) at `0x0886C648`. Its table at `0x08A47300` points to [setup](../src/f/func_0893C9F4.c) and [update](../src/f/func_0893CA60.cpp) at offsets `+0x10` and `+0x14`. Both use the block at `+0x1514`. Setup calls the [movie initializer](../src/f/func_0893CC10.cpp) at `0x0893CA44`. It clears the counter at `+0x1C`, requests [the credits movie](#-only-one-movie-has-five-language-versions) and sets the state at `+4` to 1.
+
+Only updates that pass the scene checks reach the [tick counter](../src/f/func_0893CDA4.c) at `0x0893CAC4`. The [status query](../src/f/func_0893F590.c) returns 4 if the player is absent. Otherwise it reads the [player field at +0x178](../src/f/func_0895EF28.c). A reply of 3 switches the scene to state 2, clears the counter and calls the [message wrapper](../src/f/func_0893F4EC.c) at `0x0893CE04`.
+
+In state 2 the comparison at `0x0893CE1C` uses the counter **before** the increment. Old values 0, 1 and 2 reach the addition. Value 3 takes the exit. The stores at `0x0893CE84` and `0x0893CE8C` update the low and high words of the same [save clock](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). Follow the pointer at `0x08AD1E28`, then the pointers at `+0x42820` and `+0x1498`, then read eight bytes at `+0x321C8`.
+
+To replay this part from the repository root, use a C99 compiler and a POSIX shell. This runs the actual C function with a dummy movie player and zeroed save data. The example uses 80 ticks per call so the first 60 calls add exactly one second at 4,800 ticks per second. We chose the interval for the example.
+
+```sh
+(
+set -eu
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/credits" && rmdir "$tmp"' EXIT
+cc -std=c99 -Iinclude -x c -o "$tmp/credits" - <<'C'
+#include <stdio.h>
+#include "src/f/func_0893CDA4.c"
+
+static S_0893CDA4_C save;
+static S_0893CDA4_B state = { .unk_1498 = &save };
+static S_0893CDA4_A game = { .unk_42820 = &state };
+S_0893CDA4_A *D_08AD1E28[] = { &game };
+static int status;
+s32 func_0893F590(void *p) { return status; }
+void func_0893F4EC(void *p) {}
+
+int main(void) {
+    S_0893CDA4 scene = { .unk_04 = 1 };
+    for (int i = 1; i <= 65; ++i) {
+        if (i == 61) status = 3;
+        int result = func_0893CDA4(&scene, 80);
+        if (i >= 60)
+            printf("%d %llu %d %u %x\n", i, save.playTimeTicks,
+                   scene.unk_04, scene.unk_1C, (unsigned)result);
+    }
+    return 0;
+}
+C
+"$tmp/credits"
+)
+```
+
+The first four columns show the call number, ticks, state and counter in decimal. The last column shows the return value in hexadecimal.
+
+```text
+60 4800 1 0 10000
+61 4880 2 0 10000
+62 4960 2 1 10000
+63 5040 2 2 10000
+64 5120 2 3 10000
+65 5120 2 4 1
+```
+
+We also replayed the original instructions for 2,160 combinations of initial ticks, increments, scene states, counter values, player presence and status. They agreed with the rule above, including a carry from the low word. [Question 35](mysteries.md#patapon-1) asks how much of this time a player keeps. The [reports we collected](community-knowledge.md#play-time) do not cover the credits.
+
+</details>
+
 ## Movie languages
 
 ### 🆕 Only one movie has five language versions
@@ -924,6 +1044,14 @@ movie/promotion_uk.pmf False
 
 For a manual check, the record at archive offset `0xDB8` points to `mov02_fr.pmf` at `0x12CD000`. The one at `0x1448` points to `staffroll_uk.pmf` at `0x17E8000`. Both start with `PSMF`.
 
-The fourth name, `promotion_uk.pmf`, has no matching entry at this level. We have no evidence that it is the tutorial mentioned in [regional comparisons](community-knowledge.md#movie-languages). Whether the game ever requests it is [question 34](mysteries.md#patapon-1).
+The fourth name, `promotion_uk.pmf`, has no matching entry at this level. We traced it to a separate scene list. Case 1 at `0x0886C17C` creates the [list](../src/f/func_088C561C.c) that registers slot 3 at `0x088C56D8`. Its [factory](../src/f/func_088C5714.cpp) calls the [constructor](../src/f/func_089D59A0.c) at `0x088C5758`. The words at `0x08A49004` and `0x08A49008` in the table at `0x08A48FF4` point to [setup](../src/f/func_089D5ADC.c) and [update](../src/f/func_089D5B48.cpp). If the byte at `+0x1510` differs from 1 and the call at `0x089D5B10` returns zero, setup calls the promotion initializer at `0x089D5B2C`.
+
+There is a save prompt on one branch of this scene. After a player status of 3, the [next update](../src/f/func_089D5FD8.c) tests a byte at `+0x1179C` in the block passed to it. The [initializer](../src/f/func_089D5E1C.cpp) takes bit 0 of a byte at `+0x73` at `0x089D5F24` and stores it at `0x089D5F30`. We have yet to identify what sets that bit. Zero leads to [a two-choice prompt](../src/f/func_089D6358.c) at `0x089D6068`.
+
+The [message lookup](../src/f/func_089A8B74.c) splits `0x20031`, `0x20000` and `0x20001` into bank 2 and rows 49, 0 and 1. Check those rows with the [archive reader](#-the-european-disc-still-carries-the-colony-messages) in `systemlocalizedata.bnd` → `localize.lbnd` → `uk.bnd` or `fr.bnd` → `scriptlist.bnd` → `systemmsg.msg`. Read a little-endian word at `8 + 4 * row` and decode UTF-16LE at that offset up to the first zero code unit. Row 49 starts at byte 2,130 in English and 2,410 in French. It asks about saving the adventure. The choices are yes and no. Choice zero calls the [save setup](../src/f/func_089D641C.c) at `0x089D60A4`, which builds the save description at `0x089D64A4` and requests mode 1 at `0x089D64C4`.
+
+We replayed three updates from state 1 with a dummy movie player, simulated menu choices and a stub for the save service. With status 3 and the bit clear, choosing yes gave states 2, 3 and 4 and reached the save call. Choosing no gave 2, 3 and 5. With the bit set, the scene went from 2 to 5 without asking. These tests start after the movie request. They cannot establish that playback succeeded.
+
+We have no evidence that the file is the tutorial mentioned in [regional comparisons](community-knowledge.md#movie-languages). Whether the game ever selects this slot and requests the file is [question 34](mysteries.md#patapon-1).
 
 </details>

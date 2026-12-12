@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 34 open questions, 20 concern Patapon 1 (1 to 9 and 24 to 34), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 34 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 36 open questions, 22 concern Patapon 1 (1 to 9 and 24 to 36), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 36 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -23,7 +23,9 @@ Of the 34 open questions, 20 concern Patapon 1 (1 to 9 and 24 to 34), 6 concern 
 - [ ] 31. Can a mission award more than 32 items, and which of them appear on screen? Compare the [pickup list](discoveries.md#-the-pickup-list-stops-at-32-items) at `0x0891FE28` with the quantities passed to the inventory at `0x0891C0E4`. Check caps separately with `getPickupCapCount`.
 - [ ] 32. Does any mission send [a subtraction](discoveries.md#-subtracting-an-item-can-raise-the-stock-count) from `itemSub` to the inventory in mode 1? Trace the negative quantity from `0x088AC058` to `0x0891C100` and compare the affected count before and after a reload.
 - [ ] 33. Can the equipment menu show [100 copies of an item](discoveries.md#-two-commands-named-itemsub-can-change-stock-in-opposite-directions)? Starting with 99, watch which `itemSub` runs and compare the byte at `save + 0x19E28` for item 81 with the result of `itemGetBelongNum` and the number on screen. Check again after one more pickup.
-- [ ] 34. Does the European game ever try to play [`promotion_uk.pmf`](discoveries.md#-only-one-movie-has-five-language-versions)? Watch the call at `0x089D5ED0`, then check whether the sender called at `0x0895DDC0` passes the path to the movie player. If a reader tries to open it, check where it looks and what it does if the file is missing.
+- [ ] 34. Does the European game ever try to play [`promotion_uk.pmf`](discoveries.md#-only-one-movie-has-five-language-versions)? Watch for slot 3 of the list built at `0x088C561C`, then check whether the sender called at `0x0895DDC0` passes the path to the movie player. Does the save prompt at `0x089D6068` appear if the file is missing?
+- [ ] 35. How much [time from the credits](discoveries.md#-the-credits-count-toward-play-time) survives the next save and reload? Compare the 64-bit counter at `+0x321C8` before the credits, on exit from `0x0893CDA4` and after reloading. Record the tick increments between the credits and the save separately.
+- [ ] 36. If the [Browser Test](discoveries.md#-browser-test-asks-the-psp-for-8-mib) cannot start, can the player return to the test list? Keep networking disabled, simulate a module load failure at `0x089A9EA0` and watch whether the scene manager exits while `0x089A8E74` keeps returning `0x10000`.
 
 ## Patapon 2
 

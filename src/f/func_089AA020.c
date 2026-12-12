@@ -1,5 +1,5 @@
-typedef int s32;
+#include "viewer_089A9410.h"
 
-s32 func_089AA020(char *arg0) {
-    return *(s32 *)(arg0 + 0x10) == 2;
+s32 func_089AA020(Viewer *arg0) {
+    return arg0->state == 2;
 }
