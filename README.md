@@ -4,22 +4,23 @@ A matching decompilation of **Patapon** (PlayStation Portable, Pyramid and SCE J
 
 ## At a glance
 
-- **8,747 of 9,755 game functions in C** (89.7 %), **74.02 % of game code bytes** (1,271,596 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
+- **8,762 of 9,755 game functions in C** (89.8 %), **74.09 % of game code bytes** (1,272,848 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
 - **11,068 functions in `BOOT.BIN`**, a plain ELF of 2,381,348 bytes that needs no decryption: 9,755 of the game and 1,313 in Sony's libraries.
 - **One compiler, measured on the game's own functions**: Metrowerks CodeWarrior for PSP, `mwccpsp` 3.0.1 build 219 at `-O4,p`; builds 180 to 219 give the same code, 121 to 151 do not.
-- **6,449 C and 2,298 C++ units** in `src/f/`, one file per unit, named after its first function.
-- **12 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **33 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
+- **6,461 C and 2,301 C++ units** in `src/f/`, one file per unit, named after its first function.
+- **13 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **34 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
 
 ## Progress
 
 [![Progress map: one rectangle per function of BOOT.BIN, sized by its code bytes](docs/progress/treemap.svg)](docs/progress/treemap.svg)
 
-One rectangle per game function, sized by its code bytes and grouped by 64 KB of address. Grey is still assembly. Mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`). Light green is C where every name is ours: no function has reached it yet, and `progress.json` still counts 29,606 `unk_` fields, 16,213 m2c names, 4,698 `D_` globals and 17,401 `func_` calls in the C. Open the map to hover each function. [docs/progress/progress.json](docs/progress/progress.json) holds the totals and one row per C function under `c_functions` (columns named in `c_columns`); `tools/progress_map.py` regenerates both after a green `make check`.
+One rectangle per game function, sized by its code bytes and grouped by 64 KB of address. Grey is still assembly. Mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`). Light green is C where every name is ours: no function has reached it yet, and `progress.json` still counts 29,658 `unk_` fields, 16,240 m2c names, 4,703 `D_` globals and 17,413 `func_` calls in the C. Open the map to hover each function. [docs/progress/progress.json](docs/progress/progress.json) holds the totals and one row per C function under `c_functions` (columns named in `c_columns`); `tools/progress_map.py` regenerates both after a green `make check`.
 
 The bar under the map is the whole executable's code. About 10 % of it is Sony's libraries: 1,313 functions and 196,584 bytes in 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF. They were built with another compiler than the game's, they stay in assembly, and they are not part of Patapon's own figures above.
 
 ## Highlights from the findings
 
+- [Only one movie has five language versions](docs/discoveries.md#-only-one-movie-has-five-language-versions). With French active, the game builds `mov02_fr.pmf` but keeps `mov01_uk.pmf` and `staffroll_uk.pmf`.
 - [The pickup list stops at 32 items](docs/discoveries.md#-the-pickup-list-stops-at-32-items). In a simulation the inventory received all 35 items, and the game counted four caps separately.
 - [Subtracting an item can raise the stock count](docs/discoveries.md#-subtracting-an-item-can-raise-the-stock-count). A command to take away one copy left four in stock after starting with three.
 - [Two commands named itemSub can change stock in opposite directions](docs/discoveries.md#-two-commands-named-itemsub-can-change-stock-in-opposite-directions). With 99 copies, one request to remove an item left 98 or 100 in a simulation.
@@ -38,7 +39,7 @@ The bar under the map is the whole executable's code. About 10 % of it is Sony's
 | Page | What it holds |
 | --- | --- |
 | [docs/discoveries.md](docs/discoveries.md) | The findings, for players first, with the proof folded under each one |
-| [docs/mysteries.md](docs/mysteries.md) | 33 questions about Patapon 1, 2 and 3, with leads on twelve of them |
+| [docs/mysteries.md](docs/mysteries.md) | 34 questions about Patapon 1, 2 and 3, with leads on thirteen of them |
 | [docs/community-knowledge.md](docs/community-knowledge.md) | What players, wikis and earlier projects knew before, with sources |
 | [docs/how-it-works.md](docs/how-it-works.md) | The build pipeline, the compiler settings, how one function is matched, the tools, the repository layout and its checks |
 | [disks/README.md](disks/README.md) | Where your own dump goes and what `make check-disk` does with it |

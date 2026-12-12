@@ -45,6 +45,9 @@ Colony roster
 Play time
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 
+Movie languages
+- 🆕 [Only one movie has five language versions](#-only-one-movie-has-five-language-versions). With French active, the game builds the name `mov02_fr.pmf` but keeps the `uk` suffix for `mov01` and the credits.
+
 ## Cut and leftover content
 
 ### 🆕 The European disc still carries the colony messages
@@ -824,5 +827,103 @@ for ticks in (limit - 1, limit, limit + 4800):
 One tick below the limit gives `9999 59 58`. The next tick and a further second both give `9999 59 59`. We also replayed the two conversion blocks, including the division and remainder routines, in an isolated instruction trace with 14 inputs from zero through the maximum unsigned 64-bit value. Both agreed with the calculation for every input. This check covers the numbers before rendering.
 
 None of the [player reports we collected](community-knowledge.md#play-time) mention this limit. Whether excess ticks survive saving and loading remains [question 25](mysteries.md#patapon-1).
+
+</details>
+
+## Movie languages
+
+### 🆕 Only one movie has five language versions
+
+The European disc lists seven movies in its main archive. Five are versions of `mov02`, one for each language in the menu. The other two are `mov01` and the credits. With French active, the game builds the names `mov01_uk.pmf`, `mov02_fr.pmf` and `staffroll_uk.pmf`. Switching the active language to German changes only the middle name, to `mov02_de.pmf`.
+
+Status: 📖 Read in the European code and measured on the disc. We checked filenames and headers. We have not played the movies or compared their sound or subtitles.
+
+<details><summary>Technical details</summary>
+
+The [menu](../src/f/func_089D26F8.cpp) wraps between rows 0 and 4. At `0x089D28DC` it reads the second word of an eight-byte row in the table at `0x089F4940`. The IDs in order are 4, 2, 5, 6 and 3. The row setup calls the [language lookup](../src/f/func_089A8B20.c) at `0x089D2448` and `0x089D24D0` and tests the five-row limit at `0x089D2558`. The string pointers at `0x08A07940` map those IDs to `de`, `uk`, `sp`, `fr` and `it`.
+
+ID 14 has a special meaning. At `0x089A8B2C` the lookup replaces it with the current ID at offset `0x14` in the object it receives. Every other ID indexes the table directly. The [initializer](../src/f/func_089A8B8C.c) reads PSP system parameter 8 at `0x089A8BA4`. Its jump table at `0x089EFDAC` maps system value 2 to ID 6 (`fr`), for example. It stores the ID at `0x089A8C40`.
+
+The menu selection and the active language occupy two different fields. At startup, `0x0886B8A4` initializes the object at `+0x2460`. The game copies its ID to `+0x247C` and to the settings object reached through the pointer at `+0x1490`. When you confirm a different row, `0x089D28FC` writes the new ID to those settings. A [later check](../src/f/func_0886B9CC.cpp) compares that ID with the copy at `+0x247C`. If they differ and the state checks pass, `0x0886BC10` calls the [setter](../src/f/func_089A8A7C.c), which updates the active ID at `0x089A8A84`. We have not timed this change in play.
+
+| Caller | Call address | Format pointer slot | ID |
+| --- | --- | --- | --- |
+| [mov01](../src/f/func_08977A5C.cpp) | `0x08977A84` | `0x08A057F8` | 2 |
+| [mov02](../src/f/func_0897813C.cpp) | `0x089787C8` | `0x08A05810` | 14 |
+| [Credits](../src/f/func_0893CC10.cpp) | `0x0893CCC4` | `0x08A039A8` | 2 |
+| [Promotion](../src/f/func_089D5E1C.cpp) | `0x089D5ED0` | `0x08A0A230` | 2 |
+
+The first two calls set the ID in the instruction immediately after the call, which the PSP executes before entering the [formatter](../src/f/func_089794B0.c). The formatter calls the lookup at `0x08979508`. The last two callers set the ID immediately before calling the lookup themselves.
+
+The first two paths go through [`0x0899169C`](../src/f/func_0899169C.c). All four reach the same [request function](../src/f/func_0893F4C0.c) in the code. If the pointer at `0x08AD9750` is present, the call at `0x0893F4D8` forwards the path and three arguments to [`0x0895DD6C`](../src/f/func_0895DD6C.c). It builds an 84-byte message and calls the [sender](../src/f/func_0895B1D8.c) at `0x0895DDC0`. The sender checks capacity first. A formatted name alone cannot tell us whether the game opened a file.
+
+We also replayed 60 short instruction traces. We started inside each caller at `0x08977A74`, `0x089787B8`, `0x0893CCA4` or `0x089D5EB0` and tried all five active IDs. We supplied dummy objects and simulated string formatting, copying and the PSP message service. With no player object, the call stopped after formatting. With 83 bytes free, the sender rejected the message. With 84 bytes free, the call at `0x0895B238` passed the expected name and the three values `0x4000`, `0x10` and `0x200` in the message. Starting inside each caller skips the conditions that lead there during play.
+
+To reproduce the check, run `make extract` on UCES-00995 and run this Python 3 example from the repository root. It uses only the standard library. The executable's first code byte at `0x08804000` is at file offset `0x54`. The archive is `DATA_CMN.BND` (SHA-1 `de910753bf4ae79827b576b37c832f3e74fa5611`). The loop skips each name's seven-byte prefix and compares the top-level filenames with the four-byte movie headers.
+
+```python
+import mmap
+from pathlib import Path
+from struct import unpack_from
+
+root = Path("extract/PSP_GAME")
+boot = (root / "SYSDIR/BOOT.BIN").read_bytes()
+base = 0x08803FAC
+
+def word(address):
+    return unpack_from("<I", boot, address - base)[0]
+
+def text(slot):
+    start = word(slot) - base
+    return boot[start:boot.index(b"\0", start)].decode("ascii")
+
+ids = [word(0x089F4944 + 8*i) for i in range(5)]
+codes = {i: text(0x08A07940 + 4*i) for i in ids}
+assert ids == [4, 2, 5, 6, 3]
+assert list(codes.values()) == ["de", "uk", "sp", "fr", "it"]
+system = [word(word(0x089EFDAC + 4*i) + 4) & 0xFFFF for i in range(12)]
+assert system == [2, 2, 6, 5, 4, 3, 2, 2, 2, 2, 2, 2]
+
+slots = [0x08A057F8, 0x08A05810, 0x08A039A8, 0x08A0A230]
+loads = [0x08977A88, 0x089787CC, 0x0893CCC0, 0x089D5ECC]
+args = [word(a) & 0xFFFF for a in loads]
+assert args == [2, 14, 2, 2]
+
+def paths(active):
+    return [text(slot) % codes[active if arg == 14 else arg]
+            for slot, arg in zip(slots, args)]
+
+movies = []
+with (root / "USRDIR/DATA_CMN.BND").open("rb") as f:
+    with mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as disc:
+        end = unpack_from("<I", disc, 16)[0]
+        for pos in range(40, end, 16):
+            _, name, start, size = unpack_from("<4I", disc, pos)
+            if not size:
+                continue
+            name += 7
+            file = disc[name:disc.find(b"\0", name)].decode("ascii")
+            assert file.endswith(".pmf") == (disc[start:start+4] == b"PSMF")
+            if file.endswith(".pmf"):
+                movies.append(file)
+
+expected = {Path(p).name for i in ids for p in paths(i)[:3]}
+assert len(movies) == len(expected) == 7 and set(movies) == expected
+for path in paths(system[2]):
+    print(path, Path(path).name in movies)
+```
+
+For system value 2 the last column shows whether each name appears in the archive directory.
+
+```text
+movie/mov01_uk.pmf True
+movie/mov02_fr.pmf True
+movie/staffroll_uk.pmf True
+movie/promotion_uk.pmf False
+```
+
+For a manual check, the record at archive offset `0xDB8` points to `mov02_fr.pmf` at `0x12CD000`. The one at `0x1448` points to `staffroll_uk.pmf` at `0x17E8000`. Both start with `PSMF`.
+
+The fourth name, `promotion_uk.pmf`, has no matching entry at this level. We have no evidence that it is the tutorial mentioned in [regional comparisons](community-knowledge.md#movie-languages). Whether the game ever requests it is [question 34](mysteries.md#patapon-1).
 
 </details>

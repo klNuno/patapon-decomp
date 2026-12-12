@@ -33,7 +33,7 @@ void func_088773E0(G2_08915278 *);
 s32 func_088A88C0(void);
 void func_088A89DC(s32);
 s32 func_08913DFC(s32);
-s32 func_0891558C(void);
+s32 func_0891558C(T_08915278 *);
 
 void func_08915278(T_08915278 *arg0) {
     s32 temp;
@@ -41,7 +41,7 @@ void func_08915278(T_08915278 *arg0) {
     G2_08915278 *g2;
 
     arg0->unk_858 = 0;
-    temp = func_0891558C();
+    temp = func_0891558C(arg0);
     if (arg0->unk_898 != NULL) {
         arg0->unk_898->v1(arg0->unk_864, func_08913DFC(temp));
     }

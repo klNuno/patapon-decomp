@@ -6,8 +6,8 @@ typedef struct {
 } S_089A8B8C;
 
 s32 sceUtilityGetSystemParamInt(s32, s32 *);
-extern s32 func_08914C88(s32);
-extern s32 func_089A8AA4(s32);
+void func_08914C88(s32);
+s32 func_089A8AA4(u32);
 
 void func_089A8B8C(S_089A8B8C *arg0) {
     s32 v = 0;

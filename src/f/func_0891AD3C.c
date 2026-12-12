@@ -44,7 +44,7 @@ void func_0891B138(void *, P_0891AD3C *);
 void func_0891B1D0(P_0891AD3C *, s32, s32);
 void func_0891B1DC(void *);
 void func_0891C1DC(void *);
-void func_0891C6E0(void *);
+void *func_0891C6E0(void *);
 void func_0891D240(void *);
 void func_0891F278(void *, s32);
 void func_08920BB4(void *);

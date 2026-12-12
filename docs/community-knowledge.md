@@ -25,6 +25,10 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 | Script engine | Game logic runs in "PAC" bytecode files with their own instruction set, plus Lua (39 named Lua functions in the symbol map) | data | efonte/patapon-re (PAC dumps, `ppsspp_p1_*_lua*.sym`), Nemoumbra/PacDecompiler |
 | Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,068 functions, 9,755 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
 
+### Movie languages
+
+[TCRF's regional comparison](https://tcrf.net/Patapon) reports that the European title screen adds a language option and that the Japanese release shows a tutorial video before the title. Our [European disc check](discoveries.md#-only-one-movie-has-five-language-versions) found five versions of `mov02` and a single version each of `mov01` and the credits in the main archive. The code also formats `promotion_uk.pmf`. We have yet to identify what that name refers to.
+
 ### Colony and deployment messages
 
 TCRF lists unused voices for Ramuja, Capeta and Geito and separate class callouts for mission selection. We found all three names in [fifteen Japanese entries on the European disc](discoveries.md#-the-european-disc-still-carries-the-colony-messages). The names give us a way to compare the text with the reported voices. No recording has been matched to an entry.
