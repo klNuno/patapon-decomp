@@ -12,7 +12,7 @@ typedef struct {
 
 typedef struct T_08959CB0 T_08959CB0;
 void func_089481D4(Sub *, Obj *, const void *);
-void func_0894828C(Obj *, s32);
+Obj *func_0894828C(Obj *, s32);
 s32 func_0894A1E4(void *);
 void func_0894A1EC(void *);
 s32 func_0894A1F4(void *);

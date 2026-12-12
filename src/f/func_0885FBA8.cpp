@@ -77,7 +77,7 @@ extern u8 D_08A44A98[];
 extern u8 D_08A44AA4[];
 void func_0881F120(void *, void *, s32);
 void func_08822B3C(char *, char *);
-void func_0885FD6C(void *, void *);
+void *func_0885FD6C(void *, const void *);
 void func_0885FE68(void *, void *);
 
 void func_0885FBA8(S *arg0, void *arg1, char *arg2, s32 arg3, s32 arg4, P *arg5, H *arg6) {

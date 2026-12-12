@@ -120,7 +120,7 @@ f32 *func_088D943C(f32 *arg0, f32 *arg1);
 void func_088DDABC(char *arg0, char **arg1, s32 arg2);
 s32 func_088DDB30(s32 *, s32 *);
 void func_088DDB48(s32 *, u8 *, s32);
-void func_088DDBD8(s32 *);
+s32 *func_088DDBD8(s32 *);
 void func_088DDBEC(u8 *, void *, s32);
 void **func_088DDC80(s32 *);
 s32 func_088E63DC(s32);

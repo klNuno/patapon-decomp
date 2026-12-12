@@ -1,7 +1,5 @@
-typedef int s32;
+extern void func_0891DF98(void *);
 
-extern s32 func_0891DF98(void);
-
-void func_0891D554(void) {
-    func_0891DF98();
+void func_0891D554(void *arg0) {
+    func_0891DF98(arg0);
 }

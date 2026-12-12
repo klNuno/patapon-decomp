@@ -20,7 +20,7 @@ void func_088D8DE0(s32 *, u8 *);
 void func_088D8DD8(s32 *, u8 *);
 s32 func_088DDB30(s32 *, s32 *);
 void **func_088DDC80(s32 *);
-void func_088DDBD8(s32 *);
+s32 *func_088DDBD8(s32 *);
 s32 func_088E63DC(s32);
 void func_088DDBEC(u8 *, void *, s32);
 void func_088DDB48(s32 *, u8 *, s32);

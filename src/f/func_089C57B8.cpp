@@ -56,7 +56,7 @@ typedef struct {
 
 void func_0885F7EC(void *, s32);
 s32 func_0888AFAC(s32);
-void func_08937690(Str_089C57B8 *, s32);
+Str_089C57B8 *func_08937690(Str_089C57B8 *, s32);
 void func_089C5AAC(T_089C57B8 *, Str_089C57B8 *, s32, s32, H_089C57B8 *);
 void func_089C52E4(s32 *, void *);
 void func_089C5984(void *, s32, T_089C57B8 *);

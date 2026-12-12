@@ -56,7 +56,7 @@ void func_0882687C(u16 *, u16 *);
 void func_08826830(u16 *, u16 *);
 void func_088B3120(u8 *, s32, char *);
 s32 func_089A8B5C(u8 *, s32, s32);
-s32 func_0899B698(s32);
+void func_0899B698(s32);
 void func_0899B900(void *, void *);
 L *func_089BA7BC(S *);
 void func_088AF2FC(V *, T *, u16 *);

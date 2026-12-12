@@ -4,8 +4,8 @@ extern "C" {
 
 extern s32 func_088107EC(s32);
 
-void func_088107D0(s32 arg0) {
-    func_088107EC(arg0 + 8);
+s32 func_088107D0(s32 *arg0) {
+    return func_088107EC((s32)arg0 + 8);
 }
 
 }

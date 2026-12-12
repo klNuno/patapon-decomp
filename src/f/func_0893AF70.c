@@ -17,7 +17,7 @@ typedef struct {
     s8 unk_04[0x24];
 } Str_089C57B8;
 
-void func_08937690(Str_089C57B8 *, s32);
+Str_089C57B8 *func_08937690(Str_089C57B8 *, s32);
 void func_0893B098(s32 *arg0, char *arg1);
 void func_0893AEB4(s32 *, void *);
 char *func_0893B088(char *arg0, s32 arg1, s8 arg2);

@@ -35,7 +35,7 @@ void func_088D8DE0(It_088F9608 *, void *);
 void func_088D8DD8(It_088F9608 *, void *);
 s32 func_088DDB30(It_088F9608 *, It_088F9608 *);
 s32 *func_088DDC80(It_088F9608 *);
-void func_088DDBD8(It_088F9608 *);
+It_088F9608 *func_088DDBD8(It_088F9608 *);
 void func_088E63DC(s32);
 void func_088DDBEC(L_088F9608 *, s32, s32);
 void func_088DDB48(It_088F9608 *, void *, s32);

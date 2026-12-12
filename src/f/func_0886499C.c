@@ -1,3 +1,2 @@
-void func_0886499C(void) {
-
+void func_0886499C(void *arg0) {
 }

@@ -66,9 +66,9 @@ void func_08963C1C(void *);
 void func_08963FB0(void *);
 void func_089640D0(void *);
 void func_089640E0(void *);
-void func_08964FB0(void *, C *);
+void *func_08964FB0(void *, const C *);
 void *func_089650AC(void *);
-void func_089652E4(void *, C *);
+void *func_089652E4(void *, const C *);
 void *func_089653E0(void *);
 void func_08965E70(void *, s32);
 

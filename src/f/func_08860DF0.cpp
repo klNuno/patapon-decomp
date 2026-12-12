@@ -10,9 +10,10 @@ struct L_08860DF0;
 
 void func_08860ECC(void *, void *, void *);
 void *func_08860EFC(It_08860DF0 *);
-void func_08860F04(It_08860DF0, It_08860DF0, void (*)(void));
+typedef void (*F)(void *);
+F func_08860F04(It_08860DF0, It_08860DF0, F);
 s32 func_08860F80(It_08860DF0, It_08860DF0);
-void func_08860F78(void);
+void func_08860F78(void *);
 void func_08860FBC(It_08860DF0 *, L_08860DF0 *);
 void func_08860FC4(It_08860DF0 *, L_08860DF0 *);
 It_08860DF0 *func_08860FD0(It_08860DF0 *, It_08860DF0 *);

@@ -21,7 +21,7 @@ s32 func_088CAF74(T_088CAC40 *, T_088CAC40 *);
 void func_088CB57C(s32, T_088CAC40 *);
 void sceKernelDcacheWritebackAll(void);
 
-s32 func_088CAC40(T_088CAC40 *arg0) {
+s32 func_088CAC40(T_088CAC40 *arg0, s32 arg1) {
     T_088CAC40 copy;
 
     if (arg0 == NULL) {

@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_0899B698(s32);
+extern void func_0899B698(s32);
 extern void func_088F24B0(s32);
 extern s32 func_089B9590(s32);
 

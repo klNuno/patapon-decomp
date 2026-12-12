@@ -5,7 +5,7 @@ typedef struct {
 } T;
 
 void func_08853D70(T *, T *);
-void func_08853C3C(T *, T *);
+T *func_08853C3C(T *, const T *);
 void func_08853B50(T *, s16);
 
 void func_08853AD4(T *arg0, T *arg1) {
