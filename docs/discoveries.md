@@ -33,6 +33,10 @@ Deployment
 Caps
 - 🆕 [Each cap marks one Patapon for recovery](#-each-cap-marks-one-patapon-for-recovery). Two calls for the same battle slot before recovery still save just one member.
 
+Pickups
+- 🆕 [The pickup list stops at 32 items](#-the-pickup-list-stops-at-32-items). In a simulation, three more items still reached the inventory. Caps had their own count.
+- 🆕 [Subtracting an item can raise the stock count](#-subtracting-an-item-can-raise-the-stock-count). In a simulation the stock rose from three copies to four after one subtraction.
+
 Colony roster
 - 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
 - 🆕 [Clearing the roster keeps the higher equipment counts](#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the fourth member disappeared but both starting item counts stayed at four.
@@ -374,6 +378,128 @@ We interpreted the original MIPS instructions at `0x088EBEEC` and `0x088DE800` i
 
 </details>
 
+## Pickups
+
+### 🆕 The pickup list stops at 32 items
+
+In a test with 35 items and four caps, the list filled up with the first 32 items. The last three still reached the inventory. All four caps counted separately, even when we put them first.
+
+📖 We ran the European instructions on invented pickup records. We have yet to see how the game draws this list or find a mission that awards that many items. [Question 31](mysteries.md#patapon-1) covers both points.
+
+<details><summary>Technical details</summary>
+
+The script table pairs each name with a function pointer. Run this from the repository root with Python 3 to check the four commands and the list limit on UCES-00995.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+base = 0x08803FAC
+for address, target, name in (
+    (0x089FB208, 0x088ABF08, b"itemAdd"),
+    (0x089FB21C, 0x088ABFD0, b"itemSub"),
+    (0x089FB230, 0x088AC098, b"itemGetTemporaryNum"),
+    (0x089FD4F4, 0x088ED230, b"getPickupCapCount"),
+):
+    offset = address - base
+    assert unpack_from("<I", boot, offset)[0] == target
+    assert boot[offset + 4:].split(b"\0", 1)[0] == name
+
+# Return to the caller and load 32 into the return register in the delay slot.
+assert unpack_from("<II", boot, 0x0891FD64 - base) == (0x03E00008, 0x24020020)
+```
+
+[itemAdd](../src/f/func_088ABF08.c) appends one pair per copy, each with a quantity of one. The [battle record](../src/f/func_08872948.c) has a count at `+0x1AC8` and space for 256 pairs of 32-bit words at `+0x1ACC`. The following readers use that same record.
+
+| Reader | What it counts |
+|---|---|
+| [getPickupCapCount](../src/f/func_088ED230.c) | Positive quantities of item 20. The check starts at `0x088ED280` and the sum changes at `0x088ED29C`. [Recovery](#-each-cap-marks-one-patapon-for-recovery) tracks each member separately. |
+| [itemGetTemporaryNum](../src/f/func_088AC098.c) | Signed quantities for a given item. With ID -1 it skips item 20 and sums all the others at `0x088AC170`. |
+| [List builder](../src/f/func_0891FD6C.cpp) | One entry per positive pair except item 20. It skips nonpositive quantities at `0x0891FE10` and skips item 20 at `0x0891FE20`. |
+
+[The caller](../src/f/func_0891BE10.c) passes the list object at `+0x3430` when its third argument is one. At `0x0891FE28` the builder calls [the limit function](../src/f/func_0891FD64.c). The call's delay slot loads the current list size at `+0x370`. At 32 the branch at `0x0891FE34` exits the loop. Otherwise the call at `0x0891FE9C` [inserts a node](../src/f/func_0891FF7C.cpp) and increments that size at `0x0891FFCC`.
+
+[The inventory update](../src/f/func_0891BFFC.c) reads the mode at `+0x4C08` of its first argument. In mode 1 it loops over the original pairs, passing each positive quantity to [the stock counter](../src/f/func_08945F18.c) at `0x0891C0E4`. Mode 2 skips that loop. Both clear the pairs and their count at `0x0891C17C` and `0x0891C184`.
+
+To reproduce the test in a MIPS debugger, use the [state pointers from the recovery check](#-each-cap-marks-one-patapon-for-recovery) and the [item table below](#-clearing-the-roster-keeps-the-higher-equipment-counts). Start with zero counts, an empty list and -1 at `battle + 0x25C`. Run `itemAdd(81, 32)`, `itemAdd(161, 3)` and `itemAdd(20, 4)`. Run `itemGetTemporaryNum(-1)` and `getPickupCapCount`, build the list, then update the inventory. Run again with `itemAdd(20, 4)` first. The results were the same in both orders.
+
+| Mode | Temporary count for -1 | Cap count | IDs in the list | Stock for 81, 161, 20 |
+|---|---:|---:|---|---|
+| 1 | 35 | 4 | 32 copies of 81 | 32, 3, 4 |
+| 2 | 35 | 4 | 32 copies of 81 | 0, 0, 0 |
+
+We interpreted the script commands, the list loop from `0x0891FDE4` up to `0x0891FF38` or `0x0891FF3C`, and the inventory update, including branch delay slots.
+
+1. For the loop set `s3` to the list object and `s2` to a scene buffer at least `0x36B64` bytes long. Set the first two words at `s3 + 0x364` to that same address. Set the third to a sentinel for a circular free list of 32 nodes of 24 bytes each and the fourth to zero. Point `s3 + 0x37C` at the first item row. Give `sp` a writable stack with at least 144 bytes free above it.
+2. Both items select row zero of the model table pointed to by `s3 + 0x48`. At `0x08920028` supply a pointer to a dummy object at `a0 + 8` and a pointer to a reference count of one at `a0 + 12`. Point the word in the object at `+0x28` to a table with a return stub at `+0x14`. Record the item ID in `a1` at `0x089205A4` (call at `0x0891FE80`). Return from the scene calls at `0x088BCF94` and `0x088CE1EC` and the virtual call at `0x0891FEC4`. Check the recorded IDs and walk the linked nodes after insertion.
+3. For the script calls, return a pointer to argument `a1` at `0x0885356C` and return immediately at `0x08852F00`. During the inventory update, supply pointers to `save + 0x19CE0` and the first item row at `a0` and `a0 + 4` in `0x08945E64`. Skip the cleanup at `0x08945EC4` and use a memory fill for `0x0881F5C0`.
+
+As a separate check, give the battle record the five pairs `(20, 2), (20, 3), (81, 4), (81, 1), (161, 0)` directly. We got five caps and two list entries, both for item 81. Its stock rose by five in mode 1.
+
+After `make check`, inspect the three readers and the update from the repository root.
+
+```sh
+elf=build/UCES-00995/boot.elf
+dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x088abf08 --stop-address=0x088ac1ac "$elf"
+"$dump" -d --start-address=0x088ed230 --stop-address=0x088ed2d0 "$elf"
+"$dump" -d --start-address=0x0891fd64 --stop-address=0x08920028 "$elf"
+"$dump" -d --start-address=0x0891bffc --stop-address=0x0891c1b4 "$elf"
+```
+
+</details>
+
+### 🆕 Subtracting an item can raise the stock count
+
+Starting with three copies of an item, we asked the game to take one away. The temporary count showed a loss of one. When the game applied the change in mode 1, the inventory held four copies. Adding one and then taking one away left five.
+
+📖 We ran the European instructions in isolation with invented records. We have yet to find a mission that sends a subtraction through this path or check whether the extra copy survives a reload. [Question 32](mysteries.md#patapon-1) tracks this.
+
+<details><summary>Technical details</summary>
+
+[itemSub](../src/f/func_088ABFD0.c) takes a positive number of copies. It loads -1 at `0x088AC030` and writes it at `0x088AC058` for each copy. [The temporary count](../src/f/func_088AC098.c) adds that signed value at `0x088AC128`. [The inventory update](../src/f/func_0891BFFC.c) loads the same value into `a2` at `0x0891C0D4`. On the negative branch the call at `0x0891C100` passes it unchanged. [The subtraction routine](../src/f/func_08945FEC.c) saves it in `s0` at `0x08946004`, subtracts it from a signed byte at `0x08946030` and writes the result at `0x08946054`. The lower bound at `0x08A03F74` is zero. Three minus negative one gives four.
+
+Repeat the [pickup test](#-the-pickup-list-stops-at-32-items) with the byte at `save + 0x19E28` set to 3. Start each row with a fresh battle record. Query item 81 before the update and read the byte afterwards.
+
+| Commands | Temporary change | List entries | Mode 1 stock | Mode 2 stock |
+|---|---:|---:|---:|---:|
+| `itemSub(81, 1)` | -1 | 0 | 4 | 3 |
+| `itemAdd(81, 1)`, then `itemSub(81, 1)` | 0 | 1 | 5 | 3 |
+
+The checks below show how the sign travels through the executable. After `make check`, run them from the repository root. The C99 test isolates the last subtraction on a single slot. The item lookup's return value is unused.
+
+```sh
+set -eu
+elf=build/UCES-00995/boot.elf
+dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x088abfd0 --stop-address=0x088ac1ac "$elf"
+"$dump" -d --start-address=0x0891c0d4 --stop-address=0x0891c10c "$elf"
+"$dump" -d --start-address=0x08945fec --stop-address=0x08946070 "$elf"
+"$dump" -s --start-address=0x08a03f74 --stop-address=0x08a03f78 "$elf"
+tmp=$(mktemp -d ./stock.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+cc -std=c99 -Iinclude -I. -x c - -o "$tmp/check" <<'C'
+#include <assert.h>
+#include "src/f/func_08945FEC.c"
+s32 D_08A03F74[] = {0};
+s32 func_08945908(s32 *table, s32 id) { return 0; }
+
+int main(void) {
+    Inner_08945FEC inventory = {0};
+    Obj_08945FEC view = {&inventory, 0};
+    inventory.unk_04[0].unk_00 = 3;
+    func_08945FEC(&view, 0, -1);
+    assert(inventory.unk_04[0].unk_00 == 4);
+    func_08945FEC(&view, 0, 1);
+    assert(inventory.unk_04[0].unk_00 == 3);
+}
+C
+"$tmp/check"
+```
+
+</details>
+
 ## Colony roster
 
 ### 🆕 Clearing the colony roster leaves three Patapons
@@ -465,6 +591,10 @@ In a simulation, adding a fourth Patapon of the starting type raised both starti
 
 Both identifiers match the ones copied into [the three starting members](../src/f/func_08877260.cpp). The [item lookup](../src/f/func_08947BF0.c) at `0x08902A10` requires an exact name match and a value of 2 at item offset `+4`. For a hit the call at `0x08902A2C` passes an increment of one. The command writes the equipment name and its CRC-32 to the member even if the lookup misses. At `0x08902A90` it asks for a formation update.
 
+Where do the first three copies come from? [One initialization path](../src/f/func_08875C54.c) calls [the inventory reset](../src/f/func_08875F9C.c) at `0x08875C84` and [the starting item routine](../src/f/func_08875F24.c) at `0x08875C94`. [The other path](../src/f/func_08876920.c) does the same at `0x0887697C` and `0x0887698C`. The two words at `0x089F934C` and `0x089F9350` pass through floating-point registers unchanged. The integer loads at `0x08875F44` and `0x08875F48` read them back as indices 81 and 161.
+
+To repeat our check, fill a buffer of `0x404` bytes with `0x55`. Run the reset and then the starting item routine on the same buffer. Check the four bytes at `4 + 4 * index` in all 256 slots. Only 81 and 161 have `3, 1, 1, index`. All others have `0, 0, 0, index`. Calling the second routine again without a reset took both counts to six in our instruction test.
+
 [The inventory constructor](../src/f/func_08945E64.c) points at `save + 0x19CE0`. [The increment routine](../src/f/func_08945F18.c) reads a signed byte at `save + 0x19CE4 + 4 * index`, compares the sum with the word at `0x089E9418` and writes the smaller value at `0x08945F9C`. The two items avoid both special cases. Neither has category 5, which resets the count, or -1 at `+0x76`, which clears the flags.
 
 To check the links, keep the imports, `root`, `entries` and `read` from the [colony archive check](#-the-european-disc-still-carries-the-colony-messages). The names at `0x089FF828` and `0x08A03E68` identify the two files. The archive reader decompresses each nested file as needed. [The group count](../src/f/func_0885AB08.c) and [row lookup](../src/f/func_0885AB7C.c) give the node offsets. [The item loader](../src/f/func_089457D8.c) starts at +32 and [the index lookup](../src/f/func_08945908.c) steps by 128.
@@ -516,11 +646,14 @@ for slot, row in enumerate((5, 6)):
     print(row, slot, index, hex(0x19CE4 + 4*index))
 ```
 
-After `make check`, inspect the length check, the two calls for each matching row and the upper bound.
+After `make check`, inspect both initialization paths, the length check, the calls for each matching row and the upper bound.
 
 ```sh
 elf=build/UCES-00995/boot.elf
 dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x08875C84 --stop-address=0x08875C9C "$elf"
+"$dump" -d --start-address=0x0887697C --stop-address=0x08876994 "$elf"
+"$dump" -d --start-address=0x08875F24 --stop-address=0x08876058 "$elf"
 "$dump" -d --start-address=0x0890285C --stop-address=0x08902AE0 "$elf"
 "$dump" -d --start-address=0x08945F18 --stop-address=0x08945FEC "$elf"
 ```

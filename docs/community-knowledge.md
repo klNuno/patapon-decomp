@@ -35,6 +35,10 @@ Our [deployment check](discoveries.md#-your-army-can-be-ready-with-an-empty-slot
 
 The sources above leave open how the game links a cap to a member of the army. The European executable's [two cap commands](discoveries.md#-each-cap-marks-one-patapon-for-recovery) share a flag for each battle slot. A comparison of the roster after different mission outcomes and after reloading would help answer [question 26](mysteries.md#patapon-1).
 
+### Pickups
+
+The sources above leave the pickup limit open. In a test of the European executable, [the list stopped at 32 entries](discoveries.md#-the-pickup-list-stops-at-32-items). The cap count used a separate command. A [subtraction raised the inventory count](discoveries.md#-subtracting-an-item-can-raise-the-stock-count) in one mode. [Questions 31 and 32](mysteries.md#patapon-1) ask when a player could see either effect.
+
 ### Colony roster
 
 The sources above leave open whether the [colony messages](#colony-and-deployment-messages) ever accompany a change in the army. The European executable has a command that [resets the roster to three members](discoveries.md#-clearing-the-colony-roster-leaves-three-patapons) and a separate command that looks up a count in the formation. [Question 27](mysteries.md#patapon-1) asks which events use them.

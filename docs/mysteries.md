@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 30 open questions, 16 concern Patapon 1 (1 to 9 and 24 to 30), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 30 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 32 open questions, 18 concern Patapon 1 (1 to 9 and 24 to 32), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 32 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -20,6 +20,8 @@ Of the 30 open questions, 16 concern Patapon 1 (1 to 9 and 24 to 30), 6 concern 
 - [ ] 28. Can the player equip a fourth copy of either starting item after [a reset leaves three members](discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts)? Look for a script that adds the starting type before clearing the roster. Compare the equipment menu with the bytes at `save + 0x19E28` and `save + 0x19F68` before and after a reload.
 - [ ] 29. What appears on the last row of [Window Test](discoveries.md#-window-test-checks-alignment-when-stepping-back-through-colors) when its color index drops below zero? If the scene is reachable, select centered text and step back from the first color. Trace the value at `+0x1F84` into the drawing function at `0x088D3FEC`.
 - [ ] 30. Can a mission ever pass a whole beat in one call to the [rhythm clock](discoveries.md#-the-clock-counts-at-most-one-half-beat-per-update)? Log the tick count passed at `0x08956594` and the scale at `+0x1C`. Compare the beat flag at `+0x2E` with the timing of the next accepted drum hit.
+- [ ] 31. Can a mission award more than 32 items, and which of them appear on screen? Compare the [pickup list](discoveries.md#-the-pickup-list-stops-at-32-items) at `0x0891FE28` with the quantities passed to the inventory at `0x0891C0E4`. Check caps separately with `getPickupCapCount`.
+- [ ] 32. Does any mission send [a subtraction](discoveries.md#-subtracting-an-item-can-raise-the-stock-count) from `itemSub` to the inventory in mode 1? Trace the negative quantity from `0x088AC058` to `0x0891C100` and compare the affected count before and after a reload.
 
 ## Patapon 2
 
