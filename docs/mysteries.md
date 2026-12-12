@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 25 open questions, 11 concern Patapon 1 (1 to 9, 24 and 25), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6, 24 and 25 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 26 open questions, 12 concern Patapon 1 (1 to 9 and 24 to 26), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6, 24, 25 and 26 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -15,6 +15,7 @@ Of the 25 open questions, 11 concern Patapon 1 (1 to 9, 24 and 25), 6 concern Pa
 - [ ] 9. The Japanese tutorial video before the title: removed by a region check in one shared executable, or a different executable per region?
 - [ ] 24. Which events, if any, reach entries 350 to 364 of the Japanese colony bank on the European disc? Do they correspond to the unused voices of Ramuja, Capeta and Geito? The counts are in [the nine retail banks](discoveries.md#-the-european-disc-still-carries-the-colony-messages).
 - [ ] 25. If the clock passes 10,000 hours, how many ticks does the game recover after saving and loading? The [save description and script command](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) both cap their answers. Compare the 64-bit field at `+0x321C8` just before saving with the field after loading, before the next update.
+- [ ] 26. Which mission outcomes [restore the battle snapshot](discoveries.md#-each-cap-marks-one-patapon-for-recovery) in modes 2 and 3? Trace the writes to `battle + 0x260` and compare the roster after cap recovery with the roster after saving and loading.
 
 ## Patapon 2
 

@@ -31,6 +31,10 @@ TCRF lists unused voices for Ramuja, Capeta and Geito and separate class callout
 
 Our [deployment check](discoveries.md#-your-army-can-be-ready-with-an-empty-slot) explains when the hints change, using the European executable and its British English and French message tables. Whether a class voice can play during selection is still [question 6](mysteries.md#patapon-1).
 
+### Cap recovery
+
+The sources above leave open how the game links a cap to a member of the army. The European executable's [two cap commands](discoveries.md#-each-cap-marks-one-patapon-for-recovery) share a flag for each battle slot. A comparison of the roster after different mission outcomes and after reloading would help answer [question 26](mysteries.md#patapon-1).
+
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).

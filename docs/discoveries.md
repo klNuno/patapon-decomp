@@ -26,6 +26,9 @@ Developer leftovers
 Deployment
 - 🆕 [Your army can be ready with an empty slot](#-your-army-can-be-ready-with-an-empty-slot). The hint depends on how many units remain in reserve and whether all three slots are full.
 
+Caps
+- 🆕 [Each cap marks one Patapon for recovery](#-each-cap-marks-one-patapon-for-recovery). Two calls for the same battle slot before recovery still save just one member.
+
 Play time
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 
@@ -202,6 +205,73 @@ assert messages == {0x1B: 48, 0x1A: 97, 0x19: 440}
 ```
 
 The [community reports](community-knowledge.md#colony-and-deployment-messages) concern class voices. [Question 6](mysteries.md#patapon-1) remains open.
+
+</details>
+
+## Caps
+
+### 🆕 Each cap marks one Patapon for recovery
+
+Suppose two Patapons fall. If the game records the first one's cap twice before it checks the army, only the first Patapon comes back. Record one cap for each and both come back.
+
+📖 Read in the European executable and tested with invented battle records. We have no evidence that a player can actually pick up the same cap twice. We also don't know which mission results run this check or when the change reaches the save file.
+
+<details>
+<summary>Technical details</summary>
+
+The script table gives us the names of the two commands. To check them on UCES-00995, subtract `0x08803FAC` from each address to get the file offset. Each function pointer precedes its name.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+for address, target, name in (
+    (0x089FD1B8, 0x088EBEEC, b"getCap"),
+    (0x089FF1B8, 0x08904E64, b"reawakeDeathUnitCap"),
+):
+    offset = address - 0x08803FAC
+    assert unpack_from("<I", boot, offset)[0] == target
+    assert boot[offset + 4:].split(b"\0", 1)[0] == name
+```
+
+[getCap](../src/f/func_088EBEEC.c) accepts battle slots 0 through 17. At `0x088EBF58` it writes 1 to `battle + 0x8C4 + 0x104 * slot`. That is field `+0x44` of the member at `battle + 0x880 + 0x104 * slot`. Writing 1 a second time leaves the same value. In the same records, [0x088973A4](../src/f/func_088973A4.c) can increment `+0x3C` and clear `+0x38` when the member is active and [0x08897970](../src/f/func_08897970.cpp) returns true.
+
+The commands reach the same state through different pointers. The loads at `0x0886B724` and `0x0886B734` read `D_08AD1E28[0]` and `D_08AD1F14[0]`. The call at `0x0886B740` [stores the second pointer in the first object](../src/f/func_0886901C.c) at `+0x42820`. The state holds the battle pointer at `+0x14A0` and the in-memory save pointer at `+0x1498`.
+
+[reawakeDeathUnitCap](../src/f/func_08904E64.c) calls [0x088DE800](../src/f/func_088DE800.cpp) at `0x08904ED4`. Mode 0 at `battle + 0x260` returns immediately. Modes 2 and 3 [restore a snapshot](../src/f/func_088773E0.cpp) of `0x22D4` bytes from `save + 0x2FEF4` when both pointers are valid, then put the mode back. [0x0887739C](../src/f/func_0887739C.c) copies in the opposite direction.
+
+Mode 1 and the default branch visit all 18 slots. Both the member ID at `+0x20` and the roster index at `+0x24` must be nonnegative. At `0x088DE904` the routine copies the member's 260 bytes to `save + 0x20 + 0x104 * rosterIndex`. The roster index can differ from the battle slot.
+
+| Member fields | Result after the copy |
+|---|---|
+| `+0x44 == 1` | Clear the cap flag and set `+0x38` to 1 in both records. Request a model. |
+| Otherwise, `+0x38 == 0` | Reset both records, set both IDs to -1 and clear the battle record's roster index to -1. Subtract one from the group and roster counts. |
+| Otherwise | Keep the copy as it is. |
+
+The stores at `0x088DE91C`, `0x088DE920`, `0x088DE940` and `0x088DE94C` precede the [model request](../src/f/func_0898FD1C.c) at `0x088DE96C`. The result check at `0x088DE974` controls model setup. A simulated null result still left both records active. Whether [the actual allocator](../src/f/func_0898FBD0.cpp) can return null here is unknown.
+
+The count updates at `0x088DEAF4` and `0x088DEB00` affect `battle + 0x3E8 + 0x188 * group + 0x24` and `save + 0x14`. The group boundary uses its original size at `+0x26`, even after a loss. If any member was removed, `0x088DEB38` calls `0x0896B980` once with the formation at `state + 0x14A8`.
+
+After `make check`, inspect the pointer setup, flag write and recovery loop with these commands.
+
+```sh
+elf=build/UCES-00995/boot.elf
+dump=tools/bin/mipsel-linux-gnu-objdump
+"$dump" -d --start-address=0x0886B720 --stop-address=0x0886B748 "$elf"
+"$dump" -d --start-address=0x088EBEEC --stop-address=0x088EBF78 "$elf"
+"$dump" -d --start-address=0x08904E64 --stop-address=0x08904EDC "$elf"
+"$dump" -d --start-address=0x088DE800 --stop-address=0x088DEB74 "$elf"
+```
+
+We interpreted the original MIPS instructions at `0x088EBEEC` and `0x088DE800` in isolation, including branch delay slots. We supplied script arguments, simulated external calls including memory copies and model creation, and counted calls to `0x0896B980`. To repeat the checks, start each run in mode 1 with three groups of six, a roster count of 18, ID `i + 1` and roster index `17 - i` for slot `i`.
+
+- For each of the 153 pairs of slots `a` and `b`, start just those two members inactive and all cap flags clear. Call `getCap` twice, then run recovery. Try `a, a`, `b, b` and `a, b` separately. Across 459 runs the first two patterns always lost the unmarked member and the third kept both.
+- Start everyone inactive with both flags zero. Pass each index from -1 through 18 to `getCap` once or twice before one recovery pass. In all 40 cases a valid index kept exactly its own member. An invalid index left the roster empty.
+- Repeat with the first 0 through 18 slots marked twice each. In all 19 runs the number of members kept equalled the number of distinct slots marked.
+- Start everyone active with no cap. Vary both binary flags independently on slots 0, 5 and 6 across the first group boundary. Run each combination with model requests always succeeding and again with them always returning null. In 128 runs, 74 reached `0x0896B980`, exactly those with at least one removal.
+
+[Question 26](mysteries.md#patapon-1) covers the mission results and saving. The [community sources](community-knowledge.md#cap-recovery) leave these details open.
 
 </details>
 

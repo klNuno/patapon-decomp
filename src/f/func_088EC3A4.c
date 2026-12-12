@@ -10,9 +10,11 @@ typedef struct Unk_088EC3A4 {
     Unk_088EC3A4_B *unk_14;
 } Unk_088EC3A4;
 
+typedef struct Obj_08895BE4 Obj_08895BE4;
+
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
-void func_08895BE4(s32, s32, s32);
+s32 func_08895BE4(Obj_08895BE4 *, s32, s32);
 s32 func_08899E18(s32, s32);
 
 void func_088EC3A4(Unk_088EC3A4 *arg0, void *arg1) {
@@ -26,7 +28,7 @@ void func_088EC3A4(Unk_088EC3A4 *arg0, void *arg1) {
     c = func_0885356C(arg1, 2, 1, 4);
     if (arg0->unk_14 != NULL) {
         if ((temp = func_08899E18(arg0->unk_14->unk_36B10, *a)) != 0) {
-            func_08895BE4(temp, *b, *c);
+            func_08895BE4((Obj_08895BE4 *)temp, *b, *c);
         }
     }
     func_08852F00(arg1, 0);

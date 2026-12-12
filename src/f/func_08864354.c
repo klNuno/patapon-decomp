@@ -46,13 +46,14 @@ void *func_08827A50(s32, s32);
 void *func_0895D208(void *);
 s32 func_0895D2D0(void *, void *, s32, s32);
 
-s32 func_08864354(Obj_08864024 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6) {
+s32 func_08864354(Obj_08864024 *arg0, s32 arg1, s32 arg2, void *resource, void *arg4, s32 arg5, s32 arg6) {
+    s32 address = (s32)resource;
     Res1_08861F68 *res;
     Elem_08864024 *e;
     Slot_08864024 *slot;
     s32 temp = 0;
     s32 val = 0;
-    s32 ptr = arg3;
+    s32 ptr = address;
     u32 flag;
     s32 ret;
     s32 off;
@@ -60,7 +61,7 @@ s32 func_08864354(Obj_08864024 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, 
 
     sceKernelWaitSemaCB(arg0->unk_38, 1, 0);
     flag = 0;
-    res = func_0896A6C4(arg0->unk_1248, arg3);
+    res = func_0896A6C4(arg0->unk_1248, address);
     if (res != NULL) {
         arg2 = res->unk_02;
         if (arg2 >= 0) {
@@ -73,7 +74,7 @@ s32 func_08864354(Obj_08864024 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, 
         val = res->unk_08;
         flag = res->unk_00;
     }
-    ret = func_08863B6C(arg0, arg3, arg1, ptr, 0, temp, val, arg2, flag, D_08A88158);
+    ret = func_08863B6C(arg0, address, arg1, ptr, 0, temp, val, arg2, flag, D_08A88158);
     off = ret * 0x168;
     slot = (Slot_08864024 *)((u8 *)arg0->unk_DC + off);
     p = func_08827A50(0x24, arg0->unk_10);
