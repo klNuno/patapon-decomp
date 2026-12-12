@@ -1,4 +1,4 @@
-#include "common.h"
+#include "layout_08895090.h"
 
 extern "C" {
 
@@ -25,12 +25,6 @@ struct Q {
     W *unk_610;
 };
 
-struct R {
-    u8 pad_00[0x50];
-    f32 unk_50;
-    f32 unk_54;
-};
-
 struct T {
     u8 pad_00[0x36B10];
     s32 unk_36B10;
@@ -43,9 +37,8 @@ struct S {
 
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
-s32 func_08899E18(s32, u32);
-extern s32 func_08894FBC(s32, s32, s32);
-R *func_08895090(s32, s32, s32);
+LayoutLists_08895090 *func_08899E18(s32, u32);
+Q *func_08894FBC(LayoutLists_08895090 *, s32, s32);
 
 void func_088E7E0C(S *arg0, void *arg1) {
     s32 *a;
@@ -57,7 +50,7 @@ void func_088E7E0C(S *arg0, void *arg1) {
     Q *q;
     T *temp;
     U *u;
-    R *r;
+    LayoutRecord_08895090 *r;
 
     a = func_0885356C(arg1, 0, 1, 4);
     b = func_0885356C(arg1, 1, 1, 4);
@@ -69,7 +62,7 @@ void func_088E7E0C(S *arg0, void *arg1) {
     *d = 0;
     temp = arg0->unk_14;
     if (temp != NULL) {
-        q = (Q *)func_08894FBC(func_08899E18(temp->unk_36B10, *a), *b, 0);
+        q = func_08894FBC(func_08899E18(temp->unk_36B10, *a), *b, 0);
         if (q != NULL) {
             if (q->unk_3B0.unk_0C() > 0) {
                 u = *q->unk_610->unk_08;

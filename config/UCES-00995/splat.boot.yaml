@@ -2542,7 +2542,7 @@ segments:
       - [0x90FB8, c, f/func_08894F64]
       - [0x90FC0, c, f/func_08894F6C]
       - [0x91010, cpp, f/func_08894FBC]
-      - [0x910E4, asm, text_08895090]
+      - [0x910E4, cpp, f/func_08895090]
       - [0x91208, cpp, f/func_088951B4]
       - [0x91474, c, f/func_08895420]
       - [0x914AC, cpp, f/func_08895458]

@@ -29,6 +29,9 @@ Rhythm
 - 🆕 [The clock counts at most one half beat per update](#-the-clock-counts-at-most-one-half-beat-per-update). When a whole beat arrives at once, the second half waits for the next update.
 - 🆕 [The beat pulse can turn a 3 into a 4](#-the-beat-pulse-can-turn-a-3-into-a-4). With the clock in the same position, the timing check gave 4 on the beat update and 3 on the next one.
 
+Mission scripts
+- 🆕 [A layout query can leave two old values in place](#-a-layout-query-can-leave-two-old-values-in-place). The command clears both flags on a miss but leaves the last two outputs untouched.
+
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
 
@@ -382,6 +385,92 @@ int main() {
         assert(c.halfBeats == 2 && c.phase == 1228800);
         assert(c.beatPulse == 1 - i && d == i * .125f && result.grade == 4 - i);
         func_0887AA78(&c, 0);
+    }
+}
+CPP
+"$tmp/check"
+```
+
+</details>
+
+## Mission scripts
+
+### 🆕 A layout query can leave two old values in place
+
+Suppose a mission script asks about a group that has no member to report. What happens if the game also has a separate record for the same ID? In our test, the script got two zero flags and kept the two numbers it had before the call. Removing the group let the script read the separate record.
+
+📖 We tested the European code with synthetic lists. We have yet to see a mission use the old numbers or identify what they control on screen. See [question 40](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+In the European `BOOT.BIN`, the word at `0x089FC960` points to [the handler at `0x088E7E0C`](../src/f/func_088E7E0C.cpp). The name `getLivingLayoutInfo` starts at `0x089FC964`. To check these two addresses in a local dump, subtract `0x08803FAC` to get file offsets and read the pointer as a little-endian word.
+
+We use "group" and "member" for the object and the entry reached through it. Those roles are an interpretation of the command name and the pointer chain.
+
+The handler gets six argument addresses. Slots 0 and 1 select the list and ID. It clears slots 2 and 3 at `0x088E7ECC` and `0x088E7ED0`. It only writes slots 4 and 5 on success.
+
+- At `0x088E7EFC`, [the first search](../src/f/func_08894FBC.cpp) rejects negative IDs at `0x08894FD0`. For other IDs it checks the list at `+0xCBC` for an object with the ID at `+0x14C8`. A match takes priority. The virtual call at `0x088E7F18` must return a positive number and the member pointer tested at `0x088E7F34` must be nonzero. If either test fails, the handler skips the second search. Otherwise it sets both flags and copies the member's floats at `+0xD80` and `+0xD84`, in that order.
+- Only a null result from the first search takes the branch at `0x088E7F08` to the fallback. The call at `0x088E7F78` passes 1 to [the second search](../src/f/func_08895090.cpp). This limits it to the records at `+0x7760`, keyed by the word at `+0x20`. On a match, it sets only the first flag and copies `+0x54` before `+0x50`.
+- With the last argument set to zero, the second search can also return the embedded record at object offset `+0x173C` after a miss. [Another handler](../src/f/func_088E7BCC.c) uses that mode at `0x088E7D50` and writes the halfword at [record offset `+0x2A`](../include/layout_08895090.h) at `0x088E7D80`.
+
+| Entries for ID 7 | Slot 2 | Slot 3 | Slot 4 | Slot 5 |
+| --- | ---: | ---: | ---: | ---: |
+| Separate record only | 1 | 0 | 21 | 31 |
+| Both, with a member | 1 | 1 | 41 | 51 |
+| Both, with a zero result from the virtual call | 0 | 0 | 73 | 91 |
+| Neither | 0 | 0 | 73 | 91 |
+
+Run this from the repository root with a POSIX shell, `mktemp` and a C++11 compiler. It prints the four output columns in table order. It runs the handler and the second search, substitutes the first search and the virtual call, and supplies six local slots in place of the script engine. Each run starts with 73 and 91 in the last two slots. The test uses native pointers, so check the PSP offsets against the disassembly.
+
+```sh
+set -eu
+tmp=$(mktemp -d ./layout.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+c++ -std=c++11 -Iinclude -I. -x c++ - -o "$tmp/check" <<'CPP'
+#include <cstdio>
+#include "src/f/func_08895090.cpp"
+#include "src/f/func_088E7E0C.cpp"
+
+LayoutLists_08895090 lists = {};
+Q object = {};
+s32 args[4] = {0, 7};
+f32 pair[2];
+int mode;
+void V::unk_08() {}
+s32 V::unk_0C() { return mode == 2 ? 0 : 1; }
+void func_08852F00(void *, s32) {}
+s32 *func_0885356C(void *, s32 i, s32, s32) {
+    return i < 4 ? args + i : reinterpret_cast<s32 *>(pair + (i - 4));
+}
+LayoutLists_08895090 *func_08899E18(s32, u32) { return &lists; }
+Q *func_08894FBC(LayoutLists_08895090 *, s32, s32) {
+    return mode == 1 || mode == 2 ? &object : NULL;
+}
+
+int main() {
+    T game = {};
+    S context = {};
+    context.unk_14 = &game;
+    U member = {};
+    member.unk_D80 = 41;
+    member.unk_D84 = 51;
+    U *p = &member;
+    W holder = {};
+    holder.unk_08 = &p;
+    object.unk_610 = &holder;
+    LayoutRecord_08895090 record = {};
+    record.id = 7;
+    record.unk_54 = 21;
+    record.unk_50 = 31;
+    auto end = lists.recordEnd();
+    LayoutNode_08895090<LayoutRecord_08895090> node = {end, end, &record};
+    end->next = end->prev = &node;
+    for (mode = 0; mode < 4; ++mode) {
+        if (mode == 3) end->next = end->prev = end;
+        pair[0] = 73;
+        pair[1] = 91;
+        func_088E7E0C(&context, NULL);
+        std::printf("%d %d %.0f %.0f\n", args[2], args[3], pair[0], pair[1]);
     }
 }
 CPP

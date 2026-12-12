@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 39 open questions, 25 concern Patapon 1 (1 to 9 and 24 to 39), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 39 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 40 open questions, 26 concern Patapon 1 (1 to 9 and 24 to 40), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 40 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -29,6 +29,7 @@ Of the 39 open questions, 25 concern Patapon 1 (1 to 9 and 24 to 39), 6 concern 
 - [ ] 37. Can a script or formation change put the same item on one Patapon twice? The [equipment list](discoveries.md#-equipment-availability-counts-each-patapon-once) allows only one slot per item. Watch the names at `+0x1FC`, `+0x41C` and `+0x63C` when the game sets up a member. If two match, compare the spare count on screen with the branch at `0x0899D8F0`.
 - [ ] 38. Can a drum hit use the [beat pulse](discoveries.md#-the-beat-pulse-can-turn-a-3-into-a-4) to score a 4 that it would otherwise miss? Record the clock phase and pulse when the game calls `0x0887B188` from `0x088797A4`. Compare the grade at record offset `+0x04` on entry to the dispatcher at `0x088A3BA0` with the feedback the player gets.
 - [ ] 39. What does the player see while the game [waits for the disc](discoveries.md#-a-one-second-disc-wait-can-repeat)? On a test system, simulate a delayed drive response at `0x08863A50` and watch whether the current scene still draws frames and responds to input.
+- [ ] 40. Can a mission reuse [old layout values](discoveries.md#-a-layout-query-can-leave-two-old-values-in-place) after a group disappears? Trace `getLivingLayoutInfo` at `0x088E7E0C` across the last member's departure. If both flags clear, watch whether the script reads slots 4 and 5 before writing them again, and record any visible change.
 
 ## Patapon 2
 

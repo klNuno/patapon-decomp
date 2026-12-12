@@ -67,6 +67,10 @@ The sources above do not describe how the game handles several half beats in one
 
 In our European clock test, the [beat pulse](discoveries.md#-the-beat-pulse-can-turn-a-3-into-a-4) gave the highest internal grade even with time left over on the clock. The sources above do not tie that grade to player feedback. [Question 38](mysteries.md#patapon-1) asks whether a drum hit can keep the higher grade.
 
+### Mission scripts
+
+The PAC and Lua work listed under Script engine identifies two ways the game runs scripts. The [layout query test](discoveries.md#-a-layout-query-can-leave-two-old-values-in-place) comes from the European command table and the handler itself. We have no mission trace showing what a script does with the two values after a failed lookup. See [question 40](mysteries.md#patapon-1).
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.

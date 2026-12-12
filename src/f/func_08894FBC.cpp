@@ -38,7 +38,7 @@ struct Unk2 {
     Unk1 *unk_00() { return &unk_CBC; }
 };
 
-void func_08894364(Unk2 *, f32);
+s32 func_08894364(f32, Unk2 *, s32);
 
 Unk *func_08894FBC(Unk2 *arg0, s32 arg1, s32 arg2)
 {
@@ -49,7 +49,7 @@ Unk *func_08894FBC(Unk2 *arg0, s32 arg1, s32 arg2)
         return NULL;
     }
     if (arg2 != 0) {
-        func_08894364(arg0, 0.0f);
+        func_08894364(0.0f, arg0, arg1);
     }
     for (p.unk_00 = arg0->unk_CBC.unk_04; p.unk_00->unk_14(arg0->unk_00()); ) {
         temp = *(*(Unk **volatile *)&p.unk_00->unk_08);

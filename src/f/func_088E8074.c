@@ -14,7 +14,7 @@ typedef struct A A;
 
 s32 *func_0885356C(void *, s32, s32, s32);
 extern char *func_08899E18(s32, s32);
-void func_08894364(f32, A *, s32);
+s32 func_08894364(f32, A *, s32);
 void func_08852F00(void *, s32);
 
 void func_088E8074(S *arg0, void *arg1) {

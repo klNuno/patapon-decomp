@@ -111,7 +111,7 @@ s32 func_0888E118(void *);
 extern s32 func_08893374(s32);
 void func_08893E38(A *, B *);
 void func_08894234(A *);
-void func_08894364(f32, A *, s32);
+s32 func_08894364(f32, A *, s32);
 void func_088A4D6C(void *, s32, void *, s32);
 void func_088CE1EC(s32, T_0898F890 *);
 s32 func_0893D3D8(void *);

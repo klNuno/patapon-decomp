@@ -1,4 +1,4 @@
-#include "common.h"
+#include "layout_08895090.h"
 
 typedef struct {
     u8 pad_00[0x36B10];
@@ -25,20 +25,14 @@ typedef struct {
     u8 unk_14CC;
 } Q;
 
-typedef struct {
-    u8 pad_00[0x2A];
-    s16 unk_2A;
-} S;
-
 extern u8 *D_08AD1F14[];
 void func_08852F00(void *, s32);
 u8 func_088533F8(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
 R *func_0885AB7C(s32, s32, s32);
 A *func_08877444(u8 *);
-Q *func_08894FBC(s32, s32, s32);
-S *func_08895090(s32, s32, s32);
-s32 func_08899E18(s32, s32);
+Q *func_08894FBC(LayoutLists_08895090 *, s32, s32);
+LayoutLists_08895090 *func_08899E18(s32, s32);
 
 void func_088E7BCC(T *arg0, void *arg1)
 {
@@ -53,7 +47,7 @@ void func_088E7BCC(T *arg0, void *arg1)
     s32 x;
     u8 *g;
     Q *r;
-    S *s;
+    LayoutRecord_08895090 *s;
     R *t;
     f32 y;
 

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "layout_08895090.h"
 
 extern "C" {
 
@@ -26,9 +26,8 @@ typedef struct {
     s32 unk_36B10;
 } W08970738;
 
-R08970738 *func_08894FBC(s32, s32, s32);
-s32 func_08895090(s32, s32, s32);
-s32 func_08899E18(s32, s32);
+R08970738 *func_08894FBC(LayoutLists_08895090 *, s32, s32);
+LayoutLists_08895090 *func_08899E18(s32, s32);
 
 s32 func_08970738(W08970738 **arg0, s32 arg1, s32 arg2) {
     R08970738 *r;
@@ -40,7 +39,7 @@ s32 func_08970738(W08970738 **arg0, s32 arg1, s32 arg2) {
             if (r->unk_3B0.v1() > 0 && *r->unk_610->unk_08 != NULL) {
                 ret = 1;
             }
-        } else if (func_08895090(func_08899E18((*arg0)->unk_36B10, arg1), arg2, 1) != 0) {
+        } else if (func_08895090(func_08899E18((*arg0)->unk_36B10, arg1), arg2, 1) != NULL) {
             ret = 1;
         }
     }
