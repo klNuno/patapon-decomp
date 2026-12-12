@@ -3678,7 +3678,7 @@ segments:
       - [0xCDB78, cpp, f/func_088D1B24]
       - [0xCDBF0, c, f/func_088D1B9C]
       - [0xCDCD0, cpp, f/func_088D1C7C]
-      - [0xCDE2C, asm, text_088D1DD8]
+      - [0xCDE2C, cpp, f/func_088D1DD8]
       - [0xCDF3C, c, f/func_088D1EE8]
       - [0xCDF44, c, f/func_088D1EF0]
       - [0xCDF54, c, f/func_088D1F00]
@@ -9326,6 +9326,8 @@ segments:
       - [0x1DAC60, data, data_089DEC0C]
       - {start: 0x1DBF08, type: .rodata, name: f/func_088B489C, linker_section_order: .data}
       - [0x1DBF38, data, data_089DFEE4]
+      - {start: 0x1DC8BC, type: .rodata, name: f/func_088D1DD8, linker_section_order: .data}
+      - [0x1DC8F4, data, data_089E08A0]
       - {start: 0x1DCD94, type: .rodata, name: f/func_088D4730, linker_section_order: .data}
       - [0x1DCDC4, data, data_089E0D70]
       - {start: 0x1DD4FC, type: .rodata, name: f/func_088DD4B8, linker_section_order: .data}

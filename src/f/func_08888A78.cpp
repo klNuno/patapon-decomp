@@ -39,7 +39,7 @@ typedef struct {
 
 extern f32 D_089FA244[];
 extern s32 func_088D1C7C(A0 *, A1 *, A2 *);
-extern s32 func_088D1EF0(A1 *);
+void func_088D1EF0(A1 *);
 f32 *func_08992A3C(void *, s32);
 void func_08860FBC(It *, void *);
 void func_08860FC4(It *, void *);

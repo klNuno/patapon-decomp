@@ -31,6 +31,7 @@ Rhythm
 
 Mission scripts
 - 🆕 [A layout query can leave two old values in place](#-a-layout-query-can-leave-two-old-values-in-place). The command clears both flags on a miss but leaves the last two outputs untouched.
+- 🆕 [A second request can delay a pending event](#-a-second-request-can-delay-a-pending-event). In one mode, a repeat that passed the filter postponed the call by one update.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -476,6 +477,79 @@ int main() {
 CPP
 "$tmp/check"
 ```
+
+</details>
+
+### 🆕 A second request can delay a pending event
+
+What happens if the game receives the same request twice while an event is waiting? In one mode, the second request made the game wait one more update. We counted just one call for the two requests. When the second request failed the filter, the first one went ahead on schedule.
+
+📖 We tested the European code with synthetic requests. We have yet to identify a mission that uses this mode or measure the time between updates. See [question 41](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+We counted calls to [`0x088D35D4`](../src/f/func_088D35D4.c). The table shows the running total after each update of the same object. Every test used mode 2 and filter 2. The first request always passed with value 1.
+
+| Request between updates 1 and 2 | After 1 | After 2 | After 3 |
+| --- | ---: | ---: | ---: |
+| None | 0 | 1 | 1 |
+| Accepted again (value 1) | 0 | 0 | 1 |
+| Rejected (value 7) | 0 | 1 | 1 |
+
+In a local European `BOOT.BIN`, subtract `0x08803FAC` from the addresses below to get file offsets. Read words in little-endian order. The [loader](../src/f/func_088D2DCC.cpp) reads a relative offset from the header at `+0x18` (`0x088D2DEC`). It skips a four-byte count and advances by `0x2C` per record (`0x088D2F40`). The [constructor](../src/f/func_088D2A14.c) passes record offset `+0x10` to the [initializer](../src/f/func_088D1A98.c) as the start of the rules at `0x088D2A38`. It installs the virtual table at object offset `+0x24` at `0x088D2A48`. The table at `0x08A461C0` has the [update entry](../src/f/func_088D2B48.c) at `+0x10` and the [request entry](../src/f/func_088D2B50.c) at `+0x14`.
+
+1. The request entry calls [`0x088D1C7C`](../src/f/func_088D1C7C.cpp) at `0x088D2B64`. A virtual check at `0x088D1CD0` must succeed first. For this table, [the check](../src/f/func_088D1B9C.c) requires a nonzero pointer at object offset `+0x10` and tests two bits against the rules.
+2. At `0x088D1CEC` the handler calls [the filter](../src/f/func_088D1DD8.cpp). The object points to the rules at `+0x08`. The third rule word selects which values at request offset `+0x0C` pass. Filter 0 accepts everything, 1 accepts only −1, 2 accepts 0 through 2, and 3 accepts everything outside that range, including −1 and 7. Other filters reject the request. The two seven-word jump tables at `0x089E0868` and `0x089E0884` split values 0 through 2 from 3 through 6. The range checks at `0x088D1E90` and `0x088D1E40` handle values outside the tables.
+3. The first rule word controls timing. Mode −1 stops here. Mode 0 allows one immediate call until someone clears the byte at `+0x14`. Mode 1 allows every request that passes. For an immediate call the handler sets output byte `+4` to 1. The request entry then calls [`0x088D1EF0`](../src/f/func_088D1EF0.c) at `0x088D2B7C`, which jumps to `0x088D35D4` at `0x088D1EF8`.
+4. Mode 2 leaves that output byte at zero. At `0x088D1DA4` and `0x088D1DA8` it sets two bytes on the object to 1, pending at `+0x16` and wait at `+0x15`. Each [update](../src/f/func_088D1B24.cpp) tests pending at `0x088D1B58` and, if set, wait at `0x088D1B68`. The first update clears wait at `0x088D1B88`. The next one calls the destination at `0x088D1B7C` and clears pending at `0x088D1B84`. An accepted repeat sets wait again. There is only one pending byte.
+
+A call alone cannot tell us what a player sees. At `0x088D3634` the destination calls [a routine that can return null](../src/f/func_08944AA0.cpp) when its pool is full.
+
+To reproduce the three rows, run this from the repository root with a POSIX shell, `mktemp` and a C++11 compiler. It uses the [shared types](../include/filter_088D1C7C.h), makes the virtual check succeed, skips the list update and counts calls at the destination.
+
+```sh
+set -eu
+tmp=$(mktemp -d ./filter.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+c++ -std=c++11 -Iinclude -I. -x c++ - -o "$tmp/check" <<'CPP'
+#include <cstdio>
+#include "src/f/func_088D1DD8.cpp"
+#include "src/f/func_088D1C7C.cpp"
+#include "src/f/func_088D1B24.cpp"
+
+int calls;
+struct N_08882F6C {};
+s32 A_088D1C7C::v0() { return 1; }
+void func_08882F6C(N_08882F6C *, u8) {}
+void func_088D35D4(char *, s32, s32) { ++calls; }
+
+int main() {
+    for (int test = 0; test < 3; ++test) {
+        calls = 0;
+        A_088D1C7C a = {};
+        B_088D1C7C b = {};
+        S_088D1C7C result = {};
+        N_08882F6C node;
+        s32 rule[] = {2, 0, 2};
+        a.unk_08 = rule;
+        a.unk_10 = &node;
+        b.unk_0C = 1;
+        func_088D1C7C(&result, &a, &b);
+        for (int update = 1; update <= 3; ++update) {
+            if (update == 2 && test != 0) {
+                b.unk_0C = test == 1 ? 1 : 7;
+                func_088D1C7C(&result, &a, &b);
+            }
+            func_088D1B24(&a, 0);
+            std::printf("%d%c", calls, update == 3 ? '\n' : ' ');
+        }
+    }
+}
+CPP
+"$tmp/check"
+```
+
+We also replayed these rows against the original instructions through both virtual table entries. To repeat that check, set the object's first two words to 12 and 1, give it a node with a null owner at node offset `+0x3C`, and use rule words `2, 0, 2, 0, 1, 0`. Stub `0x088A88C0` to return a context and `0x0884E644` to return a structure whose word at `+4` points to a bit array. Set only bit 112 (12 plus the 100 at `0x089E0858`). Count and return from `0x088D35D4`. Start each row with zeroed flags. The three counts matched with the original virtual check in place.
 
 </details>
 

@@ -71,6 +71,8 @@ In our European clock test, the [beat pulse](discoveries.md#-the-beat-pulse-can-
 
 The PAC and Lua work listed under Script engine identifies two ways the game runs scripts. The [layout query test](discoveries.md#-a-layout-query-can-leave-two-old-values-in-place) comes from the European command table and the handler itself. We have no mission trace showing what a script does with the two values after a failed lookup. See [question 40](mysteries.md#patapon-1).
 
+In a separate test, [a repeated request delayed a pending event](discoveries.md#-a-second-request-can-delay-a-pending-event) by one update. The evidence comes from the European executable. We have yet to trace a request to a mission or identify which scripting system, if any, sends it.
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.
