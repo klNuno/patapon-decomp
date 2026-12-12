@@ -31,13 +31,15 @@ typedef struct O {
 extern s32 D_08A44FCC[];
 extern s32 D_08A44FDC[];
 
-O *func_0886EB1C(O *arg0, u8 arg1) {
+struct A {};
+
+O *func_0886EB1C(O *arg0, A arg1) {
     E *p;
     E *q;
     u32 i;
     struct { u8 unk_00; } b;
 
-    b.unk_00 = arg1;
+    b.unk_00 = *(s8 *)&arg1;
     arg0->unk_08 = D_08A44FCC;
     arg0->unk_08 = D_08A44FDC;
     arg0->unk_41C = (void *)(((u32)arg0->unk_0C + 15) & ~15);

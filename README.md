@@ -4,10 +4,10 @@ A matching decompilation of **Patapon** (PlayStation Portable, Pyramid and SCE J
 
 ## At a glance
 
-- **8,464 of 9,755 game functions in C** (86.8 %), **68.31 % of game code bytes** (1,173,524 of 1,717,912); `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
+- **8,473 of 9,755 game functions in C** (86.9 %), **68.61 % of game code bytes** (1,178,656 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
 - **11,068 functions in `BOOT.BIN`**, a plain ELF of 2,381,348 bytes that needs no decryption: 9,755 of the game and 1,313 in Sony's libraries.
 - **One compiler, measured on the game's own functions**: Metrowerks CodeWarrior for PSP, `mwccpsp` 3.0.1 build 219 at `-O4,p`; builds 180 to 219 give the same code, 121 to 151 do not.
-- **6,333 C and 2,131 C++ units** in `src/f/`, one file per unit, named after its first function.
+- **6,334 C and 2,139 C++ units** in `src/f/`, one file per unit, named after its first function.
 - **1 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **24 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
 
 ## Progress

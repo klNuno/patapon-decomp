@@ -22,7 +22,7 @@ typedef struct {
 } D;
 
 void func_0889B100(char *, f32);
-s32 func_0883B528(s32, u16, s32, s32);
+s32 func_0883B528(s32, s32, s32, s32);
 void func_0883C1F8(s32, s32, s32);
 void func_0883C2B0(s32, f32);
 void func_0883C9F0(s32, s32);

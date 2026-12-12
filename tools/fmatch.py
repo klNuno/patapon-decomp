@@ -16,8 +16,11 @@ on the whole executable decides.
 """
 import argparse
 import glob
+from itertools import accumulate
 import os
+from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 
@@ -60,14 +63,44 @@ def named_symbols():
     return out
 
 
-def jump_table_only(obj, size):
-    """True when every word of the object's .rodata is a R_MIPS_32 relocation (switch jump tables)."""
-    rel = run([os.path.join(BIN, "mipsel-linux-gnu-readelf"), "-r", "-W", obj]).stdout
-    m = re.search(r"Relocation section '\.rel\.rodata'.*?\n(.*?)(?:\n\n|\Z)", rel, re.S)
-    if not m:
-        return False
-    offs = {int(l.split()[0], 16) for l in m.group(1).splitlines() if "R_MIPS_32" in l}
-    return size % 4 == 0 and offs == set(range(0, size, 4))
+def jump_table_sizes(obj):
+    """Validate allocated sections and return the input tables in link order.
+
+    MWCC emits a separate .rodata for each switch. Only sh_info identifies
+    which of those equally named sections a relocation section describes.
+    """
+    data = Path(obj).read_bytes()
+    if data[:6] != b"\x7fELF\x01\x01" or struct.unpack_from("<H", data, 18)[0] != 8:
+        raise ValueError("expected a little-endian MIPS ELF32 object")
+    shoff, = struct.unpack_from("<I", data, 32)
+    stride, count, strings = struct.unpack_from("<HHH", data, 46)
+    if stride != 40 or shoff + count * stride > len(data) or strings >= count:
+        raise ValueError("invalid ELF section headers")
+    headers = [struct.unpack_from("<10I", data, shoff + i * stride) for i in range(count)]
+    names = headers[strings][4]
+    sizes = []
+    for index, (name, kind, flags, _, _, size, *_) in enumerate(headers):
+        if not size or not flags & 6:  # SHF_ALLOC | SHF_EXECINSTR
+            continue
+        label = data[names + name:data.index(0, names + name)].decode()
+        if flags & 4 and label != ".text":
+            raise ValueError(f"unexpected executable section {label}")
+        if label in (".text", ".exceptix", ".exception"):
+            continue
+        if label != ".rodata" or kind != 1 or flags != 2 or size % 4:
+            raise ValueError(f"defines data ({label}, {size} bytes): use extern D_ symbols")
+        rels = []
+        for _, typ, _, _, start, length, _, target, _, entry in headers:
+            if target != index or typ not in (4, 9):  # SHT_RELA, SHT_REL
+                continue
+            if typ != 9 or entry != 8 or length % entry or start + length > len(data):
+                raise ValueError("invalid jump table relocation section")
+            for offset, info in struct.iter_unpack("<II", data[start:start + length]):
+                rels.append((offset, info & 0xff))
+        if sorted(rels) != [(i, 2) for i in range(0, size, 4)]:
+            raise ValueError(f".rodata section {index} needs one R_MIPS_32 per word")
+        sizes.append(size)
+    return sizes
 
 
 def asm_text(func):
@@ -122,23 +155,23 @@ def cmd_diff(a):
     # Data the C file would add to the image: refuse it, data comes from the asm side. The one exception is
     # a .rodata made only of switch jump tables (one R_MIPS_32 per word): it is linked at the original
     # jtbl_ address and compared byte for byte, and integrate.py splits the data segment there.
-    sec = run([os.path.join(BIN, "mipsel-linux-gnu-readelf"), "-S", "-W", obj]).stdout
-    jt_size = 0
-    for m in re.finditer(r"\]\s+(\S+)\s+\S+\s+[0-9a-f]+\s+[0-9a-f]+\s+([0-9a-f]+)\s+\S+\s+(\S*)", sec):
-        name, sz, flg = m.group(1), int(m.group(2), 16), m.group(3)
-        if "A" in flg and name not in (".text", ".exceptix", ".exception") and sz:
-            if name == ".rodata" and jump_table_only(obj, sz):
-                jt_size = sz
-                continue
-            print(f"{a.file} defines data ({name}, {sz} bytes): use extern D_ symbols, no literals or initialized globals")
-            sys.exit(2)
+    try:
+        sizes = jump_table_sizes(obj)
+    except (ValueError, IndexError, struct.error) as error:
+        print(f"{a.file}: {error}")
+        sys.exit(2)
+    jt_size = sum(sizes)
     jt_addr = None
     if jt_size:
         tables = re.findall(r"%hi\((jtbl_[0-9A-F]{8})\)", asm_text(a.func)[1])
         if not tables:
             print(f"{a.file} has a switch jump table where the original {a.func} has none: write it as if/else")
             sys.exit(1)
-        jt_addr = min(int(t[5:], 16) for t in tables)
+        starts = sorted({int(t[5:], 16) for t in tables})
+        jt_addr = starts[0]
+        if starts != list(accumulate(sizes[:-1], initial=jt_addr)):
+            print(f"{a.func} jump tables do not cover the original table addresses in order")
+            sys.exit(1)
     nm = run([os.path.join(BIN, "mipsel-linux-gnu-nm"), obj]).stdout
     undef = [l.split()[-1] for l in nm.splitlines() if l.split()[0] == "U"]
     named = named_symbols()
@@ -173,7 +206,10 @@ def cmd_diff(a):
         if at[a.func] == addr:
             break
         base += addr - at[a.func]
-    run([os.path.join(BIN, "mipsel-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", elf, raw])
+    else:
+        print(f"{a.func} did not link at {addr:#010x}")
+        sys.exit(1)
+    run([os.path.join(BIN, "mipsel-linux-gnu-objcopy"), "-O", "binary", "-j", ".text", elf, raw], check=True)
     cand_all = open(raw, "rb").read()
     off = addr - base
     nxt = sorted(v for k, v in at.items() if k in defined and v > addr)
@@ -190,19 +226,18 @@ def cmd_diff(a):
     pct = 100.0 * same / max(len(cw), len(tw))
     if cand == tgt and jt_addr:
         jraw = os.path.join(work, "cand.rodata.bin")
-        run([os.path.join(BIN, "mipsel-linux-gnu-objcopy"), "-O", "binary", "-j", ".rodata", elf, jraw])
+        run([os.path.join(BIN, "mipsel-linux-gnu-objcopy"), "-O", "binary", "-j", ".rodata", elf, jraw], check=True)
+        linked = Path(jraw).read_bytes()
         with open(orig_path, "rb") as f:
             f.seek(jt_addr - TEXT_VRAM + TEXT_OFF)
-            if open(jraw, "rb").read() != f.read(jt_size):
+            if len(linked) != jt_size or linked != f.read(jt_size):
                 print(f"{a.func} code matches but its jump tables differ from jtbl_{jt_addr:08X} ({jt_size} bytes)")
                 sys.exit(1)
     if cand == tgt:
         # Code the game does not have at this place (an inline destructor emitted out of line for an exception
         # table, a static helper) would shift everything after the unit in the real link.
-        extra = sorted(k for k in defined if k != a.func and k not in funcs and not k.startswith("@"))
-        if extra and len(cand_all) > len(cand):
-            print(f"{a.func} matches but the object adds {len(cand_all) - len(cand)} bytes of other code "
-                  f"({', '.join(extra)}): write it without them")
+        if len(cand_all) != len(cand):
+            print(f"{a.func} matches but the object adds {len(cand_all) - len(cand)} bytes of other code")
             sys.exit(1)
         jt = f" (jump tables {jt_addr:#010x} {jt_size:#x})" if jt_addr else ""
         print(f"MATCH {a.func} 100%{jt}")
