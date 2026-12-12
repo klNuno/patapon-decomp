@@ -20,11 +20,11 @@ public:
 
 typedef struct {
     u8 pad_00[0xC];
-    s32 unk_0C;
+    void *unk_0C;
 } Arg_08966FC4;
 
 void func_0895EFB8(Obj_08966FC4 *, s32);
-void func_08941CC8(u8 *, s32, s32);
+void *func_08941CC8(void *, s32, void *);
 extern u8 D_08A47A38[];
 extern u8 D_08A47C54[];
 extern u8 D_08A47C70[];

@@ -2,16 +2,16 @@
 
 extern "C" {
 void func_0885A958(void *);
-void func_088BB4C8(void *, void *);
-void func_088BA018(void *, void *);
-void func_0888A480(void *, void *);
-void func_088D2F68(void *, void *);
-void func_088CF2B8(void *, void *);
+void func_088BB4C8(void *, u32);
+void func_088BA018(void *, s32);
+void func_0888A480(void *, s32);
+void func_088D2F68(void *, s32);
+void func_088CF2B8(void *, s32);
 
-void func_088BCE24(u8 *arg0, void *arg1)
+void func_088BCE24(u8 *arg0, s32 arg1)
 {
     func_0885A958(arg0 + 0x3970);
-    func_088BB4C8(arg0 + 0xC, arg1);
+    func_088BB4C8(arg0 + 0xC, (u32)arg1);
     func_088BA018(arg0 + 0x14C, arg1);
     func_0888A480(arg0 + 0x3DD0, arg1);
     func_088D2F68(arg0 + 0x39B8, arg1);

@@ -17,15 +17,15 @@ public:
     s32 func_count() const { return unk_0C != NULL ? *unk_0C : 0; }
 };
 
-u8 func_08853298(s32, Local_088E61FC *);
+s32 func_08853298(void *, const Local_088E61FC *);
 void func_08853A80(s32, s32);
-void func_088E66EC(Local_088E61FC *);
+void func_088E66EC(char *, char *);
 
-u8 func_088E61FC(s32 arg0) {
+u8 func_088E61FC(void *arg0, const void *arg1) {
     Local_088E61FC local;
     u8 ret;
 
-    func_088E66EC(&local);
+    func_088E66EC((char *)&local, (char *)arg1);
     ret = func_08853298(arg0, &local);
     if (local.unk_08 != 0) {
         (*local.unk_0C)--;

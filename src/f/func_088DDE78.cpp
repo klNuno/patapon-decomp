@@ -66,7 +66,7 @@ static inline T *func_088DDE78_00()
     return temp != NULL ? temp : NULL;
 }
 
-void func_088DDE78(void)
+void func_088DDE78(void *arg0)
 {
     L_0893CEA8 temp;
     I temp2;
@@ -82,7 +82,7 @@ void func_088DDE78(void)
         N *temp8 = (temp3.unk_00.unk_00 = temp4.unk_00->unk_00.unk_04);
         temp6 = &temp3.unk_00;
         if (temp8 != NULL) {
-            **(N ***)&temp6 = temp8->unk_04;
+            (*(I *const *)&temp6)->unk_00 = temp8->unk_04;
         }
         temp2 = *temp6;
         for (; (temp7 = *(N *volatile *)&temp2.unk_00, temp7->func_08(&temp4.unk_00->unk_00));) {

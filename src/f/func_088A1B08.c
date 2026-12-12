@@ -10,7 +10,7 @@ typedef struct {
 
 typedef struct {
     u8 pad_00[8];
-    s32 unk_08;
+    void *unk_08;
     f32 unk_0C;
     f32 unk_10;
     f32 unk_14;
@@ -25,9 +25,9 @@ void func_0885807C(void);
 void func_088580F8(void);
 void func_08858150(M *);
 extern s32 func_088581B0(s32);
-void func_088A1598(s32, S *, s32, s32);
+void func_088A1598(void *, void *, void *, s32);
 
-void func_088A1B08(s32 arg0, S *arg1) {
+void func_088A1B08(void *arg0, S *arg1) {
     M temp;
     M m;
     u32 i;

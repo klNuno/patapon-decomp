@@ -51,7 +51,7 @@ typedef struct {
     u8 unk_4B0;
 } Obj;
 
-void func_088E61FC(Obj *, Ptr *);
+u8 func_088E61FC(void *, const void *);
 
 void func_088E63DC(Obj *arg0) {
     func_08852A08(arg0);

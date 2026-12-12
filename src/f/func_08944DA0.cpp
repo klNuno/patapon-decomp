@@ -40,7 +40,7 @@ void func_08891578(s32, s32);
 void func_088E6294(s32, void *);
 void func_088E634C(s32, void *);
 void func_088E6134(s32, void *);
-void func_088E61FC(s32, void *);
+u8 func_088E61FC(void *, const void *);
 
 void func_08944DA0(S_08944DA0 *arg0, s32 arg1) {
     struct { H_08944DA0 unk_00; u8 pad_10[4]; } h0;
@@ -133,7 +133,7 @@ void func_08944DA0(S_08944DA0 *arg0, s32 arg1) {
                 if (*(void *volatile *)((u8 *)&h3.unk_20 + 8) != NULL) {
                     ++**(s32 *volatile *)&h3.unk_20.unk_0C;
                 }
-                func_088E61FC(arg1, &h3.unk_20);
+                func_088E61FC((void *)arg1, &h3.unk_20);
                 if (h3.unk_20.unk_08 != NULL) {
                     s32 *c;
                     --**(s32 *volatile *)&h3.unk_20.unk_0C;

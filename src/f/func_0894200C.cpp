@@ -62,7 +62,7 @@ struct S_0894200C {
     It_0894200C end() { It_0894200C r; r.unk_00 = &unk_19C; return r; }
 };
 
-void func_088E61FC(void *, const H_0894200C &);
+u8 func_088E61FC(void *, const void *);
 
 void func_0894200C(S_0894200C *arg0, void *arg1) {
     It_0894200C it;
@@ -70,7 +70,7 @@ void func_0894200C(S_0894200C *arg0, void *arg1) {
     it.unk_00 = arg0->unk_19C.unk_00;
     while (it.ne(arg0->end())) {
         W_0894200C temp(it.unk_00->unk_08);
-        func_088E61FC(arg1, temp.unk_10);
+        func_088E61FC((void *)arg1, &temp.unk_10);
         temp.unk_10.unk_10();
         it.unk_00 = it.unk_00->unk_00;
     }

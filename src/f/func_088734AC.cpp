@@ -94,8 +94,7 @@ struct S {
     u8 pad_65FE8[0xAA5];
     u8 unk_66A8D;
     u8 pad_66A8E[0x2];
-    u32 unk_66A90;
-    u32 unk_66A94;
+    u64 unk_66A90;
 };
 
 extern u8 *D_08AD1F14[];
@@ -113,7 +112,7 @@ void func_088795E4(void *, s32);
 s32 func_0887ED88(s32, s32);
 void func_08882614(void *, s32);
 s32 func_088A88C0(void);
-extern s32 func_088BCE24(s32, s32);
+extern void func_088BCE24(u8 *, s32);
 s32 func_088BCF70(s32);
 s32 func_088CFA8C(s32);
 s32 func_088CFA94(s32);
@@ -146,7 +145,7 @@ s32 func_088734AC(S *arg0, s32 arg1) {
     V2 *p = arg0->unk_36B10;
     if (p != NULL)
         p->unk_10(arg1);
-    func_088BCE24((s32)((u8 *)arg0 + 0x36B60), arg1);
+    func_088BCE24((u8 *)arg0 + 0x36B60, arg1);
     func_08882614(arg0->unk_3EC70, arg1);
     func_08956414(arg0->unk_2980, arg0->unk_1514, arg1);
     func_089343BC(arg0->unk_24BB0, arg0->unk_1514, arg1);
@@ -187,7 +186,7 @@ s32 func_088734AC(S *arg0, s32 arg1) {
     }
     (*(P *volatile *)&arg0->unk_4B6E4)->unk_14(arg1);
     func_08913708(arg0->unk_55520, arg1);
-    *(u64 *)&arg0->unk_66A90 += (u32)arg1;
+    arg0->unk_66A90 += (u32)arg1;
     ++D_08AD8DA8[0];
     if (arg0->unk_65FD4 != 0 && arg0->unk_66A8D == 0) {
         s32 n = arg0->unk_21748;

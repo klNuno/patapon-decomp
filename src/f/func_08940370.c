@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad_00[0x36B18];
-    s32 unk_36B18;
+    void *unk_36B18;
 } Arg1_08940370;
 
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
     void *unk_1D4;
 } Obj_08940370;
 
-void func_08941CC8(Obj_08940370 *, s32, s32);
+void *func_08941CC8(void *, s32, void *);
 extern u8 D_08A03AB4[];
 extern u8 D_08A47414[];
 

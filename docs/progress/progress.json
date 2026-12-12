@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "commit": "39d07d1",
+ "commit": "875589b",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function of BOOT.BIN .text (config/<VERSION>/functions.tsv). asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 1717912,
   "levels": {
    "asm": {
-    "functions": 1049,
-    "bytes": 466400
+    "functions": 1039,
+    "bytes": 459504
    },
    "c": {
-    "functions": 8706,
-    "bytes": 1251512
+    "functions": 8716,
+    "bytes": 1258408
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 29253,
-   "m2c_names": 16151,
-   "d_globals": 4647,
-   "func_calls": 17187
+   "unk_fields": 29370,
+   "m2c_names": 16183,
+   "d_globals": 4672,
+   "func_calls": 17243
   },
   "sony_functions": 1313,
   "sony_bytes": 196584,
@@ -2022,6 +2022,7 @@
   ["func_08884388","0x08884388",116,"src/f/func_08884388.c",2,2,1,4,"c"],
   ["func_088843FC","0x088843FC",240,"src/f/func_088843FC.cpp",0,3,0,0,"c"],
   ["func_088844EC","0x088844EC",24,"src/f/func_088844EC.c",1,1,0,0,"c"],
+  ["func_08884504","0x08884504",972,"src/f/func_08884504.cpp",14,4,17,6,"c"],
   ["func_088849A0","0x088849A0",212,"src/f/func_088849A0.c",3,4,2,4,"c"],
   ["func_08884A74","0x08884A74",904,"src/f/func_08884A74.cpp",11,3,8,10,"c"],
   ["func_08884DFC","0x08884DFC",8,"src/f/func_08884DFC.c",1,1,0,0,"c"],
@@ -2230,6 +2231,7 @@
   ["func_0888CAC8","0x0888CAC8",36,"src/f/func_0888CAC8.c",5,1,1,0,"c"],
   ["func_0888CAEC","0x0888CAEC",24,"src/f/func_0888CAEC.c",0,1,0,0,"c"],
   ["func_0888CB04","0x0888CB04",260,"src/f/func_0888CB04.c",12,2,6,10,"c"],
+  ["func_0888CC08","0x0888CC08",1080,"src/f/func_0888CC08.cpp",10,1,1,12,"c"],
   ["func_0888D040","0x0888D040",188,"src/f/func_0888D040.cpp",5,2,0,2,"c"],
   ["func_0888D554","0x0888D554",72,"src/f/func_0888D554.c",2,2,0,0,"c"],
   ["func_0888D59C","0x0888D59C",8,"src/f/func_0888D59C.c",1,1,0,0,"c"],
@@ -2623,6 +2625,7 @@
   ["func_088A14E4","0x088A14E4",132,"src/f/func_088A14E4.c",2,3,0,0,"c"],
   ["func_088A1568","0x088A1568",40,"src/f/func_088A1568.c",2,2,0,0,"c"],
   ["func_088A1590","0x088A1590",8,"src/f/func_088A1590.c",0,1,0,1,"c"],
+  ["func_088A1598","0x088A1598",592,"src/f/func_088A1598.cpp",13,4,0,1,"c"],
   ["func_088A17E8","0x088A17E8",148,"src/f/func_088A17E8.c",9,1,0,1,"c"],
   ["func_088A1B08","0x088A1B08",272,"src/f/func_088A1B08.c",7,2,0,7,"c"],
   ["func_088A1C18","0x088A1C18",88,"src/f/func_088A1C18.c",4,2,0,1,"c"],
@@ -3064,6 +3067,7 @@
   ["func_088BA320","0x088BA320",280,"src/f/func_088BA320.cpp",6,2,0,2,"c"],
   ["func_088BA438","0x088BA438",228,"src/f/func_088BA438.cpp",2,1,0,0,"c"],
   ["func_088BA51C","0x088BA51C",4012,"src/f/func_088BA51C.cpp",7,22,0,13,"c"],
+  ["func_088BB4C8","0x088BB4C8",820,"src/f/func_088BB4C8.cpp",12,2,0,2,"c"],
   ["func_088BB7FC","0x088BB7FC",280,"src/f/func_088BB7FC.cpp",5,1,0,0,"c"],
   ["func_088BB914","0x088BB914",208,"src/f/func_088BB914.cpp",7,1,0,1,"c"],
   ["func_088BB9E4","0x088BB9E4",148,"src/f/func_088BB9E4.c",2,1,0,2,"c"],
@@ -3871,7 +3875,7 @@
   ["func_088E5F98","0x088E5F98",68,"src/f/func_088E5F98.c",2,6,0,0,"c"],
   ["func_088E5FDC","0x088E5FDC",100,"src/f/func_088E5FDC.cpp",1,5,0,1,"c"],
   ["func_088E6040","0x088E6040",244,"src/f/func_088E6040.cpp",2,2,2,2,"c"],
-  ["func_088E61FC","0x088E61FC",152,"src/f/func_088E61FC.cpp",4,1,0,3,"c"],
+  ["func_088E61FC","0x088E61FC",152,"src/f/func_088E61FC.cpp",4,2,0,3,"c"],
   ["func_088E634C","0x088E634C",144,"src/f/func_088E634C.cpp",4,1,0,3,"c"],
   ["func_088E63DC","0x088E63DC",212,"src/f/func_088E63DC.cpp",3,1,0,2,"c"],
   ["func_088E64B0","0x088E64B0",40,"src/f/func_088E64B0.c",1,1,0,1,"c"],
@@ -4607,6 +4611,7 @@
   ["func_0890E7F0","0x0890E7F0",64,"src/f/func_0890E7F0.c",0,2,0,1,"c"],
   ["func_0890E830","0x0890E830",144,"src/f/func_0890E830.c",5,3,0,0,"c"],
   ["func_0890E9B0","0x0890E9B0",72,"src/f/func_0890E9B0.c",3,2,0,0,"c"],
+  ["func_0890E9F8","0x0890E9F8",320,"src/f/func_0890E9F8.cpp",5,3,0,1,"c"],
   ["func_0890EB38","0x0890EB38",560,"src/f/func_0890EB38.cpp",12,1,0,9,"c"],
   ["func_0890ED68","0x0890ED68",324,"src/f/func_0890ED68.c",10,3,0,0,"c"],
   ["func_0890EEAC","0x0890EEAC",108,"src/f/func_0890EEAC.c",1,1,0,1,"c"],
@@ -5846,6 +5851,7 @@
   ["func_08941BDC","0x08941BDC",48,"src/f/func_08941BDC.c",2,3,0,0,"c"],
   ["func_08941C0C","0x08941C0C",8,"src/f/func_08941C0C.c",0,0,0,0,"c"],
   ["func_08941C14","0x08941C14",180,"src/f/func_08941C14.cpp",0,5,0,1,"c"],
+  ["func_08941CC8","0x08941CC8",664,"src/f/func_08941CC8.cpp",16,3,3,6,"c"],
   ["func_08941F60","0x08941F60",64,"src/f/func_08941F60.c",1,2,0,1,"c"],
   ["func_08941FA0","0x08941FA0",8,"src/f/func_08941FA0.c",0,0,0,0,"c"],
   ["func_08941FA8","0x08941FA8",100,"src/f/func_08941FA8.c",2,2,0,3,"c"],
@@ -7463,6 +7469,7 @@
   ["func_0898B81C","0x0898B81C",80,"src/f/func_0898B81C.c",2,1,2,1,"c"],
   ["func_0898B86C","0x0898B86C",312,"src/f/func_0898B86C.c",3,3,0,4,"c"],
   ["func_0898BD3C","0x0898BD3C",248,"src/f/func_0898BD3C.c",3,3,0,4,"c"],
+  ["func_0898BE34","0x0898BE34",656,"src/f/func_0898BE34.cpp",9,10,0,1,"c"],
   ["func_0898C0C4","0x0898C0C4",64,"src/f/func_0898C0C4.c",0,2,0,1,"c"],
   ["func_0898C4A4","0x0898C4A4",52,"src/f/func_0898C4A4.c",0,3,0,0,"c"],
   ["func_0898C4D8","0x0898C4D8",160,"src/f/func_0898C4D8.c",15,3,2,2,"c"],
@@ -7680,6 +7687,7 @@
   ["func_08997830","0x08997830",568,"src/f/func_08997830.cpp",12,1,0,10,"c"],
   ["func_08997A68","0x08997A68",8,"src/f/func_08997A68.c",1,1,0,0,"c"],
   ["func_08997A70","0x08997A70",792,"src/f/func_08997A70.cpp",18,2,2,8,"c"],
+  ["func_08997D88","0x08997D88",760,"src/f/func_08997D88.cpp",21,1,3,12,"c"],
   ["func_08998080","0x08998080",28,"src/f/func_08998080.c",1,2,0,0,"c"],
   ["func_0899809C","0x0899809C",8,"src/f/func_0899809C.c",0,1,0,1,"c"],
   ["func_089983AC","0x089983AC",396,"src/f/func_089983AC.cpp",10,1,1,7,"c"],
@@ -7688,6 +7696,7 @@
   ["func_089985EC","0x089985EC",16,"src/f/func_089985EC.c",1,2,0,0,"c"],
   ["func_089985FC","0x089985FC",8,"src/f/func_089985FC.c",0,1,0,0,"c"],
   ["func_08998604","0x08998604",168,"src/f/func_08998604.c",7,2,2,2,"c"],
+  ["func_089986AC","0x089986AC",640,"src/f/func_089986AC.cpp",7,1,0,12,"c"],
   ["func_0899892C","0x0899892C",352,"src/f/func_0899892C.cpp",2,3,0,0,"c"],
   ["func_08998A8C","0x08998A8C",20,"src/f/func_08998A8C.c",2,1,0,0,"c"],
   ["func_08998AA0","0x08998AA0",8,"src/f/func_08998AA0.c",1,1,0,0,"c"],
@@ -8214,6 +8223,7 @@
   ["func_089B9274","0x089B9274",308,"src/f/func_089B9274.c",15,2,2,7,"c"],
   ["func_089B93A8","0x089B93A8",72,"src/f/func_089B93A8.c",0,1,0,3,"c"],
   ["func_089B93F0","0x089B93F0",416,"src/f/func_089B93F0.cpp",10,1,3,3,"c"],
+  ["func_089B9708","0x089B9708",392,"src/f/func_089B9708.cpp",10,2,1,3,"c"],
   ["func_089B9890","0x089B9890",12,"src/f/func_089B9890.c",0,2,0,1,"c"],
   ["func_089B989C","0x089B989C",48,"src/f/func_089B989C.c",2,1,0,2,"c"],
   ["func_089B98CC","0x089B98CC",336,"src/f/func_089B98CC.c",12,2,1,9,"c"],

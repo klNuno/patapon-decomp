@@ -36,7 +36,7 @@ struct U : T {
 };
 extern void func_0886E47C(void *, s32, void *, s32, s32);
 extern void func_0886F33C(void *, s32, s32);
-extern void func_08941CC8(void *, s32, void *);
+extern void *func_08941CC8(void *, s32, void *);
 extern void func_08945234(void *, void *, s32, s32);
 extern u8 D_08A47554[];
 extern u8 D_08A47598[];
