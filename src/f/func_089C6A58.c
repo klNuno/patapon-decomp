@@ -38,7 +38,7 @@ typedef struct {
 } Obj_089C6A58;
 
 void func_08985408(Obj_089C6A58 *, void *);
-void func_089CCBA4(void *, void *, Obj_089C6A58 *, void *);
+void *func_089CCBA4(void *, void *, Obj_089C6A58 *, void *);
 s32 func_088586E8(void);
 s32 func_089B53D8(s32);
 s32 func_08858BC0(void);
