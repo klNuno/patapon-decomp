@@ -17,7 +17,7 @@ extern u8 D_08A47B38[];
 void func_08962320(s32 *, T089625D0 *);
 void func_08962318(s32 *, T089625D0 *);
 s32 func_0896225C(s32 *, s32 *);
-void func_08962144(s32 *, s32 *, s32);
+s32 func_08962144(s32 *, s32 *, s32);
 void func_089622B0(s32 *, T089625D0 *, s32);
 void func_08961CB8(T089625D0 *);
 void func_0880416C(void *);

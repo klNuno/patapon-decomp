@@ -23,7 +23,7 @@ typedef struct {
     A unk_04;
 } It;
 
-void func_08962144(s32 *, s32 *, s32);
+s32 func_08962144(s32 *, s32 *, s32);
 void func_08961DD4(void *, s32);
 f32 *func_0896212C(f32 *arg0, f32 *arg1);
 s32 func_0896213C(s32 *);

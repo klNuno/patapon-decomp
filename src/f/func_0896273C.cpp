@@ -29,7 +29,7 @@ void func_0895EFE4(void *, s32);
 void func_0895FC58(void *, s32);
 void func_0895FCC8(void *);
 void func_08962184(void *, s32);
-void func_0896232C(void *);
+s32 func_0896232C(void *);
 void func_08962D24(S_0896273C *);
 void func_08962690(void *, s32);
 extern u8 D_08A47974[];
@@ -42,7 +42,8 @@ S_0896273C *func_0896273C(S_0896273C *arg0, s16 arg1) {
         arg0->unk_08 = D_08A47B00;
         func_08962D24(arg0);
         ((C_0896273C *)&arg0->unk_70)->v0C();
-        if (&arg0->unk_70 != NULL) {
+        void **p = &arg0->unk_70;
+        if (p != NULL) {
             arg0->unk_70 = D_08A47B44;
             func_0896232C(&arg0->unk_70);
             func_08962184(arg0->unk_8D54, -1);
@@ -50,7 +51,8 @@ S_0896273C *func_0896273C(S_0896273C *arg0, s16 arg1) {
             func_08804000(arg0->unk_102C, func_08962690, 0x20, 0x3E8);
             func_0885BDA0(&arg0->unk_70, 0);
         }
-        if (arg0->unk_38 != NULL) {
+        u8 *q = arg0->unk_38;
+        if (q != NULL) {
             arg0->unk_5C = D_08A47AD4;
             func_0895FCC8(arg0->unk_38);
             func_0895FC58(arg0->unk_38, -1);

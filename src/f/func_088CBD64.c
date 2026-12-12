@@ -2,8 +2,8 @@
 
 u32 *func_088CBF74(u32 *, void *, void *);
 u32 *func_088CC0C4(u32 *, void *, void *);
-void func_088CC1E0(u32 *, void *, void *);
-void func_088CC32C(u32 *, void *, void *);
+u32 func_088CC1E0(u32 *, void *, void *);
+u32 func_088CC32C(u32 *, void *, void *);
 
 s32 func_088CBD64(u32 *arg0, void *arg1, void *arg2) {
     u32 w;

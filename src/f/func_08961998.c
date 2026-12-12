@@ -49,7 +49,7 @@ void func_08962690(void);
 void func_0880406C(void *, void (*)(void), void (*)(void), s32, s32);
 void func_089625D0(void *);
 void func_08962590(void *);
-void func_0896232C(M_08961998 *);
+s32 func_0896232C(M_08961998 *);
 void func_08962854(S_08961998 *);
 
 S_08961998 *func_08961998(S_08961998 *arg0, s32 arg1, s32 arg2) {

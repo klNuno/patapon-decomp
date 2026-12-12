@@ -24,9 +24,9 @@ typedef struct {
 } T0885356C_S;
 
 void func_088539FC(T0885356C_S *, s32);
-void func_08853450(T0885356C_S *, s32);
+void *func_08853450(T0885356C_S *, s32);
 
-void func_0885356C(T0885356C_S *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *func_0885356C(T0885356C_S *arg0, s32 arg1, s32 arg2, s32 arg3) {
     T0885356C_E *e = &((T0885356C_B *)arg0)[arg0->unk_360].unk_98[arg1];
 
     if (arg2 == 1) {
@@ -50,5 +50,5 @@ void func_0885356C(T0885356C_S *arg0, s32 arg1, s32 arg2, s32 arg3) {
         arg0->unk_08->unk_04 += 4;
         break;
     }
-    func_08853450(arg0, arg1);
+    return func_08853450(arg0, arg1);
 }
