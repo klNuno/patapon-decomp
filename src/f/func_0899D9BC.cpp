@@ -77,7 +77,7 @@ s32 func_08993F18(void *, s32);
 s32 func_08993F30(void *, s32);
 char *func_08993F90(void *);
 void func_08865FE4(void *, s32);
-s32 func_0893D94C(void *, char *);
+s32 func_0893D94C(void *, void *);
 s32 func_0888AFAC(char *);
 void func_08822B3C(char *, char *);
 

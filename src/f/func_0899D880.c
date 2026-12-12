@@ -32,8 +32,8 @@ extern char D_08A06E14[];
 void func_08822B3C(char *, char *);
 void func_08822918(char *, char *);
 s32 func_0888AFAC(char *);
-s32 func_0893D94C(void *, char *);
-s32 func_0899DF2C(S_0899D880 *, char *);
+s32 func_0893D94C(void *, void *);
+s32 func_0899DF2C(void *, char *);
 void func_08993614(void *);
 void func_089936B8(void *, char *);
 

@@ -47,7 +47,7 @@ s32 func_08998080(s32, s32);
 s32 func_0899A8E0(s32);
 s32 func_0899A92C(s32);
 s32 func_0899A91C(s32);
-s32 func_0893D94C(s32, u8 *);
+s32 func_0893D94C(void *, void *);
 
 void func_089B98CC(A_089B98CC *arg0, s32 arg1) {
     G_089B98CC *g;
@@ -78,7 +78,7 @@ void func_089B98CC(A_089B98CC *arg0, s32 arg1) {
         j = 0;
         pd = &arg0->unk_2A18;
         do {
-            if (func_0893D94C(func_0899A91C(func_08998080(arg0->unk_1064, arg0->unk_106C)),
+            if (func_0893D94C((void *)func_0899A91C(func_08998080(arg0->unk_1064, arg0->unk_106C)),
                               (*(*pe)[*(s32 *)((u8 *)*pd + j)].unk_20)->unk_50) == 0) {
                 func_089BA300(arg0, i);
                 return;

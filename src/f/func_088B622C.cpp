@@ -9,7 +9,7 @@ public:
 };
 
 void func_088899D8(s32, s32);
-void func_088B7284(s32, f32);
+void func_088B7284(void *, f32);
 
 struct S {
     s32 unk_00;
@@ -65,7 +65,7 @@ void func_088B622C(T *arg0, f32 arg1) {
                 S *s = (S *)((u8 *)*p + off);
                 temp = *s;
                 lp->addref();
-                func_088B7284(temp.unk_08, arg1);
+                func_088B7284((void *)temp.unk_08, arg1);
                 temp.release();
                 i++;
                 off += sizeof(S);

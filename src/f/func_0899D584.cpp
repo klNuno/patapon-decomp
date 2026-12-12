@@ -90,7 +90,7 @@ s32 func_08856400(s32);
 extern void func_08865FEC(s32, s32, s32);
 void func_08866028(void *);
 void func_0899D880(S_0899D880 *, s32, char *);
-s32 func_0899DF2C(S_0899D880 *, char *);
+s32 func_0899DF2C(void *, char *);
 void func_0899E1FC(void *);
 s32 func_089A1240(char *);
 s32 func_089A1258(s32, s32);

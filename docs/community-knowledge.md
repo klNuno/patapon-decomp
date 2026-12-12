@@ -51,6 +51,8 @@ The sources above leave open whether the [colony messages](#colony-and-deploymen
 
 The two starting items have their own counters. In [a simulation of the European commands](discoveries.md#-clearing-the-roster-keeps-the-higher-equipment-counts), clearing the roster after adding a fourth member left both counts at four. We chose the command sequence. The sources above give no example of it in play. [Question 28](mysteries.md#patapon-1) asks whether a player can use those extra copies.
 
+The European [equipment check](discoveries.md#-equipment-availability-counts-each-patapon-once) counts each Patapon once for a given item, even if two slots have the same name. The equipment list allows one slot per item. The sources above give no example of a duplicate in play. [Question 37](mysteries.md#patapon-1) asks whether a script or formation change can create one.
+
 ### Browser Test
 
 The debug menu lists from Patapedia and efonte above give no entry point for [Browser Test](discoveries.md#-browser-test-asks-the-psp-for-8-mib). The 8 MiB request and the two starting addresses come from the European executable. We checked the scene offline. [Question 36](mysteries.md#patapon-1) asks what happens when startup fails.

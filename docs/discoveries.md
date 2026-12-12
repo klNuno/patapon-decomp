@@ -40,6 +40,7 @@ Pickups
 - 🆕 [Two commands named itemSub can change stock in opposite directions](#-two-commands-named-itemsub-can-change-stock-in-opposite-directions). With three copies in stock, the same request left two or four in a simulation.
 
 Colony roster
+- 🆕 [Equipment availability counts each Patapon once](#-equipment-availability-counts-each-patapon-once). In a simulation, two matching slots on the same member used one copy.
 - 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
 - 🆕 [Clearing the roster keeps the higher equipment counts](#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the fourth member disappeared but both starting item counts stayed at four.
 
@@ -821,6 +822,106 @@ With the empty list every query returned zero. The same two counters advanced in
 We also ran the add command separately with the formation update replaced by a call counter. Start both item counts at 3, 98 or 99. The shared prefix selected both items, the full name of row 5 selected only 81, row 6 only 161 and an unknown name neither. Each of these 12 runs allocated a slot. With all 400 slots occupied, the command left the roster and inventory unchanged and skipped the formation update.
 
 [Question 28](mysteries.md#patapon-1) asks whether the equipment screen or a later save uses those counts. The [community sources](community-knowledge.md#colony-roster) do not document this sequence.
+
+</details>
+
+### 🆕 Equipment availability counts each Patapon once
+
+Suppose you own one copy of an item. In our simulation it stayed on the equipment list for the Patapon wearing it, even with no spares. For the other two Patapons the list was empty.
+
+📖 We traced the European code with invented formations and checked the equipment tables on disc. With two copies in stock, putting both on one Patapon left one spare in the simulation. The list assigns each of the 93 eligible items to just one slot, so we have no way to reproduce that second case in play.
+
+<details>
+<summary>Technical details</summary>
+
+[The equipment check](../src/f/func_0899DF2C.c) reads the [inventory](../src/f/func_08998D18.c) at formation offset `+0x6D2D8`. At `0x0899DF6C` it [looks up the name](../src/f/func_08947BF0.c) among items of category 2. A missing name fails. The call at `0x0899DF98` [reads the stock](../src/f/func_08946070.c) as a signed byte at inventory data offset `4 + 4 * index`. A count of zero or less fails too.
+
+The loop checks [three formation slots](../src/f/func_08998080.c). At `0x0899DFCC` it skips any group whose [byte at +0xF29](../src/f/func_0899A92C.c) is nonzero. [Group setup](../src/f/func_08999BC0.cpp) sets that byte to 1 at `0x08999DD0`. [The next stage](../src/f/func_08999E20.cpp) clears it at `0x08999E74` before calling [the member setup routine](../src/f/func_0899D584.cpp) at `0x08999F94`. We have yet to check whether the other groups are ready at that point.
+
+For each [member](../src/f/func_0899A908.c) up to the [member count](../src/f/func_0899A900.c), the routine [checks up to three names](../src/f/func_0899E184.c) at `+0x1FC + 0x220 * slot`. The [byte comparison](../src/f/func_0893D94C.c) at `0x0899E010` requires the entire name to match. A match jumps out of the slot loop at `0x0899E020`. The subtraction at `0x0899E040` changes the local count alone. The result at `0x0899E06C` is true if any copies remain.
+
+Member setup checks availability at `0x0899D7DC`. [The slot update](../src/f/func_0899D880.c) can check again at `0x0899D8E4`. A positive result takes the branch to `0x0899D944` and leads to a name copy at `0x0899D984`. A zero result takes the path through `0x0899D8FC`.
+
+| Members carrying the item | One copy owned | Two copies | Three copies |
+|---|---|---|---|
+| One member, one slot | No spare | Spare | Spare |
+| One member, two slots | No spare | Spare | Spare |
+| Two members in one group | No spare | No spare | Spare |
+| Two members in different groups | No spare | No spare | Spare |
+| Same pair, second group skipped | No spare | Spare | Spare |
+
+To check the branches on your European disc and repeat the count in Python 3, run this from the repository root after extracting `BOOT.BIN`. Each inner list holds the names on one member. The last row skips group 1, counting from zero.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+def word(address):
+    return unpack_from("<I", boot, address - 0x08803FAC)[0]
+
+for call, target in [(0x0899D7DC, 0x0899DF2C), (0x0899D8E4, 0x0899DF2C),
+                     (0x0899DF98, 0x08946070), (0x0899E010, 0x0893D94C)]:
+    assert word(call) == 0x0C000000 | (target >> 2)
+assert word(0x0899E020) == 0x10000004  # jump to 0x0899E034
+assert word(0x0899E040) == 0x26D6FFFF  # subtract one from s6
+assert word(0x0899E06C) == 0x0016102A  # return 0 < s6
+
+one = ["x", "xx", "xx"]
+other = ["xx", "xx", "x"]
+pair = [[one], [other], []]
+for groups, skip in [([[one], [], []], None),
+                     ([[["x", "x", "xx"]], [], []], None),
+                     ([[one, other], [], []], None),
+                     (pair, None), (pair, 1)]:
+    used = sum("x" in slots for i, group in enumerate(groups)
+               if i != skip for slots in group)
+    print([int(stock > used) for stock in (1, 2, 3)])
+```
+
+The Python model gives `[0, 1, 1]` for the first two rows and the last row, and `[0, 0, 1]` for the middle two. We also ran the original instructions on the following synthetic records.
+
+1. Start with a separate zeroed member record for the request. Set its first word to the formation pointer. At `0x0899DF2C` pass the request pointer in `a0` and a zero-terminated name in `a1`. At formation offsets `+0x6D2D8` and `+0x6D2DC` store pointers to the stock buffer and the item table. Set [the row count](../src/f/func_08945918.c) at `0x08AD98DC` to 1. Put category 2 at row offset `+4`, the name `x` at `+8` and the stock byte at buffer offset `+4`.
+2. At formation offset `+0x4A5B4` put a pointer to three 16-byte records, each with a group pointer at `+8`. In each group set the number of members at `+0xF98` and the skip byte at `+0xF29`. At `+0xF90` put a pointer to 16-byte records with a member pointer at `+8`. Fill each member's three names as above.
+3. Repeat from `0x0899D880` with the request pointer in `a0`, slot 1 in `a1` and the name in `a2`. Stop on reaching `0x0899D944` or `0x0899D8F8` and compare the path with the first run's return value.
+
+Across 3,328 paired runs the paths agreed and the stock byte stayed unchanged. We used eight formations, all eight combinations of group flags, 13 starting values and four lookups. A stock byte of 127 passed with an empty formation. Bytes 128 and 255 failed.
+
+- Each digit below represents one member. Bits 0 to 2 mark slots named `x`, other slots contain `xx`. Slashes separate groups. The formations were `1//`, `3//`, `12//`, `1/4/`, `1/2/4`, `704//3`, `//` and `777777/777777/777777`.
+- We wrote -128, -1, 0, 1, 2, 3, 4, 18, 19, 99, 127, 128 and 255 as bytes. The last two repeat the first two bit patterns.
+- We requested `x`, `X` and `xx` against category 2, then `x` against category 1.
+
+**Why the current item stays on the list**
+
+[Opening the list](../src/f/func_089944B8.c) at `0x08994558` and [refreshing it](../src/f/func_08994818.cpp) at `0x0899488C` call a separate routine at `0x089941E0`. It checks all three groups even when their skip bytes are set. When a name matches, it checks the selected group at `0x08994334` and member at `0x08994340`. For that member it sets the local count to one at `0x08994350` and stops searching. For anyone else it subtracts one. At `0x0899439C` it rejects a count of exactly zero.
+
+The list still checks the item type and slot. The branches at `0x08994298` and `0x089942A8` require category 2 and a value other than -1 at `+0x76`. The comparison at `0x089943BC` finds the first parameter row with that name. At `0x0899440C` the requested slot must match the word at row offset `+0x34`. The next word must be -1 or match the group parameter at `+0x24`. The list stores the item index at `0x08994460`.
+
+Run this after the [starting item check](#-clearing-the-roster-keeps-the-higher-equipment-counts) in the same Python session. Of the 194 items, 93 pass the two item filters. Each has a distinct name and exactly one parameter row. The three slots account for 60, 13 and 20 items respectively.
+
+```python
+filename = text(boot, 0x08A068C8 - base).lower().decode("ascii")
+with (root / "DATA_CMN.BND").open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as disc:
+    params = read(disc, "basesdata.bnd", "loadinggroupcmn.bnd", "paramlist.bnd", filename)
+start, = unpack_from("<I", params, 8)
+count, stride = unpack_from("<II", params, 32)
+assert (start, count, stride) == (64, 256, 416)
+slots = {}
+for i in range(limit):
+    p = 32 + 128*i
+    if unpack_from("<h", items, p + 4)[0] != 2 or unpack_from("<h", items, p + 0x76)[0] == -1:
+        continue
+    name = text(items, p + 8)
+    row, = [q for q in range(start, start + count*stride, stride) if text(params, q) == name]
+    assert name not in slots
+    slots[name] = unpack_from("<I", params, row + 0x34)[0]
+assert len(slots) == 93
+print([list(slots.values()).count(i) for i in range(3)])
+```
+
+We also traced 648 lists. Use the records above with one member per group and masks `1/0/0`, `0/1/0`, `1/1/0` or `3/0/0`. Set all skip bytes to zero or all to one. Give item 0 one to three copies and the other 255 items zero. Pass a zeroed list object in `a0` with the formation at `+0x1060`, group at `+0x106C`, slot at `+0x1070`, member zero at `+0x1074` and an output pointer at `+0x147C`. Simulate the table calls at `0x0887744C`, `0x0885AB08` and `0x0885AB7C` with a handle, count one and a row named `x` with -1 at `+0x38`. Supply a dummy group record at `0x0899A8E0`. Try all three groups, requested slots and row slots. With one copy on one member and matching slots, the count at `+0x1480` was one for that member and zero for the other two.
+
+[Question 37](mysteries.md#patapon-1) asks whether another path can assign the same item twice. The [community sources](community-knowledge.md#colony-roster) do not describe the per-member limit.
 
 </details>
 
