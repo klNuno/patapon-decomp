@@ -22,16 +22,18 @@ typedef struct {
     W_08900C4C *unk_10;
 } T_08900C4C;
 
+typedef struct { f32 unk_00, unk_04; } V;
+
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
 s32 func_088C6464(void *);
 s32 func_088F8DCC(s32, s32, O_08900C4C **);
-void func_0890A5EC(f32, u8 *, f32 *);
+void func_0890A5EC(u8 *, V *, f32);
 
 void func_08900C4C(T_08900C4C *arg0, void *arg1) {
     O_08900C4C *o;
     s32 *a;
-    union { f32 unk_00[2]; f64 unk_00_f64; } p2;
+    union { V v; f64 unk_00_f64; } p2;
     f32 *b;
     f32 *c;
     f32 *d;
@@ -54,9 +56,9 @@ void func_08900C4C(T_08900C4C *arg0, void *arg1) {
             if (v != NULL) {
                 f32 y = *c;
                 f32 x = *b;
-                p2.unk_00[0] = x;
-                p2.unk_00[1] = y;
-                func_0890A5EC(*d, v + 0x3F0, p2.unk_00);
+                p2.v.unk_00 = x;
+                p2.v.unk_04 = y;
+                func_0890A5EC(v + 0x3F0, &p2.v, *d);
             }
         }
     }

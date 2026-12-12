@@ -15,9 +15,9 @@ s32 func_08998080(s32, s32);
 s32 func_0899A908(s32, s32);
 s32 func_089A04FC(void *);
 
-void func_089A544C(T *arg0) {
+s32 func_089A544C(T *arg0) {
     s32 temp = func_08998080(arg0->unk_1064, arg0->unk_106C);
-    func_0899A908(temp, func_089A04FC(arg0->unk_4E80));
+    return func_0899A908(temp, func_089A04FC(arg0->unk_4E80));
 }
 
 }

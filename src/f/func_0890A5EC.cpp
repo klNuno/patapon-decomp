@@ -15,11 +15,13 @@ typedef struct {
     s32 unk_108;
 } A;
 
+struct V { f32 unk_00, unk_04; };
+
 void func_0881F5C0(void *, s32, s32);
 void func_088F98E4(s32);
-B *func_089337B8(B *, s32, s32, f32);
+B *func_089337B8(B *, s32, V *, f32);
 
-void func_0890A5EC(A *arg0, s32 arg1, f32 arg2) {
+void func_0890A5EC(A *arg0, V *arg1, f32 arg2) {
     B *temp;
     if ((temp = arg0->unk_100) != NULL) {
         temp->unk_08(-1);

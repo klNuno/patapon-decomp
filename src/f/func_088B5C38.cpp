@@ -52,15 +52,16 @@ typedef struct {
     s32 unk_28;
 } Obj_088B5C38;
 
-typedef struct {
+struct N_088B5C38 {
     s32 unk_00;
-    char unk_04[0x1C];
-} N_088B5C38;
+    char unk_04[0x20];
+    char unk_24[0x20];
+};
 
-typedef struct {
+struct I_088B5C38 {
     u8 pad_00[0x24];
-    N_088B5C38 unk_24;
-} I_088B5C38;
+    N_088B5C38 unk_24[2];
+};
 
 typedef struct {
     u8 pad_00[0x28];
@@ -69,7 +70,8 @@ typedef struct {
 
 s32 func_08822BC4(char *);
 void *func_08827A50(s32, s32);
-void *func_088B6710(void *, N_088B5C38 *, s32, s32);
+struct Obj_088B27CC;
+void *func_088B6710(void *, N_088B5C38 *, Obj_088B27CC *, s32);
 
 void func_088B5C38(Obj_088B5C38 *arg0, s32 arg1, s32 arg2, I_088B5C38 *arg3, A4_088B5C38 *arg4) {
     u32 i;
@@ -77,13 +79,13 @@ void func_088B5C38(Obj_088B5C38 *arg0, s32 arg1, s32 arg2, I_088B5C38 *arg3, A4_
     void *o;
 
     for (i = 0; i < 2; i++) {
-        n = &arg3[i].unk_24;
+        n = &arg3->unk_24[i];
         if (func_08822BC4(n->unk_04) == 0) {
             return;
         }
         o = func_08827A50(0x370, arg1);
         if (o != NULL) {
-            o = func_088B6710(o, n, arg2, arg4->unk_28);
+            o = func_088B6710(o, n, (Obj_088B27CC *)arg2, arg4->unk_28);
         }
         Ptr_088B5C38 h(o, arg1);
         new (&arg0->unk_24[arg0->unk_28]) Ptr_088B5C38(h);

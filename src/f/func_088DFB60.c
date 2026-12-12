@@ -27,7 +27,7 @@ typedef struct Obj_088DFB60 {
 
 void func_08864C64();
 void func_0885A958(void *);
-void func_08925618(void *, s32);
+void func_08925618(void *, u32);
 V2_088DFB60 *func_08925A90(void *);
 
 void func_088DFB60(Obj_088DFB60 *arg0, s32 arg1) {
@@ -43,7 +43,7 @@ void func_088DFB60(Obj_088DFB60 *arg0, s32 arg1) {
         arg0->unk_1AC8 = arg0->unk_38;
     }
     func_0885A958(arg0->unk_1A90);
-    func_08925618(arg0->unk_110, arg1);
+    func_08925618(arg0->unk_110, (u32)arg1);
     v = func_08925A90(arg0->unk_110);
     arg0->unk_F8 = v->unk_00;
     arg0->unk_FC = v->unk_04;

@@ -6,7 +6,7 @@ typedef struct Node_088B27CC {
     struct Node_088B27CC *unk_00;
     u8 pad_04[4];
     u8 unk_08[0x10];
-    s32 unk_18;
+    const char *unk_18;
 } Node_088B27CC;
 
 class Iter_088B27CC {
@@ -21,9 +21,9 @@ typedef struct Obj_088B27CC {
     Node_088B27CC unk_71C;
 } Obj_088B27CC;
 
-extern s32 func_08822AD0(s32, s32);
+extern s32 func_08822AD0(const char *, const char *);
 
-u8 *func_088B27CC(Obj_088B27CC *arg0, s32 arg1) {
+u8 *func_088B27CC(Obj_088B27CC *arg0, const char *arg1) {
     Iter_088B27CC it;
     Iter_088B27CC end;
     u8 *p;
