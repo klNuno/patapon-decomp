@@ -31,9 +31,9 @@ Caps
 
 Colony roster
 - 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
+- 🆕 [Clearing the roster keeps the higher equipment counts](#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the fourth member disappeared but both starting item counts stayed at four.
 
 Play time
-- 🆕 [Clearing the roster keeps the higher equipment counts](#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the fourth member disappeared but both starting item counts stayed at four.
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 
 ## Cut and leftover content
@@ -372,7 +372,7 @@ Both identifiers match the ones copied into [the three starting members](../src/
 
 [The inventory constructor](../src/f/func_08945E64.c) points at `save + 0x19CE0`. [The increment routine](../src/f/func_08945F18.c) reads a signed byte at `save + 0x19CE4 + 4 * index`, compares the sum with the word at `0x089E9418` and writes the smaller value at `0x08945F9C`. The two items avoid both special cases. Neither has category 5, which resets the count, or -1 at `+0x76`, which clears the flags.
 
-To check the links, keep the imports, `root` and `read` from the [colony archive check](#-the-european-disc-still-carries-the-colony-messages). The names at `0x089FF828` and `0x08A03E68` identify the two files. The archive reader decompresses each nested file as needed. [The group count](../src/f/func_0885AB08.c) and [row lookup](../src/f/func_0885AB7C.c) give the node offsets. [The item loader](../src/f/func_089457D8.c) starts at +32 and [the index lookup](../src/f/func_08945908.c) steps by 128.
+To check the links, keep the imports, `root`, `entries` and `read` from the [colony archive check](#-the-european-disc-still-carries-the-colony-messages). The names at `0x089FF828` and `0x08A03E68` identify the two files. The archive reader decompresses each nested file as needed. [The group count](../src/f/func_0885AB08.c) and [row lookup](../src/f/func_0885AB7C.c) give the node offsets. [The item loader](../src/f/func_089457D8.c) starts at +32 and [the index lookup](../src/f/func_08945908.c) steps by 128.
 
 ```python
 boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
