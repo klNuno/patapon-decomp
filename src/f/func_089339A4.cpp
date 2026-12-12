@@ -27,7 +27,7 @@ u32 func_089B5464(s32);
 s32 func_088C6464(void *);
 M_08909BEC *func_088E2464(s32);
 s32 func_088F9858(void *);
-s32 func_088F8E94(s32, T1 *);
+s32 func_088F8E94(void *, const T1 *);
 
 f32 func_089339A4(T *arg0) {
     T1 temp0;
@@ -54,7 +54,7 @@ f32 func_089339A4(T *arg0) {
         }
         temp0.unk_04 = temp1->unk_04;
         temp0.unk_00 = temp5;
-        if ((u8)func_088F8E94(func_088C6464(func_088E2464((s32)arg0->unk_10)->unk_506F0), &temp0) == 0) {
+        if ((u8)func_088F8E94((void *)func_088C6464(func_088E2464((s32)arg0->unk_10)->unk_506F0), &temp0) == 0) {
             break;
         }
     } while (i++ < 10U);
