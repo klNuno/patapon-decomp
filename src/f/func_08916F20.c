@@ -1,4 +1,4 @@
-#include "common.h"
+#include "save_08914CD0.h"
 
 typedef struct {
     f32 unk_00;
@@ -23,7 +23,7 @@ typedef struct {
     u8 unk_250[0x90];
     u8 unk_2E0[0x50];
     s32 unk_330;
-    u8 unk_334[0xD30];
+    SaveContext save;
     S unk_1064;
     u8 pad_1078[0x8];
     u8 unk_1080[0x110E0];
@@ -55,7 +55,6 @@ extern u8 D_08A46AB8[];
 
 void func_08865EE0(void *);
 void func_08913614(void *);
-void func_08914CD0(void *, s32);
 void func_089154B4(void *, void *);
 void func_08977558(void *, s32, s32);
 void func_089D05EC(void *, s32, s32);
@@ -74,7 +73,7 @@ T *func_08916F20(T *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_08865EE0(arg0->unk_250);
     func_08913614(arg0->unk_2E0);
     arg0->unk_330 = arg2;
-    func_08914CD0(arg0->unk_334, arg1);
+    func_08914CD0(&arg0->save, arg1);
     t.unk_00 = D_08A00818[0];
     t.unk_04 = D_08A00818[1];
     t.unk_08 = D_08A00820[0];
@@ -99,6 +98,6 @@ T *func_08916F20(T *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk_34EE4 = 0;
     arg0->unk_34EE0 = 0;
     arg0->unk_34EEC = 0;
-    func_089154B4(arg0->unk_334, &arg0->unk_1064);
+    func_089154B4(&arg0->save, &arg0->unk_1064);
     return arg0;
 }

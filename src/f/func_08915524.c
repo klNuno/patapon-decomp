@@ -1,17 +1,16 @@
-typedef signed char s8;
-typedef int s32;
-typedef unsigned int u32;
+#include "save_08914CD0.h"
 
-extern s32 func_0881F120(s32, s32, s32);
-extern s32 func_08822BC4(s32);
+void *func_0881F120(void *, const void *, u32);
+u32 func_08822BC4(const char *);
 
-void func_08915524(s32 arg0, s32 arg1) {
-    s32 var_s0;
+void func_08915524(void *context, u8 *detail) {
+    SaveContext *save = context;
+    u32 length;
 
-    var_s0 = func_08822BC4(arg1);
-    if ((u32) var_s0 >= 0x400U) {
-        var_s0 = 0x400;
+    length = func_08822BC4((const char *)detail);
+    if (length >= 0x400U) {
+        length = 0x400;
     }
-    func_0881F120(arg0 + 0x91D, arg1, var_s0);
-    *(s8 *)((char *)((var_s0 + arg0)) + 0x91D) = 0;
+    func_0881F120(save->saveDetail, detail, length);
+    *((u8 *)(length + (u32)save) + 0x91D) = 0;
 }

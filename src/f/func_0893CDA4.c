@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad_00[0x321C8];
-    u64 unk_321C8;
+    u64 playTimeTicks;
 } S_0893CDA4_C;
 
 typedef struct {
@@ -44,6 +44,6 @@ s32 func_0893CDA4(S_0893CDA4 *arg0, u32 arg1) {
         }
         break;
     }
-    (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820->unk_1498->unk_321C8 += arg1;
+    (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820->unk_1498->playTimeTicks += arg1;
     return 0x10000;
 }

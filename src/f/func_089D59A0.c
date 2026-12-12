@@ -10,7 +10,7 @@ typedef struct {
 } T;
 
 void func_0886E47C(void *, s32, void *, s32, s32);
-void func_089D5C34(void *, s32, void *);
+void *func_089D5C34(void *, s32, void *);
 extern u8 D_08A48FF4[];
 
 T *func_089D59A0(T *arg0, s32 arg1, void *arg2) {

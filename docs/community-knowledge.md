@@ -25,6 +25,10 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 | Script engine | Game logic runs in "PAC" bytecode files with their own instruction set, plus Lua (39 named Lua functions in the symbol map) | data | efonte/patapon-re (PAC dumps, `ppsspp_p1_*_lua*.sym`), Nemoumbra/PacDecompiler |
 | Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,068 functions, 9,755 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
 
+### Play time
+
+The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).
+
 ## Patapon 2
 
 | Topic | Known | Status | Source |

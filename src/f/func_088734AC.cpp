@@ -94,7 +94,7 @@ struct S {
     u8 pad_65FE8[0xAA5];
     u8 unk_66A8D;
     u8 pad_66A8E[0x2];
-    u64 unk_66A90;
+    u64 elapsedTicks;
 };
 
 extern u8 *D_08AD1F14[];
@@ -186,7 +186,7 @@ s32 func_088734AC(S *arg0, s32 arg1) {
     }
     (*(P *volatile *)&arg0->unk_4B6E4)->unk_14(arg1);
     func_08913708(arg0->unk_55520, arg1);
-    arg0->unk_66A90 += (u32)arg1;
+    arg0->elapsedTicks += (u32)arg1;
     ++D_08AD8DA8[0];
     if (arg0->unk_65FD4 != 0 && arg0->unk_66A8D == 0) {
         s32 n = arg0->unk_21748;

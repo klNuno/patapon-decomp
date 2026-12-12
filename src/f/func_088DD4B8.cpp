@@ -96,7 +96,7 @@ struct S {
 
 typedef struct {
     u8 pad_00[0x321C8];
-    u64 unk_321C8;
+    u64 playTimeTicks;
 } S_0893CDA4_C;
 
 typedef struct {
@@ -261,7 +261,7 @@ s32 func_088DD4B8(S *arg0, u32 arg1) {
     func_089261F8(arg0->unk_9E648, arg1);
     func_089261F8(arg0->unk_9F6A0, arg1);
     func_089261F8(arg0->unk_A06F8, arg1);
-    (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820->unk_1498->unk_321C8 += arg1;
+    (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820->unk_1498->playTimeTicks += arg1;
     func_088DF100((S_088DF100 *)arg0, arg1);
     return arg0->unk_10;
 }

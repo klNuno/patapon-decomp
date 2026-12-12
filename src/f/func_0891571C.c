@@ -1,15 +1,9 @@
-#include "common.h"
+#include "save_08914CD0.h"
 
-typedef struct {
-    u8 pad_00[0xC];
-    u8 *unk_0C;
-} T;
-
-extern void func_08913D00(T *);
 extern u8 D_08A46A38[];
 
-T *func_0891571C(T *arg0) {
-    func_08913D00(arg0);
-    arg0->unk_0C = D_08A46A38;
-    return arg0;
+SaveOperation *func_0891571C(SaveOperation *op, s32 arg1, SaveContext *context) {
+    func_08913D00(op, arg1, context);
+    op->unk_0C = D_08A46A38;
+    return op;
 }

@@ -26,7 +26,7 @@ s32 func_088586E8(void);
 s32 func_089B53D8(s32);
 s32 func_08858BC0(void);
 void func_0886B4CC(Sub_08918578 *);
-void func_08916F20(void *, s32, void *, Obj_08918578 *);
+void *func_08916F20(void *, s32, void *, Obj_08918578 *);
 void func_089D4FBC(void *, s32);
 extern u8 D_08A48024[];
 extern u8 D_08A46AC8[];

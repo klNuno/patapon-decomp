@@ -17,7 +17,7 @@ typedef struct {
 
 typedef struct {
     u8 pad_00[0x321C8];
-    u64 unk_321C8;
+    u64 playTimeTicks;
 } S_0893CDA4_C;
 
 typedef struct {
@@ -126,7 +126,7 @@ s32 func_08872C0C(S_08872C0C *arg0, u32 arg1) {
         func_08931F2C(&p[0x53C00], arg1);
         p += 0x60;
     } while (++j < 2U);
-    (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820->unk_1498->unk_321C8 += arg1;
+    (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820->unk_1498->playTimeTicks += arg1;
     if (arg0->unk_66A98 == 0) {
         sceKernelPowerTick(0);
     }

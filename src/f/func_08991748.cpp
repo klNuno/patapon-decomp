@@ -45,7 +45,7 @@ typedef struct {
 
 typedef struct {
     u8 pad_00[0x321C8];
-    u64 unk_321C8;
+    u64 playTimeTicks;
 } G2;
 
 typedef struct {
@@ -104,7 +104,7 @@ void func_08991748(S *arg0, u32 arg1) {
     }
     temp4 = (G *)D_08AD1E28[0];
     temp4 = temp4 != NULL ? temp4 : NULL;
-    temp4->unk_42820->unk_1498->unk_321C8 += arg1;
+    temp4->unk_42820->unk_1498->playTimeTicks += arg1;
     if (arg0->unk_434 == 1) {
         temp2 = arg0->unk_438 + (f32)arg1 / 4800.0f;
         temp5 = temp2 < arg0->unk_43C ? &temp2 : &arg0->unk_43C;

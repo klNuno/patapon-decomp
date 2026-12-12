@@ -1,6 +1,6 @@
 # Open questions
 
-The 24 questions about how the three games work that the community has not settled and that the code can answer, 10 on Patapon 1 (1 to 9 and 24), 6 on Patapon 2 (10 to 15) and 8 on Patapon 3 (16 to 23): none is answered yet, and 2 (questions 1 and 24) have a lead. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 25 open questions, 11 concern Patapon 1 (1 to 9, 24 and 25), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 24 and 25 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -14,6 +14,7 @@ The 24 questions about how the three games work that the community has not settl
 - [ ] 8. Leaf counts as a tier 5 stone, a tier the game has no use for: a wrong table entry, or a leftover of a five-tier design?
 - [ ] 9. The Japanese tutorial video before the title: removed by a region check in one shared executable, or a different executable per region?
 - [ ] 24. Retail ships `DATA_TLK.BND` empty but still loads it (`func_088769F4`): what was it meant to hold, where would it show, and what does retail do with the empty bank?
+- [ ] 25. If the clock passes 10,000 hours, how many ticks does the game recover after saving and loading? The [save description and script command](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) both cap their answers. Compare the 64-bit field at `+0x321C8` just before saving with the field after loading, before the next update.
 
 ## Patapon 2
 
