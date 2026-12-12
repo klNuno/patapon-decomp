@@ -21,7 +21,7 @@ public:
     virtual void unk_0C();
     virtual void unk_10();
     virtual void unk_14();
-    virtual s32 unk_18();
+    virtual void *unk_18();
     virtual void unk_1C();
     virtual void unk_20();
     virtual void unk_24();
@@ -64,7 +64,7 @@ void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
 u8 *func_0888A5A0(s32, s32);
 s32 func_088BCF58(s32);
-void func_0893C398(void *, s32, s32);
+void func_0893C398(void *, s32, void *);
 void func_0893C410(void *, void *, f32 *, f32);
 void *func_089A8D10(s32, s32);
 

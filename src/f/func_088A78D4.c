@@ -7,9 +7,9 @@ typedef struct {
     u8 pad_00[0xB40];
     s32 unk_B40;
 } T;
-extern u8 func_088A7980(T *, s32, s32, A *, s32);
+extern u8 func_088A7980(T *, u32, void *, A *, void *);
 extern void func_088A86A0(A *, s32, s32);
-u8 func_088A78D4(T *arg0, s32 arg1, s32 arg2, A *arg3, s32 arg4) {
+u8 func_088A78D4(T *arg0, u32 arg1, void *arg2, A *arg3, void *arg4) {
     s32 cur;
     u8 ret;
     cur = arg0->unk_B40;

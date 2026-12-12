@@ -58,20 +58,20 @@ typedef struct {
     R unk_CF0;
 } S;
 
-s32 func_0889D88C(s32, s32, s32);
+s32 func_0889D88C(u8 *, s32, u8);
 s32 func_0893D400(s32 *);
-u8 func_08956918(s32);
-extern s32 func_08958924(s32);
+s32 func_08956918(char *);
+char *func_08958924(char *);
 
 s32 func_0889FDA4(void *arg0, S *arg1) {
     V *a = arg1->unk_3B8;
     s32 b = arg1->unk_3A0->unk_3A0->unk_92E4;
     R *p = &arg1->unk_CF0;
-    s32 c = func_0893D400(&arg1->unk_378);
+    char *c = (char *)func_0893D400(&arg1->unk_378);
     s32 d;
 
     if (b == 0) {
-        s32 e = (u8)(func_08956918(c) != 0 || arg1->unk_3A0->unk_3A0->unk_77E0 == 3);
+        s32 e = (u8)((u8)func_08956918(c) != 0 || arg1->unk_3A0->unk_3A0->unk_77E0 == 3);
         if (e == 0) {
             e = arg1->unk_390->unk_394 != 0;
         }
@@ -83,7 +83,7 @@ s32 func_0889FDA4(void *arg0, S *arg1) {
         d = 1;
     }
     if (d != 0 && p->unk_400 == 0) {
-        if ((u8)func_0889D88C((s32)&arg1->unk_CF0, 3, 0) != 0) {
+        if ((u8)func_0889D88C((u8 *)&arg1->unk_CF0, 3, 0) != 0) {
             f32 x = 0.0f, y = 1.0f;
             p->unk_B0 *= x;
             p->unk_B4 *= y;
@@ -96,7 +96,7 @@ s32 func_0889FDA4(void *arg0, S *arg1) {
         }
         p->unk_400 = (u32)(4800.0f * *(volatile f32 *)&r->unk_10);
     } else {
-        func_0889D88C((s32)&arg1->unk_CF0, 2, 0);
+        func_0889D88C((u8 *)&arg1->unk_CF0, 2, 0);
     }
     return 1;
 }

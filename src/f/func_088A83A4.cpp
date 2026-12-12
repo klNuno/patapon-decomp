@@ -46,8 +46,13 @@ struct Unk20 {
 
 struct UnkRaw { f32 unk_00[8]; };
 
+union UnkData {
+    Unk20 word;
+    UnkRaw raw;
+};
+
 struct Unk2C {
-    Unk20 unk_00;
+    UnkData unk_00;
     s32 unk_20;
     s32 unk_24;
     s32 unk_28;
@@ -72,21 +77,21 @@ inline bool func_00(const volatile Unk20 &arg0, const Unk54 &arg1)
     return false;
 }
 
-s32 func_088A83A4(void *arg0, void *arg1, Unk14CD *arg2, u8 *arg3, void *arg4, Unk2C *arg5)
+s32 func_088A83A4(void *arg0, u32 arg1, Unk14CD *arg2, u8 *arg3, void *arg4, Unk2C *arg5)
 {
     Unk18 temp;
-    volatile UnkRaw t;
+    UnkData t;
     bool b;
     Unk54 *p;
 
     if (arg5 == NULL) return 0;
-    *(UnkRaw *)&t = *(const UnkRaw *)&arg5->unk_00;
+    t.raw = arg5->unk_00.raw;
     p = (Unk54 *)(arg3 + 0x54);
-    b = func_00(*(const volatile Unk20 *)&t, *p);
-    if (!b && arg5->unk_00.unk_14 >= 0) {
+    b = func_00(t.word, *p);
+    if (!b && arg5->unk_00.word.unk_14 >= 0) {
         func_0894259C((char *)&temp);
         func_089425C8((char *)&temp, func_089424C0((s32)arg2->unk_1B0, -1), -1, 0, 0, 1, 0);
-        s32 n = arg5->unk_00.unk_14;
+        s32 n = arg5->unk_00.word.unk_14;
         temp.unk_04 = -1;
         temp.unk_08 = n + 10;
         ((Unk1B0 *)arg2->unk_1B0)->func_10(&temp);

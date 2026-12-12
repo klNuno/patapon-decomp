@@ -1,5 +1,7 @@
-extern void func_08951C38(char *);
+#include "common.h"
 
-void func_08956918(char *arg0) {
-    func_08951C38(arg0 + 0x1d50);
+s32 func_08951C38(char *);
+
+s32 func_08956918(char *arg0) {
+    return func_08951C38(arg0 + 0x1D50);
 }
