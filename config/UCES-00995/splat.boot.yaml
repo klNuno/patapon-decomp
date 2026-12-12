@@ -3756,7 +3756,7 @@ segments:
       - [0xD12B8, cpp, f/func_088D5264]
       - [0xD1324, c, f/func_088D52D0]
       - [0xD159C, cpp, f/func_088D5548]
-      - [0xD17E8, asm, text_088D5794]
+      - [0xD17E8, cpp, f/func_088D5794]
       - [0xD1944, c, f/func_088D58F0]
       - [0xD194C, c, f/func_088D58F8]
       - [0xD1954, c, f/func_088D5900]
@@ -5670,6 +5670,7 @@ segments:
       - [0x128FD4, c, f/func_0892CF80]
       - [0x128FEC, cpp, f/func_0892CF98]
       - [0x129084, asm, text_0892D030]
+      - [0x129E60, c, f/func_0892DE0C]
       - [0x129FF4, c, f/func_0892DFA0]
       - [0x12A008, c, f/func_0892DFB4]
       - [0x12A010, c, f/func_0892DFBC]
@@ -9330,6 +9331,8 @@ segments:
       - [0x1DC8F4, data, data_089E08A0]
       - {start: 0x1DCD94, type: .rodata, name: f/func_088D4730, linker_section_order: .data}
       - [0x1DCDC4, data, data_089E0D70]
+      - {start: 0x1DCDC4, type: .rodata, name: f/func_088D5794, linker_section_order: .data}
+      - [0x1DCDDC, data, data_089E0D88]
       - {start: 0x1DD4FC, type: .rodata, name: f/func_088DD4B8, linker_section_order: .data}
       - [0x1DD514, data, data_089E14C0]
       - {start: 0x1DD514, type: .rodata, name: f/func_088DDC8C, linker_section_order: .data}
@@ -9352,6 +9355,8 @@ segments:
       - [0x1E1984, data, data_089E5930]
       - {start: 0x1E2920, type: .rodata, name: f/func_0892442C, linker_section_order: .data}
       - [0x1E2938, data, data_089E68E4]
+      - {start: 0x1E3020, type: .rodata, name: f/func_0892DE0C, linker_section_order: .data}
+      - [0x1E3038, data, data_089E6FE4]
       - {start: 0x1E3484, type: .rodata, name: f/func_08931830, linker_section_order: .data}
       - [0x1E349C, data, data_089E7448]
       - {start: 0x1E349C, type: .rodata, name: f/func_08931960, linker_section_order: .data}

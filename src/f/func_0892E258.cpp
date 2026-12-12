@@ -20,7 +20,7 @@ struct N {
 };
 
 extern u8 D_08A4535C[];
-extern f32 D_089E6FE0[];
+extern f32 D_089E6FE4[];
 void func_0892E524(N *arg0);
 s32 func_08827BB4(s32, s32, s32, s32, s32);
 void *func_08827C34(void *);
@@ -115,7 +115,7 @@ struct S {
 };
 
 static inline f32 func_00(f32 a, f32 b, f32 c) {
-    return ((b - (*(const f32 *)&D_089E6FE0[1] / a)) - c);
+    return ((b - (*(const f32 *)&D_089E6FE4[0] / a)) - c);
 }
 
 void func_0892E258(S *arg0, u32 arg1) {
@@ -136,7 +136,7 @@ void func_0892E258(S *arg0, u32 arg1) {
     arg0->unk_54 = a;
     i = 0;
     if (arg1 != 0) {
-        x = D_089E6FE0[1];
+        x = D_089E6FE4[0];
         y = func_00(2.0f, 272.0f, 4.0f);
         do {
             b = (B *)func_08827C34(arg0->unk_30);

@@ -73,6 +73,10 @@ The PAC and Lua work listed under Script engine identifies two ways the game run
 
 In a separate test, [a repeated request delayed a pending event](discoveries.md#-a-second-request-can-delay-a-pending-event) by one update. The evidence comes from the European executable. We have yet to trace a request to a mission or identify which scripting system, if any, sends it.
 
+### Positioning
+
+The [two positions for code 3](discoveries.md#-code-3-can-put-a-point-halfway-down-the-left-edge) come from a test of the European executable with synthetic coordinates. The sources listed here do not identify what the two routines position. [Question 42](mysteries.md#patapon-1) follows the points to the next calls.
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.

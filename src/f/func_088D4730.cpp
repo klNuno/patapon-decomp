@@ -1,11 +1,8 @@
-#include "common.h"
+#include "point_088D5794.h"
 
 extern "C" {
-struct V {
-    f32 unk_00;
-    f32 unk_04;
-    V() {}
-};
+typedef Point_088D5794 V;
+
 class T1 {
 public:
     virtual void unk_08();
@@ -43,7 +40,6 @@ public:
     f32 unk_8CC;
 };
 
-extern s32 func_088D5794(s32, s32, s32);
 extern f32 D_089E0CF0[];
 
 static inline f32 func_088D4730_02(T0 *arg0) {
@@ -108,37 +104,37 @@ void func_088D4730(T0 *arg0) {
     struct { u8 pad_00[4]; f32 unk_04; } temp;
     if (arg0->unk_899 != 0) {
         if (arg0->unk_734 == 0 || arg0->unk_718 == 4) {
-            V temp0;
-            V temp1;
-            V temp2;
-            V temp3;
-            V temp4;
-            V temp5;
             f32 temp7;
             f32 temp6;
             switch (arg0->unk_14) {
-            case 1:
-                func_088D5794((s32)&temp0, (s32)arg0, 1);
-                temp7 = *(volatile f32 *)&temp0.unk_04;
-                temp6 = *(volatile f32 *)&temp0.unk_00;
-                break;
-            case 0:
-                func_088D5794((s32)&temp1, (s32)arg0, 3);
-                temp7 = *(volatile f32 *)&temp1.unk_04;
-                temp6 = *(volatile f32 *)&temp1.unk_00;
-                break;
-            case 3:
-                func_088D5794((s32)&temp2, (s32)arg0, 2);
-                temp7 = *(volatile f32 *)&temp2.unk_04;
-                temp6 = *(volatile f32 *)&temp2.unk_00;
-                break;
-            case 2:
-            default:
-                func_088D5794((s32)&temp3, (s32)arg0, 5);
-                temp6 = *(volatile f32 *)&temp3.unk_00;
-                temp7 = *(volatile f32 *)&temp3.unk_04;
+            case 1: {
+                const V temp0 = func_088D5794(arg0, 1);
+                temp7 = *(volatile const f32 *)&temp0.unk_04;
+                temp6 = *(volatile const f32 *)&temp0.unk_00;
                 break;
             }
+            case 0: {
+                const V temp1 = func_088D5794(arg0, 3);
+                temp7 = *(volatile const f32 *)&temp1.unk_04;
+                temp6 = *(volatile const f32 *)&temp1.unk_00;
+                break;
+            }
+            case 3: {
+                const V temp2 = func_088D5794(arg0, 2);
+                temp7 = *(volatile const f32 *)&temp2.unk_04;
+                temp6 = *(volatile const f32 *)&temp2.unk_00;
+                break;
+            }
+            case 2:
+            default: {
+                const V temp3 = func_088D5794(arg0, 5);
+                temp6 = *(volatile const f32 *)&temp3.unk_00;
+                temp7 = *(volatile const f32 *)&temp3.unk_04;
+                break;
+            }
+            }
+            V temp4;
+            V temp5;
             temp5.unk_00 = 1.0f;
             temp5.unk_04 = 1.0f;
             f32 temp9;

@@ -33,6 +33,9 @@ Mission scripts
 - 🆕 [A layout query can leave two old values in place](#-a-layout-query-can-leave-two-old-values-in-place). The command clears both flags on a miss but leaves the last two outputs untouched.
 - 🆕 [A second request can delay a pending event](#-a-second-request-can-delay-a-pending-event). In one mode, a repeat that passed the filter postponed the call by one update.
 
+Positioning
+- 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
+
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
 
@@ -550,6 +553,66 @@ CPP
 ```
 
 We also replayed these rows against the original instructions through both virtual table entries. To repeat that check, set the object's first two words to 12 and 1, give it a node with a null owner at node offset `+0x3C`, and use rule words `2, 0, 2, 0, 1, 0`. Stub `0x088A88C0` to return a context and `0x0884E644` to return a structure whose word at `+4` points to a bit array. Set only bit 112 (12 plus the 100 at `0x089E0858`). Count and return from `0x088D35D4`. Start each row with zeroed flags. The three counts matched with the original virtual check in place.
+
+</details>
+
+## Positioning
+
+### 🆕 Code 3 can put a point halfway down the left edge
+
+Imagine a rectangle around an object. Two routines agree on three places along its top edge, at the left corner, the middle and the right corner. Give both routines code 3 and one picks the middle of the left edge. The other goes back to the top left corner.
+
+📖 We traced the European code with sample coordinates and stopped where each routine hands off the point. We used smaller Y values for the top of the rectangle. We have yet to identify what the game places there or whether a player can see the difference. See [question 42](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+For a center of `(100, 60)`, width 40, height 20 and zero offsets, we got the following points. The input code belongs to the caller. Each caller translates it into a selector for [the same function](../src/f/func_088D5794.cpp).
+
+| Input code | [First caller](../src/f/func_088D4730.cpp) | [Second caller](../src/f/func_0891EC3C.cpp) |
+| ---: | --- | --- |
+| 0 | (80, 50) | (80, 50) |
+| 1 | (100, 50) | (100, 50) |
+| 2 | (120, 50) | (120, 50) |
+| 3 | (80, 60) | (80, 50) |
+
+To follow the calls in a local European `BOOT.BIN`, subtract `0x08803FAC` from each address for the file offset. Read words in little-endian order. We ran the original instructions on synthetic objects. Start each caller with a zeroed object in `a0` and write the four sample floats at `+0x700`. Give the first object a receiver at `+0x6E0` and the second one a receiver at `+0x4E30`. Each receiver starts with a pointer to a method table. We simulated the methods at table offsets `+0x1C` and `+0x14`, respectively, recording the two floats at `a1` on entry.
+
+1. At `0x088D4730`, set the byte at object offset `+0x899` to 1 and the word at `+0x734` to 0. This selects the path that calls the function directly. Codes 0 through 3 at `+0x14` select 3, 1, 5 and 2. For code 3 the branch at `0x088D4780` is taken. Its delay slot at `0x088D4784` copies 2 from `v0` into `a2`. The call follows at `0x088D47D0`. After adding the floats at `+0x8C8` and `+0x8CC`, inspect the point through `a1` at the virtual call at `0x088D4834`.
+2. At `0x0891EC3C`, codes 0 through 3 at `+0x944` select 3, 1, 5 and 3. Codes 0 and 3 share the call at `0x0891EC9C`. Its delay slot at `0x0891ECA0` sets `a2` to 3. This routine adds the floats at `+0x4E58` and `+0x4E5C`. Inspect the point through `a1` on entry to the virtual method called at `0x0891ECEC`, after the delay slot.
+3. [The shared calculation](../src/f/func_088D5794.cpp) at `0x088D5794` reads X, Y, width and height from four floats starting at `+0x700`. Its six jump targets start at `0x089E0D70`. Selector 2 goes to `0x088D5804` and subtracts half the width from X. Selector 3 goes to `0x088D5838` and also subtracts half the height from Y. [The entry at `0x088D58F0`](../src/f/func_088D58F0.c) jumps straight to this calculation.
+
+A [related routine](../src/f/func_0892DE0C.c) at `0x0892DE0C` uses the same six offsets from a different starting point. It reads a row number at `+0x868` and copies a 24-byte row from `0x08A02A3C`. It subtracts the last two floats in the row times the scale factors at `+0x878` and `+0x87C` from the coordinates at `+0x860` and `+0x864`, respectively. Its jump table starts at `0x089E6FCC`. The two direct calls above bypass this adjustment.
+
+We also traced a path that uses the adjustment. The tables at [`0x08A46228`](../src/f/func_088D4300.c) and [`0x08A4694C`](../src/f/func_0890FD98.cpp) both have the first caller at `+0x2C` and the related routine at `+0x1C`. To repeat the test with either table, put its address at the start of the object. Keep code 3, the dimensions above and the byte at `+0x899` set to 1. Set `+0x734` to 1, `+0x718` to 5 and `+0x714` to 0. Put `(100, 60)` at `+0x860`, row 0 at `+0x868` and scales `(2, 0.5)` at `+0x878`. The virtual call at `0x088D4D08` uses selector 2. Row 0 ends in `(0, 72)`, so the adjusted center is `(100, 24)`. With both tables the point passed on at `0x088D4D74` was `(80, 24)`.
+
+One concrete lead is [the setup loop at `0x0892E258`](../src/f/func_0892E258.cpp). It calls [the constructor](../src/f/func_088D4220.c) at `0x0892E364`, which installs the first of those tables. Two loads at `0x0892E2F4` and `0x0892E304` read 52.0 from `0x089E6FE4`, immediately after the second jump table. The loop computes `272 − 52 / 2 − 4 = 242`. From `0x0892E3D0` through `0x0892E3F4` it sets a center of `(240, 242)` and dimensions of `(480, 52)`. That would leave four units below a full-width box on a 480 by 272 screen. The call at `0x0892E408` [writes 3 to offset `+4` of the receiver](../src/f/func_088D4724.c). The code at `+0x14` of the original object remains unknown.
+
+To reproduce the table from the repository root, use a POSIX shell, `mktemp` and a C++11 compiler. This runs the shared calculation with the two selector sequences from steps 1 and 2. The caller branches and virtual methods are outside this example.
+
+```sh
+set -eu
+tmp=$(mktemp -d ./points.XXXXXX)
+trap 'rm -f "$tmp/check"; rmdir "$tmp"' EXIT
+c++ -std=c++11 -Iinclude -I. -x c++ - -o "$tmp/check" <<'CPP'
+#include <cstdio>
+#include "src/f/func_088D5794.cpp"
+
+int main() {
+    S_088D5794 box = {};
+    box.pos = V(100, 60);
+    box.size = V(40, 20);
+    const int first[]  = {3, 1, 5, 2};
+    const int second[] = {3, 1, 5, 3};
+    for (int code = 0; code < 4; ++code) {
+        V a = func_088D5794(&box, first[code]);
+        V b = func_088D5794(&box, second[code]);
+        std::printf("%d (%.0f, %.0f) (%.0f, %.0f)\n", code,
+                    a.unk_00, a.unk_04, b.unk_00, b.unk_04);
+    }
+}
+CPP
+"$tmp/check"
+```
 
 </details>
 
