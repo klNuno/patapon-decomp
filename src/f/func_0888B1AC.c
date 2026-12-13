@@ -1,51 +1,29 @@
-#include "common.h"
+#include "archive_0888B8C4.h"
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    u8 pad_08[0x8];
-} E_0888B1AC;
-
-typedef struct {
-    u8 pad_00[0x4];
-    s32 unk_04;
-    u8 pad_08[0x1C];
-    u32 unk_24;
-    E_0888B1AC unk_28[1];
-} H_0888B1AC;
-
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    H_0888B1AC *unk_08;
-    E_0888B1AC *unk_0C;
-    s8 *unk_10;
-} S_0888B1AC;
-
-void func_0888B1AC(S_0888B1AC *arg0, H_0888B1AC *arg1, u32 arg2) {
+void func_0888B1AC(Cursor_0888B8C4 *cursor, Archive_0888B8C4 *archive, u32 index) {
     s8 *p;
-    E_0888B1AC *e;
+    Entry_0888B8C4 *e;
     s32 *q;
 
-    arg0->unk_04 = arg2;
-    arg0->unk_08 = arg1;
-    arg0->unk_0C = NULL;
-    arg0->unk_10 = NULL;
-    if (arg0->unk_04 < 0) {
-        arg0->unk_04 = 0;
-    } else if (arg0->unk_08->unk_24 < (u32)arg0->unk_04) {
-        arg0->unk_04 = arg0->unk_08->unk_24;
+    cursor->index = index;
+    cursor->archive = archive;
+    cursor->entry = NULL;
+    cursor->node = NULL;
+    if (cursor->index < 0) {
+        cursor->index = 0;
+    } else if ((u32)cursor->archive->count < (u32)cursor->index) {
+        cursor->index = cursor->archive->count;
     }
-    if (arg2 < arg0->unk_08->unk_24) {
-        arg0->unk_0C = &arg0->unk_08->unk_28[arg2];
+    if (index < (u32)cursor->archive->count) {
+        cursor->entry = &cursor->archive->entries[index];
     }
-    if (arg0->unk_08->unk_04 & 1) {
-        e = arg0->unk_0C;
-        if (e != NULL && (q = &e->unk_04, e->unk_04 != 0)) {
-            p = (s8 *)arg0->unk_08 + *q;
-            arg0->unk_10 = p;
+    if (cursor->archive->flags & 1) {
+        e = cursor->entry;
+        if (e != NULL && (q = &e->nameOffset, e->nameOffset != 0)) {
+            p = (s8 *)cursor->archive + *q;
+            cursor->node = p;
             if (*p >= 0) {
-                arg0->unk_00 = *p;
+                cursor->depth = *p;
             }
         }
     }

@@ -50,6 +50,7 @@ Reactions
 - 🆕 [The first active slot decides which reaction the game requests](#-the-first-active-slot-decides-which-reaction-the-game-requests). A later slot can win a comparison without changing the request.
 
 Disc access
+- 🆕 [Each of the 25 tips has five versions](#-each-of-the-25-tips-has-five-versions). The archive holds 125 distinct files across five language folders.
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
 
 Deployment
@@ -1236,11 +1237,14 @@ If two effects overlap, which one appears on top? The game can change the order 
 [The game sets up three queues](../src/f/func_089B4814.cpp) at `0x089B4BF0`, `0x089B4C14` and `0x089B4C38`. Their capacities are 32, 128 and 256 groups. All three go through [the same setup](../src/f/func_088C2EB0.c). At `0x088C0138`, [the caller](../src/f/func_088C00E0.c) passes 4 as the third argument to [the table initializer](../src/f/func_088BF97C.c). It doubles 4 to allocate eight list heads and stores 7 at table offset `+0x14`. That word is the divisor used to choose a list.
 
 - At `0x088C06EC`, the routine at `0x088C06D4` reads a descriptor pointer at object offset `+0xC4`. For a new group it uses the pointer at descriptor offset `+8` as a key. The flags come from the word at offset `+4` of the record selected by object index `+0x8C`. The record array starts at the pointer at descriptor offset `+0x20`, with 128 bytes per record.
+- At `0x088C07D8`, [the reservation](../src/f/func_088BFBBC.cpp) fails if the pending byte at `+0x18` equals 1, if the number of used groups at `+0x0C` has reached capacity at `+8`, or if the entry pointer at `+4` is null. A failure branches to `0x088C0920` at `0x088C07E0`. Success sets the byte to 1 and clears the next 56 bytes of group storage. The reservation itself leaves the used count unchanged.
 - At `0x088C0830` to `0x088C0874`, bit `0x400000` selects code 3. Otherwise bit `0x200000` selects 2. With neither bit set, the code is 1. [The setter](../src/f/func_088BFEDC.c) writes the key and code at group offsets `+0x0C` and `+0x10`.
 - At `0x088BFC94`, [the queue](../src/f/func_088BFC38.c) divides the low 32 bits of `4 * key + (code & 3)` by 7. [Insertion](../src/f/func_088BFCB4.c) uses the remainder. [The draw pass](../src/f/func_088C0274.c) calls [the list walker](../src/f/func_088BFAE4.cpp) at `0x088C03F4`. It checks [the heads](../src/f/func_088BFE2C.c) from 0 to 6 and can stop once it has visited every group.
 - We supplied one object per group. For types `0x4A0` and `0x5D0`, both callback records at `0x089FB5F4` and `0x089FB600` lead to [the drawing routine](../src/f/func_088C11CC.c). It reads the key as a pointer at `0x088C1258` and reads the word at that address plus 16. The call at `0x088C1328` submits the draw.
 
-We submitted A first and B second. B kept key `0x30040` and flags zero. Compare the third row with the last one.
+We submitted A first and B second. With the keys and flags in the first row and space for just one group, only A reached the draw call. With space for two, B drew first. To repeat the comparison, pass 1 then 2 as the second argument at `0x088C00E0`, keep the third at 96 and submit both objects through `0x088C06D4`. We simulated the allocation and graphics calls. We do not know whether a scene ever fills this table.
+
+B kept key `0x30040` and flags zero. Compare the third row with the last one.
 
 | A key | A flags | A list | B list | Draw calls |
 | --- | --- | ---: | ---: | --- |
@@ -1263,7 +1267,8 @@ assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
 def word(address):
     return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
 
-for site, target in [(0x088C0138, 0x088BF97C), (0x088C0870, 0x088BFEDC),
+for site, target in [(0x088C0138, 0x088BF97C), (0x088C07D8, 0x088BFBBC),
+                     (0x088C0870, 0x088BFEDC),
                      (0x088C03F4, 0x088BFAE4), (0x088C1328, 0x08858260)]:
     assert word(site) == 0x0C000000 | (target >> 2)
 assert word(0x088C0134) & 0xFFFF == 4
@@ -1363,6 +1368,102 @@ for a, b, x, y, limit in [(0, 0, 1, 99, 109), (0, 1, 1, 99, 109),
 </details>
 
 ## Disc access
+
+### 🆕 Each of the 25 tips has five versions
+
+The European disc has 25 numbered tip files in each of five folders, one for each language code. One request always asks for tip 12. With French active, it asks for the French file. With German active, it asks for the German file. In a test with two calls on the same object, only the first made the request.
+
+📖 We measured the files and traced how the game rebuilds a path. We have yet to see which tips appear during play or whether changing the language changes every tip. See [question 55](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+[The caller](../src/f/func_08873BB8.c) reads the byte at `+0x66A8D` at `0x08873BD0`. A nonzero value skips the call at `0x08873BF0`. The store at `0x08873C18` writes 1 either way. [The request routine](../src/f/func_08876B1C.c) passes ID 14 to [the language lookup](../src/f/func_089A8B20.c) twice. The second result supplies the folder name in `tips/%s/tips12.gxt` at `0x089F9554`. See [the language menu](#-only-one-movie-has-five-language-versions) for the five active IDs.
+
+We ran the European instructions from `0x08873BB8` up to the call at `0x08873C20` with a zeroed object. We simulated string formatting, the service pointer, [the request at 0x08876B6C](../src/f/func_08863F00.c) and the call at `0x08873BFC`. We kept the byte set for a second run. Each language produced one request across the two runs. A request can still fail, for example when the service cannot find the record. We did not trace a screen that displays this file.
+
+The [name reader](../src/f/func_0888B0A4.c) creates a [cursor](../src/f/func_0888B1AC.c) and calls [the path builder](../src/f/func_0888B8C4.cpp). With bit 0 clear at archive offset `+4`, the builder returns null. Otherwise it starts with the text seven bytes into the name record. The absolute value of the first signed byte gives the depth. For a file at depth -3 it walks back by the signed distance at `+1` until it reaches depth 2, then repeats for depth 1. It puts each prefix in front of the current text. The slashes come from the prefixes.
+
+For example, the record at `0xC8` in `DATA_CMN.BND` gives `tips/it/tips01.gxt`. The record at `0x1B08` gives `tips/fr/tips01.gxt`. The [lookup routine](../src/f/func_0888ABB0.c) compares a CRC-32 with the first word of each entry. All 526 named records in this archive have a matching CRC-32 when checked with the full path. The longest path is 35 bytes. The builder uses a 64-byte temporary buffer and does not check the length before joining two strings.
+
+Run this with Python 3 from the repository root after `make extract` on your own European disc. It compares the decompressed files in memory, then checks the call sites and builds the five paths from the executable.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+import mmap
+import zlib
+
+def full_name(data, node):
+    def part(p):
+        end = data.find(b"\0", p + 7)
+        assert end >= 0
+        return data[p + 7:end]
+
+    name = part(node)
+    depth = abs(unpack_from("b", data, node)[0])
+    for level in range(depth - 1, 0, -1):
+        if data[node] == 1:
+            break
+        while data[node] != level:
+            step = unpack_from("b", data, node + 1)[0]
+            assert 0 < step <= node
+            node -= step
+        name = part(node) + name
+    return name
+
+path = Path("extract/PSP_GAME/USRDIR/DATA_CMN.BND")
+names, tips = {}, {}
+with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as data:
+    assert data[:4] == b"BND\0" and data[4] & 1
+    count, = unpack_from("<I", data, 0x24)
+    assert count == 531
+    for pos in range(40, 40 + 16 * count, 16):
+        key, node, start, size = unpack_from("<4I", data, pos)
+        if node == 0:
+            continue
+        name = full_name(data, node)
+        assert zlib.crc32(name) == key
+        names[pos] = name
+        if start and name.startswith(b"tips/"):
+            size &= 0xFFFFFF
+            tips[name.decode("ascii")] = zlib.decompress(data[start:start + size], 31)
+
+assert len(names) == len(set(names.values())) == 526
+assert max(map(len, names.values())) == 35
+assert names[0xC8] == b"tips/it/tips01.gxt"
+assert names[0x1B08] == b"tips/fr/tips01.gxt"
+codes = ("de", "uk", "sp", "fr", "it")
+assert set(tips) == {f"tips/{code}/tips{i:02}.gxt" for code in codes for i in range(1, 26)}
+assert len(set(tips.values())) == 125
+print(len(names), "paths,", len(tips), "distinct tip files")
+
+boot = Path("extract/PSP_GAME/SYSDIR/BOOT.BIN").read_bytes()
+base = 0x08803FAC
+
+def word(address):
+    return unpack_from("<I", boot, address - base)[0]
+
+def text(address):
+    start = address - base
+    return boot[start:boot.index(0, start)].decode("ascii")
+
+for site, target in [(0x08873BF0, 0x08876B1C), (0x08876B3C, 0x089A8B20),
+                     (0x08876B48, 0x089A8B20), (0x08876B58, 0x088226BC),
+                     (0x08876B6C, 0x08863F00)]:
+    assert word(site) == 0x0C000000 | (target >> 2)
+assert word(0x08873BD0) & 0xFFFF == word(0x08873C18) & 0xFFFF == 0x6A8D
+assert word(0x08873BD8) >> 26 == 5
+assert word(0x08876B38) == word(0x08876B4C) == 0x2405000E
+pattern = text(0x089F9554)
+for i, code in zip((4, 2, 5, 6, 3), codes):
+    key = pattern % text(word(0x08A07940 + 4 * i))
+    assert key in tips and key == f"tips/{code}/tips12.gxt"
+    print(key)
+```
+
+We also ran the European instructions at `0x0888B0A4` on those 526 entries with simulated string, memory and absolute value routines. All paths agreed with the script. File differences alone do not tell us what changed on screen.
+
+</details>
 
 ### 🆕 A one-second disc wait can repeat
 

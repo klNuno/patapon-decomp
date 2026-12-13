@@ -44,6 +44,7 @@ Of the 54 open questions, 40 concern Patapon 1 (1 to 9 and 24 to 54), 6 concern 
 - [ ] 52. Can a player see [two effects change order](discoveries.md#-a-memory-address-can-reverse-two-draw-calls) when a scene reloads? Track the pointers at `0x088C086C` and the draw calls at `0x088C1328`. Compare two runs with the same effects and check whether their overlap changes.
 - [ ] 53. What does the [save prompt](discoveries.md#-two-different-save-checks-lead-to-the-same-prompt) say on a European PSP? Compare the requests from states 16 and 17 at `0x089D0364` and check whether both display the same choices. Does the game read the file again after the first choice?
 - [ ] 54. Can two [reaction slots](discoveries.md#-the-first-active-slot-decides-which-reaction-the-game-requests) be active together in a mission? Watch the four floats read at `0x08992D58` and record what the unit does when slots 2 and 3 are both positive. Compare the calls at `0x0889F090` and `0x0889F0B0` with the stored number at `actor + 0x10FC`.
+- [ ] 55. Does the language option change [all 25 tips](discoveries.md#-each-of-the-25-tips-has-five-versions)? Repeat the same mission with French and English selected. Record the path at `0x08876B6C` and compare it with the tip on screen. Does the game display tip 12 each time it requests that file?
 
 ## Patapon 2
 

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "archive_0888B8C4.h"
 
 typedef struct {
     s8 unk_00;
@@ -10,37 +10,27 @@ typedef struct {
     u8 unk_06;
 } Node_0888B458;
 
-typedef struct {
-    s32 unk_00;
-    u8 pad_04[0x4];
-    s32 unk_08;
-    u8 pad_0C[0x4];
-    s32 unk_10;
-} Obj_0888B458;
-
-extern s32 func_0888B1AC(s32, s32, s32);
-
-void func_0888B458(Obj_0888B458 *arg0) {
+void func_0888B458(Cursor_0888B8C4 *arg0) {
     u8 *p;
     s8 v;
 
-    p = (u8 *)arg0->unk_10;
+    p = (u8 *)arg0->node;
     for (;;) {
         p += ((Node_0888B458 *)p)->unk_02;
         v = ((Node_0888B458 *)p)->unk_00;
         if (v == 0) {
             break;
         }
-        if (v > 0 && v > arg0->unk_00) {
+        if (v > 0 && v > arg0->depth) {
             continue;
         }
-        if (v > 0 && v < arg0->unk_00) {
+        if (v > 0 && v < arg0->depth) {
             break;
         }
         if (((Node_0888B458 *)p)->unk_02 < 0) {
-            func_0888B1AC((s32)arg0, arg0->unk_08, *(s32 *)(arg0->unk_08 + 0x24));
+            func_0888B1AC(arg0, arg0->archive, arg0->archive->count);
             return;
         }
     }
-    func_0888B1AC((s32)arg0, arg0->unk_08, (s32)((u32)(((p[6] << 0x18) | ((p[5] << 0x10) | (p[3] | (p[4] << 8)))) - 0x28) >> 4));
+    func_0888B1AC(arg0, arg0->archive, ((u32)((((u32)p[6] << 0x18) | ((p[5] << 0x10) | (p[3] | (p[4] << 8)))) - 0x28) >> 4));
 }

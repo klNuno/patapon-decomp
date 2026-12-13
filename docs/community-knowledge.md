@@ -29,6 +29,8 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 
 [TCRF's regional comparison](https://tcrf.net/Patapon) reports that the European title screen adds a language option and that the Japanese release shows a tutorial video before the title. Our [European disc check](discoveries.md#-only-one-movie-has-five-language-versions) found five versions of `mov02` and a single version each of `mov01` and the credits in the main archive. The code that formats `promotion_uk.pmf` can lead to a save prompt. The comparison gives us no way to identify this file as the Japanese tutorial.
 
+The same European archive also has [five versions of each numbered tip](discoveries.md#-each-of-the-25-tips-has-five-versions). In a trace, the active language selected the folder for tip 12. We have yet to see that file displayed during play.
+
 ### Colony and deployment messages
 
 TCRF lists unused voices for Ramuja, Capeta and Geito and separate class callouts for mission selection. We found all three names in [fifteen Japanese entries on the European disc](discoveries.md#-the-european-disc-still-carries-the-colony-messages). The names give us a way to compare the text with the reported voices. No recording has been matched to an entry.
