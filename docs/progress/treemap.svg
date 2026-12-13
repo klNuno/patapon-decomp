@@ -6,9 +6,9 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 921d522 + edits · 9,755 game functions, 1,717,912 code bytes</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 0645497 + edits · 9,755 game functions, 1,717,912 code bytes</text>
 <text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.1% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,803 of 9,755 functions are C</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,820 of 9,755 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
 <text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.9%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
@@ -250,7 +250,7 @@
 <rect x="199.4" y="258.3" width="2.9" height="2.2" class="c"></rect>
 <rect x="202.3" y="258.3" width="2.1" height="2.2" class="c"></rect>
 <rect x="190.9" y="260.5" width="1.9" height="2.5" class="c"></rect>
-<rect x="190.9" y="263.0" width="1.9" height="2.5" class="asm"></rect>
+<rect x="190.9" y="263.0" width="1.9" height="2.5" class="c"></rect>
 <rect x="190.9" y="265.5" width="1.9" height="2.5" class="c"></rect>
 <rect x="190.9" y="268.0" width="1.9" height="2.5" class="c"></rect>
 <rect x="190.9" y="270.5" width="1.9" height="1.7" class="c"></rect>
@@ -2219,8 +2219,8 @@
 <rect x="367.0" y="557.6" width="2.3" height="2.8" class="c"></rect>
 <rect x="367.0" y="560.3" width="2.3" height="2.8" class="c"></rect>
 <rect x="367.0" y="563.1" width="2.3" height="2.1" class="c"></rect>
-<rect x="369.3" y="554.8" width="2.3" height="2.1" class="asm"></rect>
-<rect x="369.3" y="556.9" width="2.3" height="2.1" class="asm"></rect>
+<rect x="369.3" y="554.8" width="2.3" height="2.1" class="c"></rect>
+<rect x="369.3" y="556.9" width="2.3" height="2.1" class="c"></rect>
 <rect x="369.3" y="558.9" width="2.3" height="2.1" class="c"></rect>
 <rect x="369.3" y="561.0" width="2.3" height="2.1" class="c"></rect>
 <rect x="369.3" y="563.1" width="2.3" height="2.1" class="c"></rect>
@@ -4858,8 +4858,8 @@
 <rect x="712.4" y="404.0" width="2.0" height="2.3" class="c"></rect>
 <rect x="712.4" y="406.4" width="2.0" height="2.3" class="c"></rect>
 <rect x="712.4" y="408.7" width="2.0" height="2.3" class="c"></rect>
-<rect x="712.4" y="411.1" width="2.0" height="2.3" class="asm"></rect>
-<rect x="712.4" y="413.4" width="2.0" height="2.3" class="asm"></rect>
+<rect x="712.4" y="411.1" width="2.0" height="2.3" class="c"></rect>
+<rect x="712.4" y="413.4" width="2.0" height="2.3" class="c"></rect>
 <rect x="712.4" y="415.7" width="2.0" height="2.3" class="c"></rect>
 <rect x="714.4" y="401.7" width="1.8" height="1.7" class="c"></rect>
 <rect x="716.2" y="401.7" width="1.8" height="1.7" class="c"></rect>
@@ -5899,17 +5899,17 @@
 <rect x="869.2" y="276.9" width="2.5" height="2.5" class="c"></rect>
 <rect x="871.7" y="276.9" width="2.5" height="2.5" class="c"></rect>
 <rect x="874.3" y="276.9" width="2.5" height="2.5" class="c"></rect>
-<rect x="859.2" y="279.4" width="2.2" height="2.1" class="asm"></rect>
+<rect x="859.2" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="861.4" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="863.6" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="865.8" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="868.0" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="870.2" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="872.4" y="279.4" width="2.2" height="2.1" class="c"></rect>
-<rect x="874.6" y="279.4" width="2.2" height="2.1" class="asm"></rect>
+<rect x="874.6" y="279.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="859.2" y="281.5" width="1.9" height="2.4" class="c"></rect>
 <rect x="859.2" y="284.0" width="1.9" height="2.4" class="c"></rect>
-<rect x="859.2" y="286.4" width="1.9" height="2.4" class="asm"></rect>
+<rect x="859.2" y="286.4" width="1.9" height="2.4" class="c"></rect>
 <rect x="859.2" y="288.8" width="1.9" height="2.4" class="c"></rect>
 <rect x="859.2" y="291.3" width="1.9" height="2.4" class="c"></rect>
 <rect x="859.2" y="293.7" width="1.9" height="1.6" class="c"></rect>
@@ -7063,9 +7063,9 @@
 <rect x="894.1" y="433.4" width="2.2" height="2.1" class="c"></rect>
 <rect x="896.3" y="416.6" width="2.1" height="2.2" class="c"></rect>
 <rect x="898.4" y="416.6" width="2.1" height="2.2" class="c"></rect>
-<rect x="900.5" y="416.6" width="2.1" height="2.2" class="asm"></rect>
-<rect x="902.6" y="416.6" width="2.1" height="2.2" class="asm"></rect>
-<rect x="904.7" y="416.6" width="2.1" height="2.2" class="asm"></rect>
+<rect x="900.5" y="416.6" width="2.1" height="2.2" class="c"></rect>
+<rect x="902.6" y="416.6" width="2.1" height="2.2" class="c"></rect>
+<rect x="904.7" y="416.6" width="2.1" height="2.2" class="c"></rect>
 <rect x="906.7" y="416.6" width="2.1" height="2.2" class="c"></rect>
 <rect x="908.8" y="416.6" width="2.1" height="2.2" class="c"></rect>
 <rect x="910.9" y="416.6" width="2.1" height="2.2" class="c"></rect>
@@ -8596,9 +8596,9 @@
 <rect x="1159.1" y="483.6" width="2.2" height="2.2" class="c"></rect>
 <rect x="1159.1" y="485.8" width="2.2" height="2.2" class="c"></rect>
 <rect x="1159.1" y="488.0" width="2.2" height="2.2" class="c"></rect>
-<rect x="1159.1" y="490.1" width="2.2" height="2.2" class="asm"></rect>
-<rect x="1161.3" y="481.5" width="2.1" height="2.2" class="asm"></rect>
-<rect x="1163.4" y="481.5" width="2.1" height="2.2" class="asm"></rect>
+<rect x="1159.1" y="490.1" width="2.2" height="2.2" class="c"></rect>
+<rect x="1161.3" y="481.5" width="2.1" height="2.2" class="c"></rect>
+<rect x="1163.4" y="481.5" width="2.1" height="2.2" class="c"></rect>
 <rect x="1165.6" y="481.5" width="2.1" height="2.2" class="c"></rect>
 <rect x="1167.7" y="481.5" width="2.1" height="2.2" class="c"></rect>
 <rect x="1169.9" y="481.5" width="2.1" height="2.2" class="c"></rect>
@@ -9643,12 +9643,12 @@
 <rect x="1165.0" y="619.3" width="2.3" height="2.7" class="c"></rect>
 <rect x="1167.3" y="619.3" width="2.3" height="2.7" class="c"></rect>
 <rect x="1169.7" y="619.3" width="2.3" height="2.7" class="c"></rect>
-<rect x="1160.3" y="622.0" width="2.1" height="2.3" class="asm"></rect>
+<rect x="1160.3" y="622.0" width="2.1" height="2.3" class="c"></rect>
 <rect x="1160.3" y="624.2" width="2.1" height="2.3" class="c"></rect>
 <rect x="1160.3" y="626.5" width="2.1" height="2.3" class="c"></rect>
 <rect x="1160.3" y="628.8" width="2.1" height="2.3" class="c"></rect>
-<rect x="1160.3" y="631.1" width="2.1" height="2.3" class="asm"></rect>
-<rect x="1162.4" y="622.0" width="2.2" height="2.1" class="asm"></rect>
+<rect x="1160.3" y="631.1" width="2.1" height="2.3" class="c"></rect>
+<rect x="1162.4" y="622.0" width="2.2" height="2.1" class="c"></rect>
 <rect x="1164.6" y="622.0" width="1.5" height="2.1" class="c"></rect>
 <rect x="1166.1" y="622.0" width="1.5" height="2.1" class="c"></rect>
 <rect x="1167.6" y="622.0" width="1.5" height="2.1" class="c"></rect>
@@ -9852,8 +9852,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="769.72" height="30" fill="#3fa35a"/>
-<rect x="797.72" y="746" width="254.81" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="769.84" height="30" fill="#3fa35a"/>
+<rect x="797.84" y="746" width="254.69" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>

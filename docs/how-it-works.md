@@ -38,6 +38,8 @@ flowchart TD
 
 `-O4,p` is the optimisation level of the game's runtime (loop rotation with branch-likely). The linker, not the compiler, writes the `MW MIPS C Compiler (2.4.1.01)` string found in the retail `.comment` section. Sony's library code (0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF) was built with another compiler and stays in assembly.
 
+The member function relays use the compiler's `#pragma exceptions off` inside their own files. For example, [the tip update](../src/f/func_08916DD0.cpp) ends in a jump to `__ptmf_scall` with the receiver load in the delay slot. With exceptions on, build 219 emits a stack frame and a call instead. The [two callback layouts](../include/callback_08916DD0.h) each occupy 20 bytes on the PSP. A host compiler can use a different size for a member function pointer.
+
 ## Matching a function
 
 ```sh

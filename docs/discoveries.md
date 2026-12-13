@@ -73,6 +73,7 @@ Saving
 - 🆕 [Two different save checks lead to the same prompt](#-two-different-save-checks-lead-to-the-same-prompt). A different starting timestamp or a different save count can trigger the same question.
 
 Play time
+- 🆕 [A loading tip can skip a play time update](#-a-loading-tip-can-skip-a-play-time-update). The tip timer advances on that update, but the save clock stays where it was.
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 - 🆕 [The credits count toward play time](#-the-credits-count-toward-play-time). The clock advances for three more updates after the movie player reports status 3.
 
@@ -1373,6 +1374,8 @@ for a, b, x, y, limit in [(0, 0, 1, 99, 109), (0, 1, 1, 99, 109),
 
 The European disc has 25 numbered tip files in each of five folders, one for each language code. One request always asks for tip 12. With French active, it asks for the French file. With German active, it asks for the German file. In a test with two calls on the same object, only the first made the request.
 
+A separate loading routine can request any of the 25 tips. With just one tip eligible in our test records, it picked the same number on consecutive visits.
+
 📖 We measured the files and traced how the game rebuilds a path. We have yet to see which tips appear during play or whether changing the language changes every tip. See [question 55](mysteries.md#patapon-1).
 
 <details><summary>Technical details</summary>
@@ -1380,6 +1383,10 @@ The European disc has 25 numbered tip files in each of five folders, one for eac
 [The caller](../src/f/func_08873BB8.c) reads the byte at `+0x66A8D` at `0x08873BD0`. A nonzero value skips the call at `0x08873BF0`. The store at `0x08873C18` writes 1 either way. [The request routine](../src/f/func_08876B1C.c) passes ID 14 to [the language lookup](../src/f/func_089A8B20.c) twice. The second result supplies the folder name in `tips/%s/tips12.gxt` at `0x089F9554`. See [the language menu](#-only-one-movie-has-five-language-versions) for the five active IDs.
 
 We ran the European instructions from `0x08873BB8` up to the call at `0x08873C20` with a zeroed object. We simulated string formatting, the service pointer, [the request at 0x08876B6C](../src/f/func_08863F00.c) and the call at `0x08873BFC`. We kept the byte set for a second run. Each language produced one request across the two runs. A request can still fail, for example when the service cannot find the record. We did not trace a screen that displays this file.
+
+The separate path at `0x089162CC` combines the mask at `save + 0x321D0` with the one at `[state + 0x14A0] + 0x45B8`, then clears the latter. With zero at `[state + 0x14A0] + 0x22D0`, [the picker](../src/f/func_08916E44.c) shuffles the indices of the set bits and takes the first. The caller adds one. An empty mask gives tip 1. With the word at `+0x45BC` clear, it sets the selected bit in the save mask at `0x08916358`, so that bit stays eligible.
+
+To repeat the test, start at `0x089162CC` with the save pointer in `s3`, the state pointer in `s4` and French active. Set only bit 11 in the second mask. Leave the save mask and both control words zero. At `0x0891639C` the format arguments give `tips/fr/tips12.gxt`. Repeat with the updated masks and the same control words. Bit 11 is now in the save mask and the path stays the same. With both masks empty, setting the number at `+0x22D0` to any value from 1 to 25 selects that file directly. This tests the formatted path. It leaves the actual display and [timing](#-a-loading-tip-can-skip-a-play-time-update) to separate checks.
 
 The [name reader](../src/f/func_0888B0A4.c) creates a [cursor](../src/f/func_0888B1AC.c) and calls [the path builder](../src/f/func_0888B8C4.cpp). With bit 0 clear at archive offset `+4`, the builder returns null. Otherwise it starts with the text seven bytes into the name record. The absolute value of the first signed byte gives the depth. For a file at depth -3 it walks back by the signed distance at `+1` until it reaches depth 2, then repeats for depth 1. It puts each prefix in front of the current text. The slashes come from the prefixes.
 
@@ -2220,6 +2227,62 @@ Call `0x089CE5A0` with zero elapsed time per update. Return zero from `0x089B57E
 </details>
 
 ## Play time
+
+### 🆕 A loading tip can skip a play time update
+
+In a test of the loading tip code, waiting added 160 ticks to the play time counter. A button press set the exit flag instead. The tip timer advanced in both cases. We started 160 ticks short of a full second, so only the first test reached it.
+
+📖 We traced the European code with simulated input and loading records. We have yet to time this screen on a PSP or check the next save. A button already down before the tip appears may produce a different input word. See [question 56](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [numbered tip request](#-each-of-the-25-tips-has-five-versions) at `0x08916418` uses [a completion routine](../src/f/func_08915804.c) that calls [the initializer](../src/f/func_08915BD8.cpp). It sets the byte at `+0x2434` and clears the exit flag at `+0x24CC`. At `0x08916590` the same setup routine calls [the callback installer](../src/f/func_0887BFD4.c) with the update and draw records. Follow the first record from `sp + 0x1B0` to `sp + 0x1B8`. It holds the table at `0x08A46A60`, a three-word method pointer from `0x08A006F8` and the tip object.
+
+Start at `0x0887C240` with the controller in `a0` and 160 ticks in `a1`. Its table at offset `+0x5C50` leads through `0x08A45244` to `0x0887C258`. That routine reads the record pointer at `+0x5C34` and calls [the update relay](../src/f/func_08916DD0.cpp) through table slot `+8`. The relay passes the tip object and the tick count through `__ptmf_scall` at `0x08804728` to [the timer routine](../src/f/func_08915C50.cpp).
+
+For each row, set the bytes at `+0x2434` and `+0x2600` to 1 and the exit flag to 0. Give [the pending list](../src/f/func_0885F234.cpp) at `[0x08A8812C] + 0x9840` an empty sentinel so the check at `0x08915CB0` returns zero. Put 71,999 at `+0x24D0` and 4,640 in the [save clock](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). Each second takes 4,800 ticks.
+
+| Input word | Tip timer after | Save ticks after | Exit flag |
+| --- | ---: | ---: | ---: |
+| `0` | 72,159 | 4,800 | 0 |
+| `0x10` | 72,159 | 4,800 | 0 |
+| `0x4000` | 72,159 | 4,640 | 1 |
+
+The timer checks its old value against 72,000 at `0x08915D1C`, then stores the sum at `0x08915D64`. The [input check](../src/f/func_0887ED88.c) reads the word at `[[tip + 0x1500] + 4]`. Any bit shared with `0xF309` sets the exit flag at `0x08915D84` and returns 1. Otherwise the stores at `0x08915DD8` and `0x08915DE0` update the 64-bit save clock. A later call with the exit flag set returns 1 before either addition.
+
+The entry point matters. The [scene update](../src/f/func_08916B3C.c) calls the controller at `0x08916B90` only if the list check returns a nonzero value. With an unchanged list, that path cannot advance either counter. To check this, start at `0x08916B3C` with the tip object in `a0`, 160 in `a1`, a null pointer at `+0x1518` and a zero byte at `+0x1521`. Try an empty list and then a node with a nonzero flag at `+0xAC` on its payload. Both runs returned `0x10000` and left the counters alone.
+
+[Another update](../src/f/func_0886B9CC.cpp) calls the controller at `0x0886BA0C` without that check. With the tip record installed in the controller at `[0x08AD2070]`, we reproduced all three rows by starting at `0x0886B9CC` and stopping at `0x0886BA20`. We have yet to establish which updates run with that record installed during play.
+
+Run this Python 3 model from the repository root with your own European executable. It checks the dispatch and the order of the stores, then calculates the three rows for the starting values above.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+assert word(0x08A45244) == 0x0887C258
+assert word(0x08A46A60 + 8) == 0x08916DD0
+assert word(0x08916DD4) == 0x08000000 | (0x08804728 >> 2)
+assert [word(0x08A006F8 + i) for i in (0, 4, 8)] == [0, 0xFFFFFFFF, 0x08915C50]
+assert word(0x08915D64) & 0xFFFF == 0x24D0
+assert word(0x08915D6C) == 0x0C000000 | (0x0887ED88 >> 2)
+mask = word(0x08915D70) & 0xFFFF
+assert mask == 0xF309
+assert word(0x08915D84) & 0xFFFF == 0x24CC
+assert [word(i) & 0xFFFF for i in (0x08915DD8, 0x08915DE0)] == [0x21C8, 0x21CC]
+for buttons in (0, 0x10, 0x4000):
+    stop = bool(buttons & mask)
+    print(hex(buttons), 71999 + 160, 4640 if stop else 4640 + 160, int(stop))
+```
+
+</details>
 
 ### 🆕 The save description tops out at 9,999 hours, 59 minutes and 59 seconds
 

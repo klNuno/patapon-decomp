@@ -2,9 +2,9 @@
 
 extern "C" {
 
-typedef struct {
+struct M_089D1670 {
     u32 unk_00;
-} M_089D1670;
+};
 
 class C_089D1670 {
 public:

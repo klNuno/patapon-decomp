@@ -123,6 +123,8 @@ The Patapon 1 reports collected above do not give a maximum play time. Our [chec
 
 We also found that the [credits advance the save clock](discoveries.md#-the-credits-count-toward-play-time). The reports above do not say how much of that time a player keeps after reloading. We track this separately in [question 35](mysteries.md#patapon-1).
 
+The [tip timer and save clock](discoveries.md#-a-loading-tip-can-skip-a-play-time-update) diverged on the update that accepted a button press in our test of the European code. We found no timing measurements for that screen in the reports above. [Question 56](mysteries.md#patapon-1) asks what happens when the player already has a button down.
+
 ## Patapon 2
 
 | Topic | Known | Status | Source |
