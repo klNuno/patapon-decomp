@@ -88,6 +88,25 @@ In each of the next five pairs, the first function jumps through `t9`, executes 
 
 These five boundaries raised the game count from 9,765 to 9,770 with no change in coverage. Matching the ten bodies added 148 bytes. The eight bytes of `08967274` already counted.
 
+### Six entries in one allocator table
+
+The old range at `08858C50` covered 120 bytes. Each of the six functions below loads the allocator from `+4`, reads its table at offset zero and jumps through the same slot that led to the function. Each ends with `jr t9` and a `nop`. The table supplies an independent pointer to each start. No direct branch or call enters the range.
+
+| Slot | Pointer in `08A44904` | Function | Target in `08A44800` | Operation |
+| --- | --- | --- | --- | --- |
+| `+10` | `08A44914` | [08858C50](../src/f/func_08858C50.cpp) | [088282DC](../src/f/func_088282DC.c) | Release the pointer in `a1` |
+| `+14` | `08A44918` | [08858C64](../src/f/func_08858C64.cpp) | [088278C8](../src/f/func_088278C8.c) | Largest free block, unsigned comparison |
+| `+1C` | `08A44920` | [08858C78](../src/f/func_08858C78.cpp) | [08827814](../src/f/func_08827814.c) | Capacity |
+| `+20` | `08A44924` | [08858C8C](../src/f/func_08858C8C.cpp) | [0882781C](../src/f/func_0882781C.c) | Bytes in use |
+| `+24` | `08A44928` | [08858CA0](../src/f/func_08858CA0.cpp) | [0882844C](../src/f/func_0882844C.cpp) | Total free bytes |
+| `+28` | `08A4492C` | [08858CB4](../src/f/func_08858CB4.cpp) | [088271F0](../src/f/func_088271F0.cpp) | One free block followed by the end marker |
+
+The slot offsets are hexadecimal. Slot `+18` points straight to [088270BC](../src/f/func_088270BC.c), which returns 1. The underlying allocator has [a block check](../src/f/func_08827704.cpp) there. [0895B6B4](../src/f/func_0895B6B4.cpp) keeps the low byte of the result from `+28`. The [shared declarations](../include/allocator_08858C50.h) model the observed calls. The original source types remain unknown.
+
+[088589B0](../src/f/func_088589B0.c) installs the table when it creates the proxy. At slot `+2C`, [08858BE4](../src/f/func_08858BE4.c) writes it again and restores `08A44770` on a non-null receiver. It calls `0880416C` on that receiver only when the low 16 bits of the flag form a positive signed value. It leaves the pointer at `+4` alone. See the [two-handle test](discoveries.md#-two-handles-share-one-pool-of-memory) for the setup and a script that checks the slots and all six instruction sequences.
+
+The five new boundaries took the count from 9,770 to 9,775 game functions while the matched count stayed at 8,853. Matching six bodies of 20 bytes added 120 bytes and brought the count to 8,859.
+
 ## Matching a function
 
 ```sh

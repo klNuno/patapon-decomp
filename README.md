@@ -4,11 +4,11 @@ A matching decompilation of **Patapon** (PlayStation Portable, Pyramid and SCE J
 
 ## At a glance
 
-- **8,853 of 9,770 game functions in C** (90.6 %), **75.17 % of game code bytes** (1,291,388 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
-- **11,083 functions in `BOOT.BIN`**, a plain ELF of 2,381,348 bytes that needs no decryption: 9,770 of the game and 1,313 in Sony's libraries.
+- **8,859 of 9,775 game functions in C** (90.6 %), **75.18 % of game code bytes** (1,291,508 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
+- **11,088 functions in `BOOT.BIN`**, a plain ELF of 2,381,348 bytes that needs no decryption: 9,775 of the game and 1,313 in Sony's libraries.
 - **One compiler, measured on the game's own functions**: Metrowerks CodeWarrior for PSP, `mwccpsp` 3.0.1 build 219 at `-O4,p`; builds 180 to 219 give the same code, 121 to 151 do not.
-- **6,498 C and 2,355 C++ units** in `src/f/`, one file per unit, named after its first function.
-- **39 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **60 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
+- **6,498 C and 2,361 C++ units** in `src/f/`, one file per unit, named after its first function.
+- **40 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **61 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
 
 ## Progress
 
@@ -62,7 +62,7 @@ The bar under the map is the whole executable's code. About 10 % of it is Sony's
 | Page | What it holds |
 | --- | --- |
 | [docs/discoveries.md](docs/discoveries.md) | The findings, for players first, with the proof folded under each one |
-| [docs/mysteries.md](docs/mysteries.md) | 60 questions about Patapon 1, 2 and 3, with leads on thirty-nine of them |
+| [docs/mysteries.md](docs/mysteries.md) | 61 questions about Patapon 1, 2 and 3, with leads on forty of them |
 | [docs/community-knowledge.md](docs/community-knowledge.md) | What players, wikis and earlier projects knew before, with sources |
 | [docs/how-it-works.md](docs/how-it-works.md) | The build pipeline, the compiler settings, how one function is matched, the tools, the repository layout and its checks |
 | [disks/README.md](disks/README.md) | Where your own dump goes and what `make check-disk` does with it |

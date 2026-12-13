@@ -51,6 +51,9 @@ Positioning
 Reactions
 - 🆕 [The first active slot decides which reaction the game requests](#-the-first-active-slot-decides-which-reaction-the-game-requests). A later slot can win a comparison without changing the request.
 
+Memory
+- 🆕 [Two handles share one pool of memory](#-two-handles-share-one-pool-of-memory). Two requests for 64 bytes took space at opposite ends of a test buffer. Both handles reported the same free space.
+
 Disc access
 - 🆕 [Two loading steps can finish in one update](#-two-loading-steps-can-finish-in-one-update). With no requests pending, the default check let the scene move from step 3 to step 5 in one call.
 - 🆕 [Each of the 25 tips has five versions](#-each-of-the-25-tips-has-five-versions). The archive holds 125 distinct files across five language folders.
@@ -1536,6 +1539,95 @@ for a, b, x, y, limit in [(0, 0, 1, 99, 109), (0, 1, 1, 99, 109),
     stored = request if request and 100 + request < limit else 6
     handled = int(request is not None)
     print(f"| {a} | {b} | {x} | {y} | {limit} | {best} | {first} | {request or '-'} | {stored} | {handled} |")
+```
+
+</details>
+
+## Memory
+
+### 🆕 Two handles share one pool of memory
+
+The game can take space from either end of one pool. In a test with 1,024 bytes, the first request for 64 bytes got space at offset 48. The second got space at offset 912. Both handles then reported 728 free bytes. We could give each block back through the other handle.
+
+📖 We traced the European instructions on a small test buffer. We still have to identify which requests go to each end during a mission load. See [question 61](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+[Startup](../src/f/func_088586F4.c) calls [the setup routine](../src/f/func_088589B0.c) for indices 0, 1, 3, 4, 5 and 6. The call for index 1 requests `0x1119000` bytes. When both objects are created, the handle at `08A7B9C0` holds the allocator at offset `+8`. The handle at `08A7B9CC` holds an eight-byte proxy at the same offset. The proxy stores table `08A44904` at zero and the very same allocator at `+4`. [0895B5B0](../src/f/func_0895B5B0.c) reads the allocator pointer from the first handle. The index table at `08A7B970` now has both handles in positions 1 and 2. [The statistics loop](../src/f/func_08858E88.cpp) skips index 2.
+
+[0885FB2C](../src/f/func_0885FB2C.c) writes the second handle at `+0x10` and the first at `+0x18` when its flag is zero. A nonzero flag reverses them. With a handle in `a0`, [0895B3CC](../src/f/func_0895B3CC.cpp) calls slot `+8` of the object at handle offset `+8`. For the first handle, `08827E7C` takes allocator slot `+0x30`. For the second, [08858C40](../src/f/func_08858C40.c) goes through `0882744C` to slot `+0x34`. The existing C declaration for `08858C40` returns `void`. The tail jumps leave the allocator's result in `v0` for `0895B3CC`. We followed the instructions for that return value.
+
+The first path [rounds up from the start](../src/f/func_0882723C.c) of a free block. The second [rounds down from its end](../src/f/func_08827280.c). The [six shared operations](how-it-works.md#six-entries-in-one-allocator-table) use the same allocator on both paths.
+
+To repeat the instruction trace, start with zeroed memory. Call `08858D0C` on each handle and skip semaphore setup at `0895B708`. Call `088589B0(1, 1024)` with `0881E558` returning `0x30000` and the two calls to `08804338` returning `0x20000` and `0x22000`. Skip semaphore operations at `0895B7A8` and `0895B7B8`. At `08858AF4`, `a1` and `a2` carry the aligned buffer and size through `08827E30` to [08827110](../src/f/func_08827110.cpp). The current [08827E30 declaration](../src/f/func_08827E30.c) omits both arguments. The allocator rounds the capacity down to a multiple of 28. A free block header and an end marker each cost another 28 bytes.
+
+Call `0895B3CC(handle, 64, 16)` once per handle in address order. Release each returned pointer through the opposite handle with `0895B4B4(handle, pointer)`. Read slots `+1C`, `+20`, `+24`, `+14` and `+28` of table `08A47990` on both handles after every step. The two sets of readings agreed.
+
+| Step | Capacity | Used | Free | Largest free block | Empty |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initial | 1,008 | 0 | 952 | 952 | 1 |
+| First request | 1,008 | 112 | 840 | 840 | 0 |
+| Second request | 1,008 | 224 | 728 | 728 | 0 |
+| First release | 1,008 | 112 | 840 | 840 | 0 |
+| Second release | 1,008 | 0 | 952 | 952 | 1 |
+
+To separate total free space from the largest block, start again, make three requests through the first handle and release the middle one through the second. The two free blocks hold 700 bytes in total. The larger one holds 616.
+
+Run this Python 3 example from the repository root. It checks the tables and the six jumps against your European executable, then calculates the offsets and byte counts for the two requests above. The final line should read `48 912 224 728`.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+def call(address):
+    instruction = word(address)
+    assert instruction >> 26 == 3
+    return (instruction & 0x03FFFFFF) << 2
+
+def address_at(pc):
+    high, low = word(pc), word(pc + 4)
+    assert high >> 26 == 15 and low >> 26 == 9
+    assert (high >> 16 & 31) == (low >> 21 & 31)
+    return ((high & 65535) << 16) + (low & 32767) - (low & 32768)
+
+outer, proxy, heap = 0x08A47990, 0x08A44904, 0x08A44800
+assert address_at(0x0895B2E0) == outer
+assert address_at(0x08858B50) == address_at(0x08858BFC) == proxy
+assert call(0x08858AF4) == 0x08827E30 and address_at(0x08827E44) == heap
+assert call(0x08858B3C) == 0x0895B5B0 and call(0x08858B68) == 0x0895B390
+assert word(outer + 24) == word(proxy + 24) == 0x088270BC
+slots = (16, 20, 28, 32, 36, 40)
+targets = (0x088282DC, 0x088278C8, 0x08827814, 0x0882781C, 0x0882844C, 0x088271F0)
+for i, (slot, target) in enumerate(zip(slots, targets)):
+    pc = word(proxy + slot)
+    assert pc == 0x08858C50 + 20 * i and word(heap + slot) == target
+    for j, (dest, base, offset) in enumerate(((4, 4, 4), (25, 4, 0), (25, 25, slot))):
+        load = word(pc + 4 * j)
+        assert load >> 26 == 35 and (load >> 16 & 31) == dest
+        assert (load >> 21 & 31) == base and (load & 65535) == offset
+    assert word(pc + 12) == (25 << 21) | 8 and word(pc + 16) == 0
+    print(f"{word(outer + slot):08X} -> {pc:08X} -> {target:08X}")
+
+assert word(heap + 0x30) == 0x08827EB0 and call(0x08827FB0) == 0x0882723C
+assert word(heap + 0x34) == 0x088280A0 and call(0x088281B4) == 0x08827280
+header, size, alignment = 28, 64, 16
+capacity = 1024 // header * header
+end = capacity - header
+low = (header + alignment - 1) // alignment * alignment + alignment
+high = (end - size - alignment) // alignment * alignment + alignment
+low_end = (low + size + 3) & ~3
+high_start = (high - alignment - header) & ~3
+used = low_end + end - high_start
+free = high_start - low_end - header
+assert (low, high, used, free) == (48, 912, 224, 728)
+print(low, high, used, free)
 ```
 
 </details>
