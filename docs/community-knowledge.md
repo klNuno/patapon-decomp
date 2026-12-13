@@ -85,6 +85,8 @@ In our European clock test, the [beat pulse](discoveries.md#-the-beat-pulse-can-
 
 The PAC and Lua work listed under Script engine identifies two ways the game runs scripts. The [layout query test](discoveries.md#-a-layout-query-can-leave-two-old-values-in-place) comes from the European command table and the handler itself. We have no mission trace showing what a script does with the two values after a failed lookup. See [question 40](mysteries.md#patapon-1).
 
+The [missing ID test](discoveries.md#-a-missing-object-can-leave-a-mission-flag-set) comes from the European `gimmickGetStatus` handler and a synthetic object list. The sources listed here do not tell us whether a mission ever reads the previous answer. See [question 57](mysteries.md#patapon-1).
+
 In a separate test, [a repeated request delayed a pending event](discoveries.md#-a-second-request-can-delay-a-pending-event) by one update. The evidence comes from the European executable. We have yet to trace a request to a mission or identify which scripting system, if any, sends it.
 
 The [keyword replacement test](discoveries.md#-adding-the-same-keyword-twice-replaces-both-texts) uses four calls to `keywordstringAdd` in the European code. The sources here do not tell us how a reader uses the braces. See [question 50](mysteries.md#patapon-1).

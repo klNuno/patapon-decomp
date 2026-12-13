@@ -1,6 +1,8 @@
-#include "common.h"
+#include "file_request_08862AD4.h"
 
+#ifdef __MWERKS__
 #pragma divbyzerocheck on
+#endif
 
 extern "C" {
 struct V {
@@ -48,8 +50,7 @@ s32 func_08859C04(void);
 void func_0885A074(s32);
 void func_0885A0EC(char *arg0);
 void func_0885A0F8(S *arg0);
-extern s32 func_0886095C(void);
-void func_08862AD4(s32);
+u8 *func_0886095C(void);
 void func_088785B4(void *, u32);
 void func_0887C28C(s32);
 char *func_0887C590(char *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3);
@@ -69,7 +70,8 @@ s32 func_089B53A0(char *arg0);
 s32 func_089B53A8(char *arg0);
 s32 func_089B53B4(char *arg0);
 
-void func_089B4FEC(Q *arg0) {
+void func_089B4FEC(void *context) {
+    Q *arg0 = (Q *)context;
     s32 a, b, c, d, e;
     struct { u8 pad_00[8]; s32 unk_08; } f;
     U g, h, i;
@@ -87,7 +89,7 @@ void func_089B4FEC(Q *arg0) {
     l = t->unk_13CC + m;
     t->unk_13D8 = m;
 
-    func_08862AD4(func_0886095C());
+    func_08862AD4((Obj_088626A4 *)func_0886095C());
     func_0885A0F8((S *)q);
     func_0885A074(q);
     func_08858024(1);

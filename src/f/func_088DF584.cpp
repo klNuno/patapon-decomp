@@ -1,17 +1,13 @@
-typedef int s32;
+#include "common.h"
 
-extern "C" {
+struct Handler_088DF584 {
+    virtual s32 invoke(void *event);
+};
 
-typedef struct V08_0 { virtual s32 vfunc_08(); } V08_0;
-
-s32 func_088DF584(char ***arg0) {
-    char **temp_a0;
-
-    temp_a0 = *arg0;
-    if (temp_a0 == 0) {
+extern "C" s32 func_088DF584(Handler_088DF584 **slot, void *event) {
+    Handler_088DF584 *handler = *slot;
+    if (handler == NULL) {
         return 0;
     }
-    return ((V08_0 *) (temp_a0))->vfunc_08();
-}
-
+    return handler->invoke(event);
 }

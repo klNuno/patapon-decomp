@@ -1,5 +1,6 @@
-typedef int s32;
+#include "callback_088899BC.h"
 
-void func_0888996C(char *arg0) {
-    *(s32 *)(arg0 + 0x9F4) = (s32) (*(s32 *)(arg0 + 0x9F4) - 1);
+void func_0888996C(struct Receiver_088899BC *receiver, struct O_08889878 *object) {
+    (void)object;
+    receiver->pending--;
 }

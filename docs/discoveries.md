@@ -33,6 +33,7 @@ Rhythm
 
 Mission scripts
 - 🆕 [A layout query can leave two old values in place](#-a-layout-query-can-leave-two-old-values-in-place). The command clears both flags on a miss but leaves the last two outputs untouched.
+- 🆕 [A missing object can leave a mission flag set](#-a-missing-object-can-leave-a-mission-flag-set). An object with a zero count cleared the flag. A missing ID left it alone.
 - 🆕 [A second request can delay a pending event](#-a-second-request-can-delay-a-pending-event). In one mode, a repeat that passed the filter postponed the call by one update.
 - 🆕 [Adding the same keyword twice replaces both texts](#-adding-the-same-keyword-twice-replaces-both-texts). A script can also put braces around the first text and leave the second one alone.
 
@@ -653,6 +654,91 @@ int main() {
 }
 CPP
 "$tmp/check"
+```
+
+</details>
+
+### 🆕 A missing object can leave a mission flag set
+
+If a mission asks whether an object is active, a missing ID and a zero count give different answers. We started the flag at 1. Looking up an object with a count of zero cleared the flag. Asking about an ID missing from the list left it at 1. Starting with 99 left 99 in place too.
+
+📖 We tested the European `gimmickGetStatus` command with a synthetic list. "Active" means a positive count here. We have yet to see a mission read the old flag or identify what a player would see. See [question 57](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The European command table at `0x089FB2D0` points to [the handler](../src/f/func_088AA154.c). It reads the ID from argument 0 and gets the address of argument 1 for the answer. [The search](../src/f/func_0888A5A0.cpp) walks the list at `+0x618`. On a miss, the branch at `0x088AA1B4` falls through. The handler calls `0x08852F00` with zero at `0x088AA1C0` and exits without writing the answer. On a hit, the instruction at `0x088AA1D4` clears the answer just before [the status check](../src/f/func_0888997C.c) runs. The store at `0x088AA1F8` writes 1 for a positive signed count at `+0x9F4` and 0 otherwise. Both paths pass zero to `0x08852F00`.
+
+Where does the count change? In `0x0888926C`, the calls at `0x08889710` and `0x088897DC` install two callbacks on the same object at `+0x528` and `+0x548`. They share [a receiver](../include/callback_088899BC.h). The instructions at `0x08889838` to `0x08889840` increment its count. The two paths through [the dispatcher](../src/f/func_08889A80.cpp) and [the relay](../src/f/func_088899BC.cpp) differ.
+
+- `0x0892C960` uses [the first method](../src/f/func_08889878.cpp). It requested code `0x8D` twice in our test and left the count at 2.
+- `0x0892CA70` uses [the second method](../src/f/func_0888996C.c). Calling it three times took the count from 2 to 1, 0 and then -1. We forced the repetitions to test the boundary. We have no evidence of a negative count in play.
+
+We ran the instructions with one entry for ID 37, supplied the argument addresses in place of the script engine and substituted the copy, position and request routines in the callback test. With 99 in the answer slot before each query, ID 37 gave 1, 1, 0 and 0 for counts 2, 1, 0 and -1. ID 38 left 99 each time.
+
+Run this with Python 3 from the repository root and your European dump. It checks the table entries and follows the handler from the return of the search through the last store. It supplies the search result and runs the status check on the given signed counts. The small interpreter handles only the instructions and values used here. It skips the command completion routine and does not run the callback setup.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+base = 0x08803FAC
+
+def word(pc):
+    return unpack_from("<I", boot, pc - base)[0]
+
+assert word(0x089FB2D0) == 0x088AA154
+assert boot[0x089FB2D4 - base:].split(b"\0", 1)[0] == b"gimmickGetStatus"
+assert [word(p + 8) for p in (0x089FA248, 0x089FA254)] == [0x08889878, 0x0888996C]
+assert [word(p + 8) for p in (0x08A453F4, 0x08A453DC)] == [0x08889A80, 0x088899BC]
+assert word(0x0888997C) & 0xFFFF == 0x9F4
+
+def answer(found, count, previous):
+    # Start with v0 from the search, s0 pointing at the answer and sp at a fake stack.
+    reg = [0] * 32
+    reg[2], reg[16], reg[29] = 0x1000 if found else 0, 0x2000, 0x3000
+    mem = {0x19F4: count, 0x2000: previous, 0x300C: 0}
+    pc, following = 0x088AA1B4, 0x088AA1B8
+    for _ in range(40):
+        if pc in (0x088AA1FC, 0x088AA200):
+            return mem[0x2000]
+        w = word(pc)
+        op, fn = w >> 26, w & 63
+        rs, rt, rd = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
+        imm = unpack_from("<h", boot, pc - base)[0]
+        a, b = reg[rs], reg[rt]
+        here = pc
+        pc, following = following, following + 4
+        if op in (4, 20, 21):  # beq, beql, bnel
+            if (a == b) == (op != 21):
+                following = here + 4 + 4 * imm
+            elif op != 4:  # Skip the delay slot on an untaken likely branch.
+                pc, following = following, following + 4
+        elif op == 3:  # jal
+            dest = (w & 0x3FFFFFF) << 2
+            assert dest in (0x0888997C, 0x08852F00)
+            reg[31] = here + 8
+            if dest == 0x0888997C:
+                following = dest
+        elif op == 0 and fn == 8:
+            following = a
+        elif op == 0 and fn in (33, 37, 42):
+            reg[rd] = {33: a + b, 37: a | b, 42: int(a < b)}[fn]
+        elif op == 9:
+            reg[rt] = a + imm
+        elif op == 35:
+            reg[rt] = mem[a + imm]
+        elif op == 43:
+            mem[a + imm] = b
+        else:
+            raise ValueError(hex(here))
+        reg[0] = 0
+    raise RuntimeError("Unexpected control flow")
+
+for count in (2, 1, 0, -1):
+    print(count, answer(True, count, 99), answer(False, count, 99))
 ```
 
 </details>

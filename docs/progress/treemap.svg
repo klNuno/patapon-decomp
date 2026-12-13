@@ -6,9 +6,9 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 0645497 + edits · 9,755 game functions, 1,717,912 code bytes</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · c103000 + edits · 9,755 game functions, 1,717,912 code bytes</text>
 <text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.1% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,820 of 9,755 functions are C</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,823 of 9,755 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
 <text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.9%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
@@ -4471,7 +4471,7 @@
 <rect x="724.7" y="252.7" width="2.1" height="2.2" class="c"></rect>
 <rect x="726.8" y="252.7" width="2.1" height="2.2" class="c"></rect>
 <rect x="712.8" y="254.9" width="2.3" height="2.0" class="c"></rect>
-<rect x="715.1" y="254.9" width="2.3" height="2.0" class="asm"></rect>
+<rect x="715.1" y="254.9" width="2.3" height="2.0" class="c"></rect>
 <rect x="717.4" y="254.9" width="2.3" height="2.0" class="c"></rect>
 <rect x="719.7" y="254.9" width="2.3" height="2.0" class="c"></rect>
 <rect x="722.0" y="254.9" width="2.3" height="2.0" class="c"></rect>
@@ -5216,7 +5216,7 @@
 <rect x="713.5" y="551.7" width="1.9" height="2.5" class="c"></rect>
 <rect x="713.5" y="554.2" width="1.9" height="2.5" class="c"></rect>
 <rect x="713.5" y="556.7" width="1.9" height="2.5" class="c"></rect>
-<rect x="713.5" y="559.2" width="1.9" height="2.5" class="asm"></rect>
+<rect x="713.5" y="559.2" width="1.9" height="2.5" class="c"></rect>
 <rect x="713.5" y="561.7" width="1.9" height="1.7" class="c"></rect>
 <rect x="713.5" y="563.4" width="1.9" height="1.7" class="c"></rect>
 <rect x="715.4" y="551.7" width="1.9" height="1.7" class="c"></rect>
@@ -6314,7 +6314,7 @@
 <rect x="1022.0" y="275.5" width="2.4" height="2.6" class="c"></rect>
 <rect x="1003.0" y="278.1" width="2.4" height="2.6" class="c"></rect>
 <rect x="1003.0" y="280.7" width="2.4" height="2.6" class="asm"></rect>
-<rect x="1003.0" y="283.3" width="2.4" height="2.0" class="asm"></rect>
+<rect x="1003.0" y="283.3" width="2.4" height="2.0" class="c"></rect>
 <rect x="1003.0" y="285.3" width="2.4" height="2.0" class="c"></rect>
 <rect x="1003.0" y="287.2" width="2.4" height="2.0" class="c"></rect>
 <rect x="1003.0" y="289.2" width="2.4" height="2.0" class="c"></rect>
@@ -9852,8 +9852,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="769.84" height="30" fill="#3fa35a"/>
-<rect x="797.84" y="746" width="254.69" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="769.86" height="30" fill="#3fa35a"/>
+<rect x="797.86" y="746" width="254.67" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>

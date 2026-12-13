@@ -1,14 +1,13 @@
-extern "C" {
+#include "callback_088899BC.h"
 
-typedef struct V08_0 { virtual void vfunc_08(); } V08_0;
+struct Handler_08889A80 {
+    virtual void invoke(O_08889878 *object);
+};
 
-void func_08889A80(char ***arg0) {
-    char **temp_a0;
-
-    temp_a0 = *arg0;
-    if (temp_a0 != 0) {
-        ((V08_0 *) (temp_a0))->vfunc_08();
+extern "C" void func_08889A80(Handler_08889A80 **slot, O_08889878 *object) {
+    Handler_08889A80 *handler = *slot;
+    if (handler == NULL) {
+        return;
     }
-}
-
+    handler->invoke(object);
 }
