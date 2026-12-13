@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 52 open questions, 38 concern Patapon 1 (1 to 9 and 24 to 52), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 52 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 53 open questions, 39 concern Patapon 1 (1 to 9 and 24 to 53), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 53 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -42,6 +42,7 @@ Of the 52 open questions, 38 concern Patapon 1 (1 to 9 and 24 to 52), 6 concern 
 - [ ] 50. Where does the game display [the two texts for a keyword](discoveries.md#-adding-the-same-keyword-twice-replaces-both-texts)? Trace reads of the two fields after a script repeats an ID. Are the braces visible or does the game interpret them?
 - [ ] 51. Can you hear the [previous sound set in PlaySe Test](discoveries.md#-playse-test-can-request-a-sound-from-the-previous-sound-set)? If the scene opens, find a sound that differs between two adjacent sound sets. Compare both preview commands during a set change and one update later. Check the calls at `0x08921C44` and `0x08921CB8` against the audio output.
 - [ ] 52. Can a player see [two effects change order](discoveries.md#-a-memory-address-can-reverse-two-draw-calls) when a scene reloads? Track the pointers at `0x088C086C` and the draw calls at `0x088C1328`. Compare two runs with the same effects and check whether their overlap changes.
+- [ ] 53. What does the [save prompt](discoveries.md#-two-different-save-checks-lead-to-the-same-prompt) say on a European PSP? Compare the requests from states 16 and 17 at `0x089D0364` and check whether both display the same choices. Does the game read the file again after the first choice?
 
 ## Patapon 2
 

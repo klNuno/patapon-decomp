@@ -6,13 +6,13 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 6e99009 + edits · 9,755 game functions, 1,717,912 code bytes</text>
-<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">74.9% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,796 of 9,755 functions are C</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · c66a674 + edits · 9,755 game functions, 1,717,912 code bytes</text>
+<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.0% in C · 0.0% read</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,799 of 9,755 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
-<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 25.1%</text>
+<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 25.0%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
-<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 74.9%</text>
+<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 75.0%</text>
 <rect x="429.59999999999997" y="92" width="12" height="12" rx="2" fill="#8fe0a0"/>
 <text x="448.59999999999997" y="103" font-size="14" fill="#f0efec">Read: every name ours 0.0%</text>
 <rect x="28.0" y="124.0" width="31.1" height="56.3" class="asm"><title>func_0899B900 4464 B, Assembly</title></rect>
@@ -314,7 +314,7 @@
 <rect x="94.9" y="272.1" width="17.2" height="17.3" class="asm"><title>func_089C5B7C 760 B, Assembly</title></rect>
 <rect x="112.1" y="272.1" width="16.5" height="17.3" class="c"><title>func_089C2528 728 B, C, names left to find</title></rect>
 <rect x="128.6" y="272.1" width="16.2" height="17.3" class="c"><title>func_089C84C8 716 B, C, names left to find</title></rect>
-<rect x="144.8" y="272.1" width="15.0" height="17.3" class="asm"><title>func_089CFBFC 664 B, Assembly</title></rect>
+<rect x="144.8" y="272.1" width="15.0" height="17.3" class="c"><title>func_089CFBFC 664 B, C, names left to find</title></rect>
 <rect x="159.9" y="272.1" width="14.9" height="17.3" class="c"><title>func_089C2EA0 660 B, C, names left to find</title></rect>
 <rect x="174.8" y="272.1" width="14.9" height="17.3" class="c"><title>func_089CCBA4 656 B, C, names left to find</title></rect>
 <rect x="189.6" y="272.1" width="14.8" height="17.3" class="c"><title>func_089C4E54 652 B, C, names left to find</title></rect>
@@ -936,7 +936,7 @@
 <rect x="51.7" y="620.8" width="17.2" height="15.5" class="c"><title>func_089530CC 684 B, C, names left to find</title></rect>
 <rect x="51.7" y="636.4" width="17.2" height="15.4" class="asm"><title>func_08956B4C 676 B, Assembly</title></rect>
 <rect x="51.7" y="651.7" width="17.2" height="15.1" class="c"><title>func_089536C4 664 B, C, names left to find</title></rect>
-<rect x="51.7" y="666.8" width="17.2" height="15.1" class="asm"><title>func_0895587C 664 B, Assembly</title></rect>
+<rect x="51.7" y="666.8" width="17.2" height="15.1" class="c"><title>func_0895587C 664 B, C, names left to find</title></rect>
 <rect x="51.7" y="681.9" width="17.2" height="15.1" class="c"><title>func_08955FD8 664 B, C, names left to find</title></rect>
 <rect x="51.7" y="697.0" width="17.2" height="15.0" class="asm"><title>func_08954D70 660 B, Assembly</title></rect>
 <rect x="69.0" y="565.6" width="16.5" height="15.5" class="c"><title>func_089500DC 652 B, C, names left to find</title></rect>
@@ -7640,7 +7640,7 @@
 <rect x="754.9" y="693.4" width="18.3" height="18.6" class="asm"><title>func_0896B1F0 872 B, Assembly</title></rect>
 <rect x="773.2" y="573.8" width="16.4" height="19.7" class="asm"><title>func_0896AD4C 824 B, Assembly</title></rect>
 <rect x="773.2" y="593.5" width="16.4" height="19.7" class="asm"><title>func_0896C0BC 824 B, Assembly</title></rect>
-<rect x="773.2" y="613.2" width="16.4" height="19.2" class="asm"><title>func_0896E71C 804 B, Assembly</title></rect>
+<rect x="773.2" y="613.2" width="16.4" height="19.2" class="c"><title>func_0896E71C 804 B, C, names left to find</title></rect>
 <rect x="773.2" y="632.4" width="16.4" height="14.6" class="c"><title>func_0896232C 612 B, C, names left to find</title></rect>
 <rect x="773.2" y="647.1" width="16.4" height="14.0" class="c"><title>func_0896EF84 584 B, C, names left to find</title></rect>
 <rect x="773.2" y="661.1" width="16.4" height="13.2" class="asm"><title>func_0896AA80 552 B, Assembly</title></rect>
@@ -9852,8 +9852,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="766.93" height="30" fill="#3fa35a"/>
-<rect x="794.93" y="746" width="257.60" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="768.20" height="30" fill="#3fa35a"/>
+<rect x="796.20" y="746" width="256.33" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>

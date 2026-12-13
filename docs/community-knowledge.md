@@ -107,6 +107,10 @@ The [eight strips of a screen copy](discoveries.md#-a-transition-keeps-drawing-w
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.
 
+### Saving
+
+The reports above do not distinguish a change in the starting timestamp from a change in the save count. Both led to [the same message ID](discoveries.md#-two-different-save-checks-lead-to-the-same-prompt) when we traced the European game with synthetic save headers. [Question 53](mysteries.md#patapon-1) asks what the player sees.
+
 ### Play time
 
 The Patapon 1 reports collected above do not give a maximum play time. Our [check of the European save description](discoveries.md#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds) comes from the executable. A player report with the saved tick count before and after a reload would help settle [question 25](mysteries.md#patapon-1).

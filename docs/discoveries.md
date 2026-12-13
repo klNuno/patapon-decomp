@@ -65,6 +65,9 @@ Colony roster
 - 🆕 [Clearing the colony roster leaves three Patapons](#-clearing-the-colony-roster-leaves-three-patapons). The first three slots get the same type and equipment.
 - 🆕 [Clearing the roster keeps the higher equipment counts](#-clearing-the-roster-keeps-the-higher-equipment-counts). In a simulation, the fourth member disappeared but both starting item counts stayed at four.
 
+Saving
+- 🆕 [Two different save checks lead to the same prompt](#-two-different-save-checks-lead-to-the-same-prompt). A different starting timestamp or a different save count can trigger the same question.
+
 Play time
 - 🆕 [The save description tops out at 9,999 hours, 59 minutes and 59 seconds](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). The script command and the save description both use this limit.
 - 🆕 [The credits count toward play time](#-the-credits-count-toward-play-time). The clock advances for three more updates after the movie player reports status 3.
@@ -1957,6 +1960,87 @@ print([list(slots.values()).count(i) for i in range(3)])
 We also traced 648 lists. Use the records above with one member per group and masks `1/0/0`, `0/1/0`, `1/1/0` or `3/0/0`. Set all skip bytes to zero or all to one. Give item 0 one to three copies and the other 255 items zero. Pass a zeroed list object in `a0` with the formation at `+0x1060`, group at `+0x106C`, slot at `+0x1070`, member zero at `+0x1074` and an output pointer at `+0x147C`. Simulate the table calls at `0x0887744C`, `0x0885AB08` and `0x0885AB7C` with a handle, count one and a row named `x` with -1 at `+0x38`. Supply a dummy group record at `0x0899A8E0`. Try all three groups, requested slots and row slots. With one copy on one member and matching slots, the count at `+0x1480` was one for that member and zero for the other two.
 
 [Question 37](mysteries.md#patapon-1) asks whether another path can assign the same item twice. The [community sources](community-knowledge.md#colony-roster) do not describe the per-member limit.
+
+</details>
+
+## Saving
+
+### 🆕 Two different save checks lead to the same prompt
+
+Patapon can ask the same question about two different saves. One has a different starting timestamp. The other has the same timestamp but a different save count. Even a count that is **higher** than the one in memory can trigger the prompt.
+
+Choosing the first option sends the game back to read the file again. In our test, the game moved on if it saw the same header twice. When the second timestamp differed from both the first one and the one in memory, the game requested the same prompt again.
+
+📖 We traced the European game with synthetic save headers through the dialogue request and the second check. We simulated the file reads and the choice. We have not seen the wording on a PSP or verified that a write succeeds. See [question 53](mysteries.md#patapon-1).
+
+<details>
+<summary>Technical details</summary>
+
+[The save builder](../src/f/func_089CFAB0.c) calls `sceRtcGetCurrentClockLocalTime` at `0x089CFB4C` when the count in memory is zero. On success it writes the 16-byte local date and time at the start of the buffer and sets the count at `+0x10` to 1. For a nonzero count it copies the original timestamp and adds one to the count at `0x089CFB48`. This explains why two saves from the same run can have identical timestamps.
+
+[The controller](../src/f/func_089CE5A0.cpp) calls [the read handler](../src/f/func_089CF854.c) with argument 0 in state 14 at `0x089CEB14` and 1 in state 15 at `0x089CEB88`. After a successful read the handler calls [the comparison](../src/f/func_089CFBFC.c) at `0x089CF8F0`.
+
+- On the first check the comparison keeps the count from memory at controller offset `+0x11588` and the file timestamp at `+0x1158C`. It compares all 16 timestamp bytes at `0x089CFE0C`. A mismatch returns 3. With matching timestamps, a nonzero count in memory that differs from the file count sets the byte at `+0x1159C` and returns 2. Otherwise it returns 1.
+- Results 2 and 3 select states 16 and 17 at `0x089CF918` and `0x089CF930`. Both [dialogue paths](../src/f/func_089CFED4.c) request message `0x4000B` with options `0x20000` and `0x20001` at `0x089D0364`. Choice index 0 leads to state 15 and index 1 to state 18.
+- On the second check the game first compares the file timestamp with the one in memory at `0x089CFC94`. If they differ, it compares the new file timestamp with the previous file timestamp and uses the previous **memory** count instead of the file count. If the timestamps agree with memory, the byte at `+0x1159C` lets one count mismatch pass and then clears. A result of 1 moves the controller to state 19, where it can start [the save operation](../src/f/func_089CF654.c).
+
+We kept the count in memory at 4 and its timestamp at 0 microseconds within the same second. Only the microsecond field varies in the two file timestamps below. A dash means the first check passed without a prompt.
+
+| First µs | First count | Next µs | Next count | Result | State | Next result | Next state |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 4 | 0 | 4 | 1 | 19 | - | - |
+| 0 | 3 | 0 | 3 | 2 | 16 | 1 | 19 |
+| 0 | 5 | 0 | 5 | 2 | 16 | 1 | 19 |
+| 1 | 4 | 1 | 4 | 3 | 17 | 1 | 19 |
+| 1 | 3 | 1 | 3 | 3 | 17 | 1 | 19 |
+| 1 | 3 | 2 | 3 | 3 | 17 | 3 | 17 |
+| 1 | 3 | 0 | 3 | 3 | 17 | 2 | 16 |
+
+Run this Python 3 model from the repository root with your own European executable. It checks the calls and verifies that both paths request the same message, then computes the rows for choice 0 with memory held constant.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+for site, target in [(0x089CFB4C, 0x089D7DB8), (0x089CF8F0, 0x089CFBFC),
+                     (0x089CFC94, 0x0881F08C), (0x089CFE0C, 0x0881F08C),
+                     (0x089D0364, 0x089D0E50)]:
+    assert word(site) == 0x0C000000 | (target >> 2)
+for state in (16, 17):
+    path = word(0x089F4744 + 4 * state)
+    assert word(path) == 0x3C030004 and word(path + 4) == 0x3474000B
+    assert word(path + 12) & 0xFFFF == 2
+
+def check(stamp, count):
+    if stamp != 0:
+        return 3
+    return 2 if count != 4 else 1
+
+states = {1: 19, 2: 16, 3: 17}
+cases = [(0, 4, 0, 4), (0, 3, 0, 3), (0, 5, 0, 5), (1, 4, 1, 4),
+         (1, 3, 1, 3), (1, 3, 2, 3), (1, 3, 0, 3)]
+for first, count, second, new_count in cases:
+    result = check(first, count)
+    again = None
+    if result != 1:
+        if second != 0:
+            again = 1 if second == first else 3
+        else:
+            again = 1 if result == 2 else check(second, new_count)
+    print(f"| {first} | {count} | {second} | {new_count} | {result} | "
+          f"{states[result]} | {again or '-'} | {states.get(again, '-')} |")
+```
+
+To repeat the instruction trace, start with a zeroed controller at `0x10000`. Set byte `+0x11548` to 1, state `+0x11560` to 14 and previous state `+0x11564` to 13. Use a manager at `+4` with allocation and release callbacks at virtual offsets 8 and 16. Follow the pointer at `0x08AD1E28`, then the pointers at `+0x42820` and `+0x1490`, to the header in memory. Give both headers the same six 16-bit date and time fields, followed by the 32-bit microseconds and count.
+
+Call `0x089CE5A0` with zero elapsed time per update. Return zero from `0x089B57E4`. Supply the next synthetic header in the 32 KiB buffer at `0x089140B4`. Return zero from `0x089140C0`, `0x08914A74` and `0x08914A7C`. Record the result at `0x089CF8F8`. Return each message ID unchanged from `0x089A8B74`, record the arguments to `0x089D0E50` and skip the display calls at `0x089D1904`. Signal completion with 1 from `0x089D1AD8` on the prompt update and return the choice index from `0x089D1AEC`. Stop at state 19 or 18, or after the second comparison. All seven rows agreed with the instruction trace.
 
 </details>
 
