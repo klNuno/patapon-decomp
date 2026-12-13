@@ -31,8 +31,8 @@ extern u8 D_08A44C14[];
 extern u8 D_08A44C60[];
 extern u8 D_08A44CAC[];
 
-void func_0880416C(void *);
-void func_0891046C(S08910368 *);
+void func_0880416C(void *) throw();
+void func_0891046C(void *);
 
 S08910368 *func_08910368(S08910368 *arg0, s16 arg1) {
     E08910368 *p;

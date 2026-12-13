@@ -1,6 +1,6 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 extern "C" {
-extern s32 func_0886F32C(s32);
 class S {
     u8 pad_00[0x50];
 public:
@@ -22,7 +22,7 @@ public:
     virtual void unk_44();
 };
 void func_088CE80C(S *arg0) {
-    func_0886F32C((s32)arg0);
+    func_0886F32C(arg0);
     arg0->unk_44();
 }
 }

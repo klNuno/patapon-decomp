@@ -1,3 +1,4 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 
 typedef struct {
@@ -19,7 +20,6 @@ extern u8 D_08A45FA8[];
 extern u8 D_08A44F88[];
 extern u8 D_08A44F44[];
 
-void func_0886F32C(void);
 void func_088C5AD0(T088C59BC *);
 void func_0886EC30(void *, s32);
 void func_0885C534(void *, s32);
@@ -29,7 +29,7 @@ void func_0880416C(void *);
 T088C59BC *func_088C59BC(T088C59BC *arg0, s16 arg1) {
     if (arg0 != NULL) {
         arg0->unk_50 = D_08A45FA8;
-        func_0886F32C();
+        func_0886F32C(arg0);
         func_088C5AD0(arg0);
         if (arg0 != NULL) {
             arg0->unk_50 = D_08A44F88;

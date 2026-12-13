@@ -38,6 +38,7 @@ Mission scripts
 - 🆕 [Adding the same keyword twice replaces both texts](#-adding-the-same-keyword-twice-replaces-both-texts). A script can also put braces around the first text and leave the second one alone.
 
 Positioning
+- 🆕 [A position flag can turn on 10 units early](#-a-position-flag-can-turn-on-10-units-early). A second threshold of one eighth of a unit controls the final move to the target.
 - 🆕 [Eight calls share one scale](#-eight-calls-share-one-scale). The same ratio can give a scale of 25 % or 75 % depending on the state.
 - 🆕 [One text layout shifts the center two units left](#-one-text-layout-shifts-the-center-two-units-left). Modes 6 and 7 use the measured width without the extra 16 units from mode 2.
 - 🆕 [An animation can advance when the game skips its draw call](#-an-animation-can-advance-when-the-game-skips-its-draw-call). The counter reached 3.5 with or without a draw call.
@@ -875,6 +876,67 @@ To check the model against the instructions, start at `0x088F09CC` with a zeroed
 </details>
 
 ## Positioning
+
+### 🆕 A position flag can turn on 10 units early
+
+In a test with a target 20 units away, one update covered half the distance and set the flag to 1. Moving the target just a quarter of a unit farther away left the flag at 0. The game has a second, much smaller threshold for moving all the way to the target. [What does the player see between the two thresholds?](mysteries.md#patapon-1)
+
+<details><summary>Follow the position update and read the flag through a separate function</summary>
+
+Start with a zeroed test object. Call [088DDF80](../src/f/func_088DDF80.c) to update it and [088DDF90](../src/f/func_088DDF90.c) to read the byte. Both pass the address at offset `+0x506F0` to [two adjacent functions](how-it-works.md#three-table-jumps-and-a-byte-read). Let C be the address of the child 16 bytes farther on. The byte is at C + `0xF0`.
+
+[088C5DE8](../src/f/func_088C5DE8.c) passes that child to [088DF998](../src/f/func_088DF998.c). Reproduce the layout by setting C + `0x100` to `08A4643C`, C + `0x60` to 1 and C + `0x68` to the address T = C + `0x19A0`. Use the table `08A4669C` at T + `0x54` from [088F43D8](../src/f/func_088F43D8.c). Set the word at T + `0x8C` to 1 for this test. [088F4534](../src/f/func_088F4534.cpp) then calls [088F4590](../src/f/func_088F4590.c), which copies three floats from T + `0x70` to T + `0x30`. Use (target x, 0, 0) as input. Set the byte at T + `0x50` to 1 and the float at C + `0x50` to 0.5. The constructor uses 0.1 and initializes the mode word to zero. The test deliberately changes both.
+
+[088DFB60](../src/f/func_088DFB60.c) calls `08864C64` with C. It updates three coordinates starting at C + `0x30` by a fraction of the difference from the target. `08854D10` subtracts the target vector and `088551EC` takes the length of the first three components. The remaining distance determines both decisions. At 10 or less the flag becomes 1. At 0.125 or less the code also copies the target matrix. The byte at C + `0x54`, zero here, can force the fraction to 1 for one update.
+
+| Target x from a fresh start at zero | Gap after the half step | Flag | Final x |
+| ---: | ---: | ---: | ---: |
+| 20.25 | 10.125 | 0 | 10.125 |
+| 20 | 10 | 1 | 10 |
+| 0.5 | 0.25 | 1 | 0.25 |
+| 0.25 | 0.125 | 1 | 0.25 |
+
+There is a shortcut. [088DDFA0](../src/f/func_088DDFA0.cpp) reaches `088C649C` at `088DE0E0` when changing to state 4. Requesting 4 again skips the call. With the same layout, that transition clears T + `0x50` before the call and sets it back to 1 afterward. With this byte clear, `08864C64` copies the target immediately and sets the flag. In a separate test starting at x = -12, the transition zeroed the target inputs and x reached zero in one update. In both paths, `088DFB60` also copies the resulting coordinates to C + `0x1AC0` if the byte at C + `0x1AB2` is zero.
+
+The tests ran the instructions on synthetic objects. They intercepted unrelated calls, including `088F333C` and the calls after the coordinate copy in `088DFB60`. The two nonzero tests in [088FDFA8](../src/f/func_088FDFA8.cpp) show that the flag has readers. Its effect on screen remains open.
+
+Run this Python 3 check at the repository root to read the decision points and reproduce the four arithmetic examples.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(pc):
+    return unpack_from("<I", boot, pc - 0x08804000 + 0x54)[0]
+
+def threshold(pc):
+    assert word(pc) >> 16 == 0x3C03
+    assert word(pc + 4) == 0x44830800 and word(pc + 8) == 0x4601003E
+    return unpack_from("<f", ((word(pc) & 0xFFFF) << 16).to_bytes(4, "little"))[0]
+
+assert word(0x08A4669C + 16) == 0x088F4534
+assert word(0x088F456C) == 0x0C000000 | (0x088F4590 >> 2)
+assert word(0x088DFB74) == 0x0C000000 | (0x08864C64 >> 2)
+assert word(0x08864CC4) == 0x92220050 and word(0x08864D04) == 0xA20300F0
+assert word(0x08864DF8) == 0x0C000000 | (0x08854D10 >> 2)
+assert word(0x08864E00) == 0x0C000000 | (0x088551EC >> 2)
+assert word(0x08864E1C) == 0xA20000F0 and word(0x08864E24) == 0xA20300F0
+assert word(0x08864E44) == 0x0C000000 | (0x08864E80 >> 2)
+assert word(0x088DDFB8) == 0x10700055  # unchanged state skips the switch
+assert word(0x089E14D8 + 5 * 4) == 0x088DE06C  # index is state + 1
+assert word(0x088DE094) == 0xA0400050 and word(0x088DE104) == 0xA0430050
+near, copy = threshold(0x08864E08), threshold(0x08864E28)
+assert (near, copy) == (10, 0.125)
+for x, flag, final in [(20.25, 0, 10.125), (20, 1, 10), (0.5, 1, 0.25), (0.25, 1, 0.25)]:
+    step = x * 0.5
+    gap = abs(step - x)
+    assert (gap <= near) == flag
+    assert (x if gap <= copy else step) == final
+```
+
+</details>
 
 ### 🆕 Eight calls share one scale
 

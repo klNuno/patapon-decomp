@@ -1,3 +1,4 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 
 extern "C" {
@@ -16,12 +17,11 @@ public:
 s32 func_088586E8(void);
 s32 func_089B53CC(s32);
 void func_0887B9C0(s32, f32);
-extern s32 func_0886F32C(s32);
 
 void func_089B5C04(void *arg0) {
     ((T *)&((u8 *)arg0)[0x129B4])->unk_24();
     ((T *)&((u8 *)arg0)[0x11F80])->unk_14();
     func_0887B9C0(func_089B53CC(func_088586E8()), 1.0f);
-    func_0886F32C((s32)arg0);
+    func_0886F32C(arg0);
 }
 }

@@ -1,8 +1,8 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 
 extern "C" {
 
-extern s32 func_0886F32C(s32);
 extern void *D_08AD1E28[];
 void func_0886891C(void *, s32);
 
@@ -29,7 +29,7 @@ public:
 void func_089189EC(T *arg0) {
     void *temp;
 
-    func_0886F32C((s32)arg0);
+    func_0886F32C(arg0);
     temp = D_08AD1E28[0];
     func_0886891C(temp != NULL ? temp : NULL, 3);
     arg0->unk_3C(1);

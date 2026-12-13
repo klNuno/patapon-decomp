@@ -1,3 +1,4 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 
 extern "C" {
@@ -18,7 +19,6 @@ public:
 
 extern void *D_08AD1E28[];
 
-void func_0886F32C(T_0886B91C *);
 void func_0886891C(void *, s32);
 
 void func_0886B91C(T_0886B91C *arg0) {

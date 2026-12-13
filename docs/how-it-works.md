@@ -284,6 +284,72 @@ To check the match, run `python3 tools/fmatch.py diff func_0890FED4 src/f/func_0
 
 </details>
 
+### Three table jumps and a byte read
+
+Three functions end with an indirect jump. A fourth, [088C64B8](../src/f/func_088C64B8.c), returns an unsigned byte in the delay slot of `jr ra`. The two adjacent entries at `088C649C` and `088C64B8` occupy 28 and 8 bytes. Separating them took the count from 8,878 of 9,785 to 8,878 of 9,786. Matching all four functions added 68 bytes and brought the count to 8,882. The fourteen edits to callers contributed no bytes.
+
+<details><summary>Identify the two entry points, follow the three tables and check the matches</summary>
+
+* [088DDF80](../src/f/func_088DDF80.c) and [088DDF90](../src/f/func_088DDF90.c) add `0x506F0` to the same incoming address. Their jumps go to different instructions. [088C649C](../src/f/func_088C649C.cpp) takes the child at `+0x10`, reads its table at child offset `+0x100` and passes zero to slot `+0x10`. The other entry reads **parent** offset `+0x100`, or child offset `+0xF0`. The byte and the table pointer sit 16 bytes apart. [Entering state 4](discoveries.md#-a-position-flag-can-turn-on-10-units-early) also reaches the first entry.
+* [0886F32C](../src/f/func_0886F32C.cpp) keeps the receiver in `a0` and uses its table at `+0x50`. All 17 aligned pointers to this function in the European executable sit at offset `+0x20` in tables with [0886F3B8](../src/f/func_0886F3B8.cpp) at `+0x34`. That method follows the link at receiver offset `+0x0C` if present and calls slot `+0x20` on the linked object. If the original receiver's word at `+0x18` is zero it reads the link again after the call. A cleared link skips `0886E420`. A replacement link becomes the first argument, with the original receiver's word at `+0x20` as the second.
+* [0891046C](../src/f/func_0891046C.cpp) uses slot `+0x0C` of the table at offset zero. In [08910368](../src/f/func_08910368.cpp), start with table `08A44CAC` and two entries at `+0xD88`, with count 2 at `+0xD8C`. `08869EB0` passes the two words at entry offset `+0x58` to `088CAD64` in order, clears each and zeros the count. The array pointer remains. Slot `+0x0C` of the next table, `08A44C60`, reaches the same method with count zero. Each entry takes `0x60` bytes.
+
+Use the PSP compiler's layout. It puts the table pointer after the data in the two padded classes. A host compiler can put it first even when the class sizes agree. Each jump needs an initialized receiver and valid table. The shared [declaration](../include/callback_0886F32C.h) describes the register passed by the callers. In particular, [089CBF3C](../src/f/func_089CBF3C.cpp) keeps its incoming `a0` for the call. No caller examined here needs a return value from the three dispatchers. This leaves their original source types open.
+
+Run this Python 3 check from the repository root. It prints `4 68`.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+rows = Path("config/UCES-00995/functions.tsv").read_text().splitlines()
+sizes = {int(a, 16): int(n, 16) for a, n, _ in
+         (line.split() for line in rows if line.startswith("0x"))}
+
+def word(pc):
+    return unpack_from("<I", boot, pc - 0x08804000 + 0x54)[0]
+
+for pc, target in [(0x088DDF88, 0x088C649C), (0x088DDF98, 0x088C64B8)]:
+    assert word(pc) == 0x08000000 | (target >> 2)
+    assert word(pc + 4) == 0x00812021  # add the same offset in the delay slot
+assert word(0x088DE0E0) == 0x0C000000 | (0x088C649C >> 2)
+assert word(0x088C649C) == 0x00801021
+assert word(0x088C64A4) == 0x24440010 and word(0x088C64A8) == 0x00002821
+assert word(0x088C64B8) == 0x03E00008 and word(0x088C64BC) == 0x90820100
+for pc, load, jump, first, slot in [
+    (0x0886F32C, 0x0886F32C, 0x0886F334, 0x8C990050, 0x34),
+    (0x0891046C, 0x0891046C, 0x08910474, 0x8C990000, 0x0C),
+    (0x088C649C, 0x088C64A0, 0x088C64B0, 0x8C590110, 0x10),
+]:
+    assert word(load) == first and word(jump - 4) == 0x8F390000 | slot
+    assert word(jump) == 0x03200008 and word(jump + 4) == 0
+    assert pc + sizes[pc] == jump + 8
+pointers = [i for i in range(0, len(boot) - 3, 4)
+            if unpack_from("<I", boot, i)[0] == 0x0886F32C]
+assert len(pointers) == 17
+assert all(unpack_from("<I", boot, i + 0x34 - 0x20)[0] == 0x0886F3B8 for i in pointers)
+assert word(0x08A48E00 + 0x20) == 0x089CBF3C
+assert word(0x08A4643C + 0x10) == 0x088DFB60
+assert word(0x08A44CAC + 12) == word(0x08A44C60 + 12) == 0x08869EB0
+lengths = [sizes[a] for a in (0x0886F32C, 0x0891046C, 0x088C649C, 0x088C64B8)]
+assert lengths == [16, 16, 28, 8]
+print(len(lengths), sum(lengths))
+```
+
+With the toolchain installed, check the four objects and then the linked executable.
+
+```sh
+for path in src/f/func_0886F32C.cpp src/f/func_0891046C.cpp src/f/func_088C649C.cpp src/f/func_088C64B8.c
+do
+    name=${path##*/}
+    .venv/bin/python -I tools/fmatch.py diff "${name%.*}" "$path" || exit 1
+done
+make -j2 check && cmp orig/UCES-00995/BOOT.BIN build/UCES-00995/BOOT.BIN
+```
+
+</details>
+
 ## Matching a function
 
 ```sh

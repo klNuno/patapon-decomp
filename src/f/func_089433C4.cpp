@@ -1,3 +1,4 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 
 extern "C" {
@@ -48,10 +49,9 @@ public:
     virtual void unk_60();
 };
 
-extern s32 func_0886F32C(s32);
 
 void func_089433C4(T *arg0) {
-    func_0886F32C((s32)arg0);
+    func_0886F32C(arg0);
     arg0->unk_60();
     ((U *)((u8 *)arg0 + 0x16E0))->unk_40();
 }

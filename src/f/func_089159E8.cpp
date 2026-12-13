@@ -1,3 +1,4 @@
+#include "callback_0886F32C.h"
 #include "common.h"
 
 extern "C" {
@@ -95,14 +96,13 @@ extern u8 D_08A44C14[];
 extern u8 D_08A44F44[];
 extern u8 D_08A450E8[];
 extern T_089159E8 *D_08AD8844[];
-void func_0886F32C(void);
 void func_089169B8(T_089159E8 *);
 void func_08865F78(void *, s32);
 void func_0885DE4C(void *);
 void func_0897A728(void *, s32);
 void func_0885C534(void *, s32);
 void func_0886F084(T_089159E8 *, s32);
-void func_0880416C(void *);
+void func_0880416C(void *) throw();
 
 inline void dtor1_089159E8(S_089159E8 *arg0) {
     E_089159E8 *p;
@@ -147,7 +147,7 @@ T_089159E8 *func_089159E8(T_089159E8 *arg0, s16 arg1) {
     if (arg0 != NULL) {
         arg0->unk_50 = D_08A46A6C;
         D_08AD8844[0] = NULL;
-        func_0886F32C();
+        func_0886F32C(arg0);
         func_089169B8(arg0);
         func_08865F78(arg0->unk_2570, -1);
         func_08865F78(arg0->unk_24E0, -1);
