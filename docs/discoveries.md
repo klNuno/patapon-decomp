@@ -25,6 +25,7 @@ Developer leftovers
 - 🆕 [Labo Font Test checks one byte and skips two](#-labo-font-test-checks-one-byte-and-skips-two). A file starting with FE or FF takes a shortcut past the text converter.
 - 🆕 [Browser Test asks the PSP for 8 MiB](#-browser-test-asks-the-psp-for-8-mib). The test supplies its own starting address.
 - 🆕 [Window Test checks alignment when stepping back through colors](#-window-test-checks-alignment-when-stepping-back-through-colors). With left alignment, stepping back on the last row always selects the fifth color.
+- 🆕 [PlaySe Test can request a sound from the previous sound set](#-playse-test-can-request-a-sound-from-the-previous-sound-set). The other preview command uses the new set.
 
 Rhythm
 - 🆕 [The clock counts at most one half beat per update](#-the-clock-counts-at-most-one-half-beat-per-update). When a whole beat arrives at once, the second half waits for the next update.
@@ -323,6 +324,109 @@ for prefix in ("41 41", "FE FF", "FF FE", "FE 00", "FF 41"):
     first = bytes.fromhex(prefix)[0]
     direct = ((first - 254) & 0xFFFFFFFF) < 2
     print(prefix, 2 if direct else 0, 256 if direct else min(256, capacity))
+```
+
+</details>
+
+### 🆕 PlaySe Test can request a sound from the previous sound set
+
+Move from the world map sounds to the battle sounds and ask for a preview in the same update. One preview command still asks for the world map set. The other asks for the battle set. With no further movement, both point to the battle set on the next update.
+
+📖 We traced the European test scene with simulated inputs and a sample list of sound sets. We stopped at the audio calls. We have yet to reach the scene in play or hear which sound, if any, comes out. See [question 51](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [scene list](../src/f/func_0886C018.cpp) registers slot 0 at `0x0886C3C4`. Its [name getter](../src/f/func_0886D3D8.c) points to "PlaySe Test" at `0x089F9008`. The [factory](../src/f/func_0886D3E4.cpp) calls the [constructor](../src/f/func_08920D6C.c) at `0x0886D428`. The constructor installs a table at object offset `+0x50`. Entry `0x08A46D34 + 0x14` points to [the input handler](../src/f/func_089215A4.c). Sound Test has its own slot.
+
+The drawing routine at `0x08921F04` (table offset `+0x1C`) distinguishes the sound set, bank and ID. At `0x0892224C` it formats the set name from a 72-entry list at `0x08A021CC` alongside the bank and ID. The [file lookup](../src/f/func_0891C6C8.c) maps keys `0x42` and `0x43` to the world map and battle sound files. The constructor passes 56 distinct keys to [the loading routine](../src/f/func_0897A960.cpp), including those two. The list alone cannot tell us which sets finish loading.
+
+Set the five words starting at object offset `+0x25010` to page 0, column 1, sound set 2, bank 2 and sound ID 3. The pointer at `+0x1500` leads to the input words. Leave [the word at +4](../src/f/func_0887ED88.c) zero and combine the movement and preview masks in [the word at +0xC](../src/f/func_0887ED98.c).
+
+- At `0x089219A0`, [the lookup](../src/f/func_088792B8.c) passes the original set plus `0x40` to `0x0897A064`. It searches the list at manager offset `0xBB8 + 0x1248` for that key. The handler keeps the result on the stack at `sp + 0x3C`.
+- Mask `0x40` advances the set and keeps the bank and sound ID. Trying to advance past 71 leaves it at 71 and clears both. Mask `0x10` goes back one set and clears both, unless the set is already zero.
+- Mask `0x8000` wins if both preview bits are set. At `0x08921C44`, [the first call](../src/f/func_08878EDC.c) gets the saved handle and three words containing 2, the updated bank and the updated sound ID. A failed lookup gives it -1 and it returns early.
+- With only `0x2000` for preview, [the second call](../src/f/func_08878864.c) at `0x08921CB8` gets a packed ID built after the move. It adds `0x40` to the set byte to index the table at `+0x98C`. Other checks, including a random draw, can still prevent playback.
+
+Each row starts with bank 2 and sound ID 3. The last column shows the key that supplied the handle and the three request words, or the packed ID. For example, ID `0x030203` selects key `0x43`.
+
+| Start set | Move | Preview | End set | Key / words or ID |
+| ---: | --- | --- | ---: | --- |
+| 2 | 0x40 | 0x8000 | 3 | 0x42 / 2,2,3 |
+| 2 | 0x40 | 0x2000 | 3 | 0x030203 |
+| 2 | 0x40 | 0xA000 | 3 | 0x42 / 2,2,3 |
+| 3 | 0x00 | 0x8000 | 3 | 0x43 / 2,2,3 |
+| 3 | 0x00 | 0x2000 | 3 | 0x030203 |
+| 2 | 0x10 | 0x8000 | 1 | 0x42 / 2,0,0 |
+| 2 | 0x10 | 0x2000 | 1 | 0x010000 |
+| 0 | 0x10 | 0x8000 | 0 | 0x40 / 2,2,3 |
+| 71 | 0x40 | 0x8000 | 71 | 0x87 / 2,0,0 |
+
+To repeat the instruction trace, start at `0x089215A4` with the object in `a0`. Return a dummy pointer from `0x088586E8` and the address of a sample manager from `0x089B53D8`. Link 72 sample nodes with keys `0x40` to `0x87` to the list head, with the next pointer at offset 0, key at +8 and a distinct handle at +12. End the list at its head. Read `a2` and the three words pointed to by `a3` on entry to `0x08878EDC`, or `a1` on entry to `0x08878864`. Skip the audio routines and check the five words again on return.
+
+We tried all 72 starting sets with no move or one move in either direction, each combination of preview bits and four bank/ID pairs (0/0, 2/3, 15/255 and 16/257). The last pair tests truncation. We also removed the starting key for each set and repeated both moves with bank 2, ID 3 and `0x8000`. All 144 lookups with a missing key returned -1. These sample entries do not establish which sounds exist on the disc.
+
+This shorter Python 3 check verifies the scene and call sites in the retail file, then models the rows above. Run it from the project root.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+base = 0x08804000 - 0x54
+
+def word(address):
+    return unpack_from("<I", boot, address - base)[0]
+
+def address(hi, lo):
+    low = unpack_from("<h", boot, lo - base)[0]
+    return ((word(hi) & 0xFFFF) << 16) + low
+
+assert address(0x0886C3A8, 0x0886C3BC) == 0x0886D3E4
+assert address(0x0886C3AC, 0x0886C3C0) == 0x0886D3D8
+name = address(0x0886D3D8, 0x0886D3E0)
+assert boot[name - base:].split(b"\0", 1)[0] == b"PlaySe Test"
+table = address(0x08920D9C, 0x08920DA0)
+assert word(table + 0x14) == 0x089215A4
+assert word(table + 0x1C) == 0x08921F04
+assert address(0x08922218, 0x0892221C) == 0x08A021CC
+fmt = address(0x08922210, 0x08922230)
+line = boot[fmt - base:].split(b"\0", 1)[0]
+assert line.index(b"%s") < line.index(b"bank") < line.index(b"id")
+assert len({word(0x08A021CC + 4*i) for i in range(72)}) == 72
+for key, label in [(0x42, b"worldmap"), (0x43, b"battle")]:
+    path = word(0x08A015EC + 4*key)
+    assert label in boot[path - base:].split(b"\0", 1)[0].lower()
+loads = [site for site in range(0x08920D6C, 0x0892144C, 4)
+         if word(site) == 0x0C000000 | (0x0897A960 >> 2)]
+keys = {word(p) & 0xFFFF for site in loads for p in (site - 4, site + 4)
+        if word(p) >> 16 == 0x2405}
+assert len(loads) == len(keys) == 56 and {0x42, 0x43} <= keys
+for site, target in [(0x0886C3C4, 0x0886ECC8), (0x0886D428, 0x08920D6C),
+                     (0x089219A0, 0x088792B8), (0x08921C44, 0x08878EDC),
+                     (0x08921CB8, 0x08878864)]:
+    assert word(site) == 0x0C000000 | (target >> 2)
+
+def preview(sound_set, move, play):
+    key, bank, sound = sound_set + 0x40, 2, 3
+    if move == 0x10 and sound_set:
+        sound_set -= 1
+        bank = sound = 0
+    if move == 0x40:
+        sound_set += 1
+        if sound_set > 71:
+            sound_set = 71
+            bank = sound = 0
+    if play & 0x8000:
+        return sound_set, f"0x{key:02X} / 2,{bank},{sound}"
+    packed = (sound_set << 16) | ((bank & 15) << 8) | (sound & 255)
+    return sound_set, f"0x{packed:06X}"
+
+for start, move, masks in [(2, 0x40, [0x8000, 0x2000, 0xA000]),
+                           (3, 0, [0x8000, 0x2000]), (2, 0x10, [0x8000, 0x2000]),
+                           (0, 0x10, [0x8000]), (71, 0x40, [0x8000])]:
+    for play in masks:
+        end, result = preview(start, move, play)
+        print(f"| {start} | 0x{move:02X} | 0x{play:04X} | {end} | {result} |")
 ```
 
 </details>

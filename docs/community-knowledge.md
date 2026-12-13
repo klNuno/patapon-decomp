@@ -61,6 +61,10 @@ The debug menu lists above give no route to [Labo Font Test](discoveries.md#-lab
 
 The debug menu lists from Patapedia and efonte above give no entry point for [Browser Test](discoveries.md#-browser-test-asks-the-psp-for-8-mib). The 8 MiB request and the two starting addresses come from the European executable. We checked the scene offline. [Question 36](mysteries.md#patapon-1) asks what happens when startup fails.
 
+### PlaySe Test
+
+The debug menu reports above give no instructions for previewing sounds in PlaySe Test. We traced [two preview commands](discoveries.md#-playse-test-can-request-a-sound-from-the-previous-sound-set) in the European executable using a sample list of sound sets. [Question 51](mysteries.md#patapon-1) asks whether the difference is audible.
+
 ### Window Test
 
 The debug menu reports above give us no way to enter Window Test. We traced the [two color controls](discoveries.md#-window-test-checks-alignment-when-stepping-back-through-colors) from the European scene table to its input handler. The last row can select an index outside the five choices. [Question 29](mysteries.md#patapon-1) asks what the scene would display.
