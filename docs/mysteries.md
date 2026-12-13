@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 59 open questions, 45 concern Patapon 1 (1 to 9 and 24 to 59), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 59 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 60 open questions, 46 concern Patapon 1 (1 to 9 and 24 to 60), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 60 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -49,6 +49,7 @@ Of the 59 open questions, 45 concern Patapon 1 (1 to 9 and 24 to 59), 6 concern 
 - [ ] 57. Does a mission use [the old flag after a missing object ID](discoveries.md#-a-missing-object-can-leave-a-mission-flag-set)? Trace argument 1 of `gimmickGetStatus` after a failed search and check whether the script reads it before the next write.
 - [ ] 58. Which action triggers [the change in group order](discoveries.md#-removing-a-member-keeps-the-others-in-order) at `0x0899ABC0`? With six members, compare removing the first and third. Track the panel index at `+0x0C` and check which member the cursor highlights.
 - [ ] 59. Which callback runs when [two loading steps finish in one update](discoveries.md#-two-loading-steps-can-finish-in-one-update) during play? Record the controller slot at `+0x5C34`, the state at `+0x151C` and the first visible change on screen. Does the game draw anything between states 3 and 5?
+- [ ] 60. When an object has several [fire points](discoveries.md#-the-closest-fire-point-can-lose-the-draw), which one shows the first flame in play? Record the closest index at `0x08889350`, the drawn index at `0x0888941C` and the name passed at `0x08889830`. Compare the first visible frame when the two indices differ.
 
 ## Patapon 2
 

@@ -70,6 +70,24 @@ The [event relay](../src/f/func_088DF4A0.cpp) reaches `0886E3FC` through a metho
 
 These two extra entries raised the count from 9,763 to 9,765. The boundaries alone added zero bytes. Matching the four functions accounted for 104 distinct bytes.
 
+In each of the next five pairs, the first function jumps through `t9`, executes a `nop` in the delay slot and leaves the next instruction to a separate table entry. The addresses in the last column point to that second function.
+
+| First function | Bytes | Second function | Bytes | Pointers to second function |
+| --- | ---: | --- | ---: | --- |
+| [088270A4](../src/f/func_088270A4.cpp) | 24 | [088270BC](../src/f/func_088270BC.c) | 8 | `08A44788`, `08A448EC`, `08A4491C`, `08A479A8` |
+| [08866548](../src/f/func_08866548.cpp) | 20 | [0886655C](../src/f/func_0886655C.c) | 8 | `08A44B88`, `08A47CBC`, `08A47CF4`, `08A47F00`, `08A48188`, `08A483A4` |
+| [088A4EF4](../src/f/func_088A4EF4.cpp) | 24 | [088A4F0C](../src/f/func_088A4F0C.cpp) | 16 | `08A459B8` |
+| [0896723C](../src/f/func_0896723C.cpp) | 16 | [0896724C](../src/f/func_0896724C.c) | 8 | `08A47C64` |
+| [0896725C](../src/f/func_0896725C.cpp) | 16 | [0896726C](../src/f/func_0896726C.c) | 8 | `08A47CA0` |
+
+- `088270A4` moves `a3` and `t0` into `a1` and `a2`. Table `08A448D4` sends that call to [088588C4](../src/f/func_088588C4.c) at slot `+8`. The same slot in `08A44770` is null. The other two arguments are unused. Their types follow the matching slot in [08858C48](../src/f/func_08858C48.c). The separate function at slot `+0x18` returns 1 in all four tables.
+- [08888640](../src/f/func_08888640.cpp) calls `08866534` for the count and `08866548` for [a name](discoveries.md#-the-closest-fire-point-can-lose-the-draw). Both load the source at `+0x40` and its table at `+0x10`. Their slots are `+0x40` and `+0x44`. The 20 bytes at `08866534` remain in assembly. Each of the six tables in the second row pairs [the index setter](../src/f/func_08866240.cpp) at `+0x14` with the reader at `+0x18`. Both use the field at `+0x4C`.
+- [088A48D4](../src/f/func_088A48D4.cpp) installs `08A459A0` and calls [088B3898](../src/f/func_088B3898.c) on the child at `+0x540`. The child's table `08A45C5C` sends `088A4EF4` to [088B46C4](../src/f/func_088B46C4.cpp). The parent's table sends `088A4F0C` to [088A4C90](../src/f/func_088A4C90.cpp) through slot `+0x58`.
+- [08966FC4](../src/f/func_08966FC4.cpp) installs `08A47C54`, `08A47C70` and `08A47C8C` at `+8`, `+0x1E0` and `+0x1E8`. Both `0896723C` and `0896725C` read a table at receiver offset `+8` and jump through slot `+0x44`. Only the latter reaches [08967234](../src/f/func_08967234.c) on the main object. With the [subobject](../src/f/func_08967284.c) at `+0x1E4`, the former reads `+0x1EC`. Its target remains unknown. The two receiver types describe only the observed dispatch. The original method signatures remain unknown. Slot `+0x10` in the main table points to the empty function `0896724C`.
+- [08967274](../src/f/func_08967274.c) jumps to `0896726C` and subtracts `0x20` from the receiver in the delay slot. Both paths return 7.
+
+These five boundaries raised the game count from 9,765 to 9,770 with no change in coverage. Matching the ten bodies added 148 bytes. The eight bytes of `08967274` already counted.
+
 ## Matching a function
 
 ```sh

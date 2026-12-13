@@ -46,6 +46,7 @@ Positioning
 - 🆕 [Reversing the same steps can delay eight slots](#-reversing-the-same-steps-can-delay-eight-slots). In a test, putting the shorter steps first delayed the panel by one update.
 - 🆕 [A transition keeps drawing while it waits for a screen copy](#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy). The transition still draws eight strips if the PSP reports an error. It asks again on the next active draw.
 - 🆕 [A memory address can reverse two draw calls](#-a-memory-address-can-reverse-two-draw-calls). In a test with two objects, changing one pointer reversed the order of the calls.
+- 🆕 [The closest fire point can lose the draw](#-the-closest-fire-point-can-lose-the-draw). The distance check found the nearest point. A random draw picked the farthest one.
 
 Reactions
 - 🆕 [The first active slot decides which reaction the game requests](#-the-first-active-slot-decides-which-reaction-the-game-requests). A later slot can win a comparison without changing the request.
@@ -1382,6 +1383,89 @@ for key, flags in cases:
 To repeat the instruction trace, start with zeroed memory and run `0x088C00E0` on a queue with a manager pointer at offset 0. Give the manager allocation and release callbacks at `+0x24` and `+0x28`. Use the capacity pairs (32, 96), (128, 256) and (256, 768). Supply separate buffers for the list heads, 56-byte group records and object pointers. Clear memory as requested by `0x0881F5C0` and skip the logging call at `0x088BFA7C`.
 
 Call `0x088C06D4` on that queue for each object with index zero, the same type at descriptor offset `+0x0C` and the keys and flags above. Leave both target words at key plus 16 zero. Skip the vector helpers at `0x08854BD8` and `0x08855428` with zero depth. [Finish the last group](../src/f/func_088C01F8.c) at `0x088C01F8`, then call `0x088BFAE4` with the table at queue offset `+0xA8` and the queue itself. Return a fresh buffer from `0x08859B14` for each call. Skip texture and graphics setup, record the object in `a1` at `0x088C0938` and return 4. Record the buffer in `t1` at `0x08858260` and skip rendering. All five rows agreed with the instruction trace for both types and all three capacities.
+
+</details>
+
+### 🆕 The closest fire point can lose the draw
+
+With three possible points for a fire effect, the game found the nearest one and then picked a different one. In our test the points were 60, 20 and 1 unit away. One draw picked the point 60 units away. Another picked the one 20 units away.
+
+📖 We traced the European code with test positions and fixed draws. The name sent to the next routine identifies the chosen point. We have yet to see where a flame appears in play. See [question 60](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+[The setup routine](../src/f/func_08888640.cpp) measures a five-byte prefix at the address stored in `0x089FA228`. The first four bytes spell the English word for fire. It calls [the name lookup](../src/f/func_08866548.cpp) at `0x08888794` and compares just that many bytes. We supplied six names. An exact match and two names with suffixes gave a list of indices 0, 2 and 4 at the pointer in `+0x9EC`. The count at `+0x9F0` was 3.
+
+[The caller](../src/f/func_08888A78.cpp) supplies a position to `0x0888926C`. For each index, the loop gets [a matrix](../src/f/func_088664DC.c), subtracts its translation from that position with `0x08854D10` and takes the length of the first three components with `0x088551EC`. For finite inputs the comparison at `0x0888931C` accepts a distance at or below the current best, initially 10,000. A tie goes to the later entry. If every point lies farther away, `s3` stays at -1 and the branch at `0x08889354` skips the draw.
+
+Once any point qualifies, the code draws from the full list. It subtracts one from the count at `0x08889364`, calls [the random number routine](../src/f/func_089B5464.c) and scales its unsigned result by 2⁻³². It multiplies that fraction by the reduced count and truncates. The lookup at `0x08889418` puts its result in `s0`. That index goes to the matrix call at `0x0888947C` and the name lookup at `0x0888980C`. The call at `0x08889830` passes the name to [the record writer](../src/f/func_08935924.c).
+
+We ran those instructions with synthetic matrices. We supplied a successful response to request `0x8C` and used stand-ins for the model, random source, callback registration and record writer. With distances 10,000, 10,002 and 10,003, a draw of `0xC0000000` still picked the second point. With 10,001 in place of 10,000 the routine made no request.
+
+Run this Python 3 check from the repository root with the European executable in place. It checks the calls and constants and models the two choices for finite distances. The printed pairs are the closest index and the index used for the name. Expect `(4, 0)`, `(4, 2)` and `(4, 4)`. The last case illustrates how rounding to the nearest single-precision value can turn the largest possible draw into a fraction of 1. We have no measurement of how often the game picks each point on hardware.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import pack, unpack, unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+base = 0x08803FAC
+
+def word(pc):
+    return unpack_from("<I", boot, pc - base)[0]
+
+def call(pc):
+    w = word(pc)
+    assert w >> 26 == 3
+    return (w & 0x03FFFFFF) << 2
+
+def immediate(pc):
+    return word(pc) & 0xFFFF
+
+def single(value):
+    return unpack("<f", pack("<f", value))[0]
+
+def constant(high, low=0):
+    return unpack("<f", pack("<I", (high << 16) | low))[0]
+
+assert call(0x08888794) == call(0x0888980C) == 0x08866548
+assert call(0x08888748) == 0x08822BC4 and call(0x088887A8) == 0x08822BDC
+prefix = boot[word(0x089FA228) - base:].split(b"\0", 1)[0]
+assert len(prefix) == 5
+print(prefix[:4].decode("ascii"))
+names = [prefix + b"a", prefix[:-1] + b"!", prefix, prefix[:3], prefix + b"b", b"!" + prefix]
+ids = [i for i, name in enumerate(names) if name.startswith(prefix)]
+assert ids == [0, 2, 4]
+assert call(0x0888930C) == 0x08854D10 and call(0x08889314) == 0x088551EC
+assert call(0x08889368) == 0x089B5464
+limit = constant(immediate(0x088892B0), immediate(0x088892B4))
+scale = constant(immediate(0x08889398))
+assert (limit, scale) == (10000, 2**32)
+assert unpack_from("<h", boot, 0x08889364 - base)[0] == -1
+assert immediate(0x088892A0) == immediate(0x0888935C) == 0x9F0
+assert immediate(0x088892D4) == immediate(0x08889410) == 0x9EC
+# The distance loop loads s3. The second lookup loads s0 and passes it in a1.
+assert [word(pc) >> 16 & 31 for pc in (0x08889338, 0x08889418)] == [19, 16]
+assert word(0x08889808) >> 21 & 31 == 16 and call(0x08889830) == 0x08935924
+
+def pick(distances, draw):
+    best, nearest = limit, None
+    for index, distance in zip(ids, distances):
+        if distance <= best:
+            best, nearest = distance, index
+    if nearest is None:
+        return None, None
+    value = single(draw) if draw < 2**31 else 2 * single((draw >> 1) | (draw & 1))
+    slot = int(single((len(ids) - 1) * (value / scale)))
+    return nearest, ids[slot]
+
+assert pick([10001, 10002, 10003], 0) == (None, None)
+assert pick([10000, 10002, 10003], 0xC0000000) == (0, 2)
+for draw in (0, 0xC0000000, 0xFFFFFFFF):
+    print(hex(draw), pick([60, 20, 1], draw))
+```
 
 </details>
 
