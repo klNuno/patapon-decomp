@@ -38,7 +38,7 @@ extern u8 *D_08AD1F14[];
 
 s32 func_089A8B74(s32 *, u32);
 s32 func_088AF2FC(V *, S1 *, u16 *);
-void func_088AE388(void *, void *, f32 *, u8 *, f32, f32);
+void func_088AE388(void *, void *, f32, f32, f32 *, u8 *);
 
 static inline u8 *func_0898B068_1() {
     u8 *p = D_08AD1F14[0];
@@ -70,7 +70,7 @@ void func_0898B068(void *arg0, S *arg1, s32 arg2) {
     f32 y1 = D_089EDD48[1] * half - a.unk_04 * half;
     y1 += D_089EDD40[1];
     y1 += arg1->unk_1C;
-    func_088AE388(b, arg1->unk_0C, arg1->unk_20, (u8 *)t, x1, y1);
+    func_088AE388(b, arg1->unk_0C, x1, y1, arg1->unk_20, (u8 *)t);
     p = arg1->unk_0C;
     p->unk_18 = 0.0f;
     p->unk_1C = 0.0f;

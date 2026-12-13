@@ -53,6 +53,10 @@ The two starting items have their own counters. In [a simulation of the European
 
 The European [equipment check](discoveries.md#-equipment-availability-counts-each-patapon-once) counts each Patapon once for a given item, even if two slots have the same name. The equipment list allows one slot per item. The sources above give no example of a duplicate in play. [Question 37](mysteries.md#patapon-1) asks whether a script or formation change can create one.
 
+### Labo Font Test
+
+The debug menu lists above give no route to [Labo Font Test](discoveries.md#-labo-font-test-checks-one-byte-and-skips-two). The first-byte check and the 255-letter example come from the European preview code and a test with sample text. [Question 45](mysteries.md#patapon-1) asks what the preview actually shows.
+
 ### Browser Test
 
 The debug menu lists from Patapedia and efonte above give no entry point for [Browser Test](discoveries.md#-browser-test-asks-the-psp-for-8-mib). The 8 MiB request and the two starting addresses come from the European executable. We checked the scene offline. [Question 36](mysteries.md#patapon-1) asks what happens when startup fails.
@@ -80,6 +84,8 @@ The [two positions for code 3](discoveries.md#-code-3-can-put-a-point-halfway-do
 The [delay between full size and placement](discoveries.md#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents) comes from tracing the timer and drawing calls with sample data. [Question 43](mysteries.md#patapon-1) asks whether that sequence occurs during play. None of the sources here identifies the screen.
 
 The [timing of the first two items](discoveries.md#-two-short-updates-can-delay-the-first-two-items) comes from a test of the European code with three sample entries. The sources here give no timings for that list. [Question 44](mysteries.md#patapon-1) asks where to check it in play.
+
+The two [checks on a number and its shadow](discoveries.md#-a-number-and-its-shadow-can-pass-the-screen-check-separately) come from the European formatter and its caller. The sources here give no example of that number reaching an edge in play. [Question 46](mysteries.md#patapon-1) asks where to look.
 
 ### Disc access
 

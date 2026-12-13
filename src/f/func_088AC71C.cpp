@@ -23,10 +23,10 @@ void func_0881F120(void *, void *, u32);
 void func_0881F5C0(void *, s32, s32);
 void func_08858F88(void *, s32, s32, void *, ...);
 void func_0886575C(s32, s32, s32);
-extern s32 func_08865870(void);
+void func_08865870(void);
 void func_08885980(Obj_08885980 *, s32, s32, void *);
-void func_088AE388(void *, void *, f32 *, u8 *, f32, f32);
-void func_088AE9E0(void *, f32 *, u8 *, f32, f32);
+void func_088AE388(void *, void *, f32, f32, f32 *, u8 *);
+void func_088AE9E0(void *, f32, f32, f32 *, u8 *, ...);
 extern char D_089FB45C[], D_089FB460[];
 extern u8 D_089FB42C[];
 extern u8 D_089FB39C[], D_089FB3C0[], D_089FB3E4[], D_089FB408[], D_089FB490[], D_089FB49C[];
@@ -38,7 +38,7 @@ void func_088AC71C(S *arg0) {
     u8 e[0x10];
     u32 t;
     u8 *p;
-    f32 x, y, z, w;
+    f32 x, y, z;
     void *q;
 
     if (arg0->unk_32C != 0) {
@@ -63,9 +63,9 @@ void func_088AC71C(S *arg0) {
         c[2] = z;
         c[3] = D_089FB48C[0];
         if (t < 2U) {
-            func_088AE388(e, arg0->unk_2A0, c, p + 2, 240.0f, 48.0f);
+            func_088AE388(e, arg0->unk_2A0, 240.0f, 48.0f, c, p + 2);
         } else {
-            func_088AE9E0(arg0->unk_2A0, c, p, 240.0f, 48.0f);
+            func_088AE9E0(arg0->unk_2A0, 240.0f, 48.0f, c, p);
         }
         q = (arg0->unk_104 & 1) ? arg0->unk_10C : (u8 *)&arg0->unk_104 + 1;
         func_08858F88(arg0, 5, 1, D_089FB490, q);

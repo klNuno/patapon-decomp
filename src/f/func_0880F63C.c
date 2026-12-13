@@ -1,8 +1,6 @@
-typedef int s32;
+void *func_0880F608(void *, void *);
 
-extern s32 func_0880F608(s32);
-
-s32 func_0880F63C(s32 arg0) {
-    func_0880F608(arg0);
+void *func_0880F63C(void *arg0, void *arg1) {
+    func_0880F608(arg0, arg1);
     return arg0;
 }

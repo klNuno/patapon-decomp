@@ -58,9 +58,9 @@ extern char D_08A0616C[];
 
 s32 func_089A8B74(u8 *, s32);
 s32 func_088AF2FC(V *, T *, u16 *);
-void func_088AE388(void *, void *, f32 *, u8 *, f32, f32);
+void func_088AE388(void *, void *, f32, f32, f32 *, u8 *);
 void func_088226BC(char *, char *, ...);
-void func_088B3120(u8 *, s32, char *);
+s32 func_088B3120(u16 *, u32, char *);
 
 s32 func_08987D5C(void *arg0, S *arg1)
 {
@@ -99,9 +99,9 @@ s32 func_08987D5C(void *arg0, S *arg1)
     temp13 = (arg1->unk_38->unk_10()->unk_00 - 13.0f) - temp3.unk_00;
     temp14 = arg1->unk_18.unk_00 + temp13;
     temp15 = 0.5f * ((D_089ED830[0].unk_04 - 1.0f) - temp3.unk_04) + (arg1->unk_18.unk_04 + D_089ED82C[0]);
-    func_088AE388(temp5, arg1->unk_0C, arg1->unk_20, (u8 *)temp10, temp14, temp15);
+    func_088AE388(temp5, arg1->unk_0C, temp14, temp15, arg1->unk_20, (u8 *)temp10);
     func_088226BC(temp, D_08A0616C, temp9);
-    func_088B3120((u8 *)temp2, 0x100, temp);
+    func_088B3120(temp2, 0x100, temp);
     temp17 = ((volatile V *)D_089ED820)->unk_04;
     temp11 = arg1->unk_0C;
     temp16 = ((volatile V *)D_089ED820)->unk_00;
@@ -113,7 +113,7 @@ s32 func_08987D5C(void *arg0, S *arg1)
     temp13 -= temp4.unk_00;
     temp14 = arg1->unk_18.unk_00 + temp13;
     temp15 = 0.5f * ((D_089ED820[0].unk_04 - 1.0f) - temp4.unk_04) + (arg1->unk_18.unk_04 + D_089ED81C[0]);
-    func_088AE388(temp6, arg1->unk_0C, arg1->unk_20, (u8 *)temp2, temp14, temp15);
+    func_088AE388(temp6, arg1->unk_0C, temp14, temp15, arg1->unk_20, (u8 *)temp2);
     temp11 = arg1->unk_0C;
     temp11->unk_18.unk_00 = 0.0f;
     temp11->unk_18.unk_04 = 0.0f;

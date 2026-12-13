@@ -19,7 +19,7 @@ typedef struct {
 } Unk;
 
 s32 func_088AF2FC(Unk1 *, void *, u8 *);
-void func_088AE388(void *, void *, f32 *, u8 *, f32, f32);
+void func_088AE388(void *, void *, f32, f32, f32 *, u8 *);
 
 s32 func_088F1AD8(void *arg0, Unk *arg1) {
     Unk1 temp;
@@ -40,13 +40,13 @@ s32 func_088F1AD8(void *arg0, Unk *arg1) {
         temp4 = 4.0f + arg1->unk_18;
         temp6 = arg1->unk_0C;
         temp5 = arg1->unk_1C;
-        func_088AE388(temp2, temp6, arg1->unk_20, arg1->unk_04, temp4, temp5);
+        func_088AE388(temp2, temp6, temp4, temp5, arg1->unk_20, arg1->unk_04);
         break;
     case 8:
         temp6 = arg1->unk_0C;
         temp4 = arg1->unk_18;
         temp5 = arg1->unk_1C;
-        func_088AE388(temp3, temp6, arg1->unk_20, arg1->unk_08, temp4, temp5);
+        func_088AE388(temp3, temp6, temp4, temp5, arg1->unk_20, arg1->unk_08);
         break;
     case 3:
         return 1;

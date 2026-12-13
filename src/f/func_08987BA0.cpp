@@ -38,7 +38,7 @@ typedef struct { u8 pad_00[0x18]; } W;
 extern u8 *D_08AD1F14[];
 s32 func_089A8B74(u8 *, s32);
 s32 func_088AF2FC(V *, T *, u16 *);
-void func_088AE388(void *, void *, f32 *, u8 *, f32, f32);
+void func_088AE388(void *, void *, f32, f32, f32 *, u8 *);
 
 inline void func_00(W *arg0, S *arg1, s32 arg2, const V &arg3, f32 arg4, f32 arg5) {
     f32 arg6 = 0.5f;
@@ -48,8 +48,8 @@ inline void func_00(W *arg0, S *arg1, s32 arg2, const V &arg3, f32 arg4, f32 arg
     f32 b0 = arg5;
     f32 b1 = arg3.unk_04;
     f32 b = b0 * arg6 - b1 * arg6;
-    func_088AE388(arg0, arg1->unk_0C, arg1->unk_20, (u8 *)arg2,
-                  a + arg1->unk_18, b + arg1->unk_1C);
+    func_088AE388(arg0, arg1->unk_0C, a + arg1->unk_18, b + arg1->unk_1C,
+                  arg1->unk_20, (u8 *)arg2);
 }
 
 s32 func_08987BA0(R *arg0, S *arg1) {

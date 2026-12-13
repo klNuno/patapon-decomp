@@ -5,25 +5,32 @@ extern "C" {
 typedef struct {
     s32 unk_00;
     s32 unk_04;
+} Lock_0880DFEC;
+
+typedef struct Sub_0880F4EC Sub_0880F4EC;
+
+typedef struct Obj_0880F4EC {
+    void *unk_00;
+    Sub_0880F4EC *unk_04;
 } P_0880DFEC;
 
 void *func_08804338(u32);
-void func_08804690(void *, void (*)(void), u8 *);
-void func_088067A8(P_0880DFEC *, s32);
+void *func_08804690(void *, void *(*)(void *, s16), u8 *);
+P_0880DFEC *func_088067A8(P_0880DFEC *, s16);
 s32 func_0880D874(void);
-void func_0880D944(P_0880DFEC *, s32);
-void func_0880D9C0(P_0880DFEC *, s32);
-void func_0880E0D4(P_0880DFEC *, P_0880DFEC *);
-void func_0880E0FC(void *, char *);
-void func_0880F4EC(P_0880DFEC *, void *);
-void func_0880644C(void);
+Lock_0880DFEC *func_0880D944(Lock_0880DFEC *, s16);
+Lock_0880DFEC *func_0880D9C0(Lock_0880DFEC *, s32);
+P_0880DFEC *func_0880E0D4(P_0880DFEC *, P_0880DFEC *);
+void *func_0880E0FC(void *, char *);
+P_0880DFEC *func_0880F4EC(P_0880DFEC *, void *);
+void *func_0880644C(void *, s16);
 extern char D_089F60A4[];
 extern s8 D_08A4963C[];
 extern u8 D_08A49640[];
 extern P_0880DFEC D_08A4964C[];
 
 P_0880DFEC *func_0880DFEC(void) throw() {
-    P_0880DFEC lock;
+    Lock_0880DFEC lock;
     P_0880DFEC tmp;
     void *p;
     P_0880DFEC *r;

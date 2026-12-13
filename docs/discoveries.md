@@ -22,6 +22,7 @@ Cut and leftover content
 
 Developer leftovers
 - 🆕 [Twelve developer test scenes in every build](#-twelve-developer-test-scenes-in-every-build): from Sound Test to Model Test, registered by the trial and retail executables, with no known way in yet.
+- 🆕 [Labo Font Test checks one byte and skips two](#-labo-font-test-checks-one-byte-and-skips-two). A file starting with FE or FF takes a shortcut past the text converter.
 - 🆕 [Browser Test asks the PSP for 8 MiB](#-browser-test-asks-the-psp-for-8-mib). The test supplies its own starting address.
 - 🆕 [Window Test checks alignment when stepping back through colors](#-window-test-checks-alignment-when-stepping-back-through-colors). With left alignment, stepping back on the last row always selects the fifth color.
 
@@ -37,6 +38,7 @@ Positioning
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
 - 🆕 [A rectangle can reach full size before the game places its contents](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). The two steps can fall on separate updates when the timer lands exactly on its limit.
 - 🆕 [Two short updates can delay the first two items](#-two-short-updates-can-delay-the-first-two-items). The list gets the whole step that takes the timer past its limit.
+- 🆕 [A number and its shadow can pass the screen check separately](#-a-number-and-its-shadow-can-pass-the-screen-check-separately). At the left edge, the game can send just the shadow to the text routine.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -264,6 +266,59 @@ elf=build/UCES-00995/boot.elf
 dump=tools/bin/mipsel-linux-gnu-objdump
 "$dump" -d --start-address=0x088d3d3c --stop-address=0x088d3fb4 "$elf"
 "$dump" -s --start-address=0x08a461f0 --stop-address=0x08a461fc "$elf"
+```
+
+</details>
+
+### 🆕 Labo Font Test checks one byte and skips two
+
+The developer font test handles the same letter differently depending on how the file starts. In our test with 256 copies of the letter A, the ordinary path handed 255 letters to the text routine. The other path handed it all 256. The game picks that path if the first byte is `FE` or `FF`. It skips the next byte too, whatever its value.
+
+📖 We traced the European code with sample buffers. We counted letters in memory. Whether anyone can open this scene in the retail game and see the last letter is still [open](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+[Scene registration](../src/f/func_0886C018.cpp) pairs the [name getter](../src/f/func_0886D0E0.c) with [the factory](../src/f/func_0886D0EC.cpp) at index 4. At `0x0886D144` the factory installs table `0x08A44D9C`. Slot `+0x1C` leads to [the draw wrapper](../src/f/func_0886DC10.c), which adds `0x1520` to the scene pointer.
+
+1. In [the input handler](../src/f/func_088AC63C.c), a selection calls [the loader](../src/f/func_088AC44C.c) and sets byte `+0x32C` on that inner object. For a test without a file, set that byte to 1, put a pointer to a sample buffer at `+0x110` and its byte length at `+0x114`.
+2. [The preview](../src/f/func_088AC71C.cpp) clears a 16 KiB buffer and copies the sample into it. At `0x088AC7F4` it reads one unsigned byte. Subtracting 254 and comparing the unsigned result with 2 accepts just two values. At `0x088AC838` it adds two to the pointer. The call at `0x088AC84C` passes that address straight to `0x088AE388`.
+3. Every other first byte takes the call at `0x088AC870` into [the formatter](../src/f/func_088AE9E0.c). The same position, (240, 48), goes to both paths. At `0x088AEA58` the formatter gives `0x088B3120` a budget of 512 **bytes**. At `0x088B315C` the converter reserves two bytes for the final zero. The remaining 510 bytes hold 255 single 16-bit units.
+4. With the font ready, both paths reach [the text scanner](../src/f/func_088AD774.c) at `0x088AE410`. Count 16-bit units before the first zero at `sp + 160` on return to `0x088AE418`.
+
+| First bytes | Start offset | Input after the prefix | Units copied by the scanner |
+| --- | ---: | --- | ---: |
+| `41 41` | 0 | 256 single bytes in total | 255 |
+| `FE FF` | 2 | 256 little-endian pairs | 256 |
+| `FF FE` | 2 | 256 little-endian pairs | 256 |
+| `FE 00` | 2 | 256 little-endian pairs | 256 |
+| `FF 41` | 2 | 256 little-endian pairs | 256 |
+
+We used `41` for a single letter and `41 00` for a pair. The unusual prefixes test the branch. We kept the payload in the same byte order each time. This test says nothing about support for big-endian text. We simulated the graphics calls, the font readiness check and the initial formatting of plain letters. We used a sample mapping of A to U+0041 and ran the converter and scanner instructions. Other characters can take more space.
+
+Run this Python 3 check from the repository root with your European executable. It reads the branch and size constants and models the table for these letters.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08803FAC)[0]
+
+assert word(0x08A44D9C + 0x1C) == 0x0886DC10
+assert word(0x088AC7F4) == 0x93A30040  # load a single byte
+assert word(0x088AC804) == 0x2463FF02  # subtract 254
+assert word(0x088AC814) == 0x2C610002  # unsigned comparison
+assert word(0x088AC838) == 0x24C70002  # skip two bytes
+assert word(0x088AEA54) == 0x24050200
+assert word(0x088B315C) == 0x2631FFFE
+capacity = ((word(0x088AEA54) & 0xFFFF) - 2) // 2
+
+for prefix in ("41 41", "FE FF", "FF FE", "FE 00", "FF 41"):
+    first = bytes.fromhex(prefix)[0]
+    direct = ((first - 254) & 0xFFFFFFFF) < 2
+    print(prefix, 2 if direct else 0, 256 if direct else min(256, capacity))
 ```
 
 </details>
@@ -742,6 +797,66 @@ for steps in ([1], [2], [1, 1], [1, 1, 1], [5], [1, 4], [1, 4, 1]):
                 saved -= delays[cursor]
                 cursor += 1
     print("+".join(map(str, steps)), mode, saved, cursor)
+```
+
+</details>
+
+### 🆕 A number and its shadow can pass the screen check separately
+
+Imagine a white number with a black shadow one pixel down and to the right. Move the number left to x = -1 and only the shadow reaches the text routine. At x = 480 the white number gets through alone. Moving half a pixel farther right still lets it through.
+
+📖 The European code makes two requests for the same number. We traced which requests reached the next function. The colors and positions suggest a shadow. We have yet to see this on a PSP or find a screen where the number gets that close to an edge. See [question 46](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The calls at `0x08934798` and `0x08934B9C` enter `0x08934E6C`. The first passes 1 in `a3` and points `a1` at a pair of zeros at `0x089E7AF8`. That gives a white position of (16, 28), well inside the limits. For the edge cases below we supplied our own starting points.
+
+- At `0x089351E0`, the routine passes the starting point plus (17, 29) and the black values at `0x08A02F50`. At `0x08935218`, it passes the same number and format, the point plus (16, 28) and the white values at `0x08A02F40`.
+- [The formatter](../src/f/func_088AE9E0.c) converts the text on both calls. It truncates the coordinates toward zero at `0x088AEA60` and `0x088AEA88`. It accepts integer x from 0 to 480 and integer y from 0 to 272, inclusive. For example, -0.5 becomes 0 and 480.5 becomes 480.
+- Count calls at `0x088AEAC4` to `0x088AE388`. The original coordinates stay in `f12` and `f13` for the call, including any fractional part. A pass at this point gives no guarantee of a visible pixel.
+
+| White x | White y | Requests passed, in order |
+| ---: | ---: | --- |
+| -2 | 48 | neither |
+| -1 | 48 | black |
+| -0.5 | 48 | black white |
+| 479.5 | 48 | black white |
+| 480 | 48 | white |
+| 480.5 | 48 | white |
+| 481 | 48 | neither |
+| 240 | 272 | white |
+
+We ran the instructions from `0x08934E6C` with 37 in `a3` and (white x minus 16, white y minus 28) at `a1`. We simulated the earlier graphics and matrix calls, supplied the formatted digits and stopped each text request at `0x088AE388`. We used the same sample mapping method as in [Labo Font Test](#-labo-font-test-checks-one-byte-and-skips-two).
+
+This Python 3 example checks the two calls, colors and bounds in the European executable and models the requests. Run it from the repository root.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def read(address, fmt="<I"):
+    return unpack_from(fmt, boot, address - 0x08803FAC)
+
+for pc in (0x089351E0, 0x08935218):
+    assert read(pc)[0] == 0x0C000000 + (0x088AE9E0 >> 2)
+assert read(0x08A02F50, "<4f") == (0, 0, 0, 1)
+assert read(0x08A02F40, "<4f") == (1, 1, 1, 1)
+assert read(0x088AEA60)[0] == 0x4600A80D
+assert read(0x088AEA88)[0] == 0x4600A00D
+width = read(0x088AEA70)[0] & 0xFFFF
+height = read(0x088AEA98)[0] & 0xFFFF
+assert (width, height) == (481, 273)
+
+def passes(x, y):
+    return 0 <= int(x) < width and 0 <= int(y) < height
+
+for x, y in [(-2, 48), (-1, 48), (-0.5, 48), (479.5, 48),
+             (480, 48), (480.5, 48), (481, 48), (240, 272)]:
+    colors = [color for color, d in [("black", 1), ("white", 0)]
+              if passes(x + d, y + d)]
+    print(x, y, " ".join(colors) or "neither")
 ```
 
 </details>

@@ -1,18 +1,18 @@
 #include "common.h"
 
-typedef struct {
+typedef struct Sub_0880F4EC {
     u8 *unk_00;
     u8 pad_04[8];
-    s32 unk_0C;
+    void *unk_0C;
 } S;
 
 S *func_08806A1C(S *);
-extern s32 func_0880F608(s32, s32);
+void *func_0880F608(void *, void *);
 extern u8 D_08A4475C[];
 
-S *func_0880F5BC(S *arg0, s32 arg1) {
+S *func_0880F5BC(S *arg0, void *arg1) {
     func_08806A1C(arg0);
     arg0->unk_00 = D_08A4475C;
-    func_0880F608((s32)&arg0->unk_0C, arg1);
+    func_0880F608(&arg0->unk_0C, arg1);
     return arg0;
 }
