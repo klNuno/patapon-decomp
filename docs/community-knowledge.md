@@ -23,7 +23,7 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 | Debug mode | Present in every Patapon 1 version, demos included; a cheat patches one call (US address 0x08853148) to a stub that sets it, then Square in Patapolis or Square + L in a mission opens it. Our check: every build, retail included, registers twelve developer test scenes from a vtable slot whose caller is not found yet; whether this list belongs to the debug menu is open ([the test scenes](discoveries.md#-twelve-developer-test-scenes-in-every-build), [question 1](mysteries.md#patapon-1)) | data | efonte/patapon-re CWCheats "Universal Debug Mode Unlocker [P1]" (by Madwig) |
 | Debug menu items | English and Japanese variants: SOUND GAME TRENT / BEAN / BLACK SMITH / COOK / ROCK (minigames), MIRACLE 1 to 4, SONG PATA PATA / PON PON / PON PATA / PON CHAKA, CHARIN +/- 10000, ALL ITEM, ALL UNIT, GOTO MISSION, GOTO ENDING, SET MISSION FLAG, GOTO TITLE; Patapedia says it comes from developer builds | data | [Patapedia "Patapon Debug"](https://patapon.fandom.com/wiki/Patapon_Debug) |
 | Script engine | Game logic runs in "PAC" bytecode files with their own instruction set, plus Lua (39 named Lua functions in the symbol map) | data | efonte/patapon-re (PAC dumps, `ppsspp_p1_*_lua*.sym`), Nemoumbra/PacDecompiler |
-| Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,076 functions, 9,763 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
+| Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,078 functions, 9,765 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
 
 ### Movie languages
 
@@ -116,6 +116,8 @@ The [first active slot](discoveries.md#-the-first-active-slot-decides-which-reac
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.
+
+The [loading controller](discoveries.md#-two-loading-steps-can-finish-in-one-update) can pass through two steps in one update when its pending list is empty. We have no timing for the corresponding screen change. [Question 59](mysteries.md#patapon-1) asks which callback runs during play.
 
 ### Saving
 

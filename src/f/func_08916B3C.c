@@ -1,4 +1,4 @@
-#include "common.h"
+#include "controller_0887C240.h"
 
 typedef struct {
     u8 unk_00;
@@ -31,7 +31,6 @@ extern void *D_08A8812C[];
 extern void *D_08AD2070[];
 
 s32 func_08860820(void *, s32);
-void func_0887C240(void *, s32);
 s32 func_088DD4B8(R *, s32);
 void *func_08827A50(s32, s32);
 void *func_088D809C(void *, s32, s32, S *);

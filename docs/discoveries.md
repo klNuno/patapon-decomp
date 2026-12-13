@@ -51,6 +51,7 @@ Reactions
 - 🆕 [The first active slot decides which reaction the game requests](#-the-first-active-slot-decides-which-reaction-the-game-requests). A later slot can win a comparison without changing the request.
 
 Disc access
+- 🆕 [Two loading steps can finish in one update](#-two-loading-steps-can-finish-in-one-update). With no requests pending, the default check let the scene move from step 3 to step 5 in one call.
 - 🆕 [Each of the 25 tips has five versions](#-each-of-the-25-tips-has-five-versions). The archive holds 125 distinct files across five language folders.
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
 
@@ -1457,6 +1458,56 @@ for a, b, x, y, limit in [(0, 0, 1, 99, 109), (0, 1, 1, 99, 109),
 
 ## Disc access
 
+### 🆕 Two loading steps can finish in one update
+
+The game can finish two loading steps without waiting for another update. In our test, an empty list let the game go from step 3 through step 4 to step 5 in a single call. With one flagged request, it stayed at step 3.
+
+📖 We traced the European code with test objects and the default callback. We have yet to check which callback runs during play or when the screen changes. See [question 59](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [scene update](../src/f/func_08872C0C.c) reads the step at `+0x151C`. [Step 3](../src/f/func_08872F94.c) passes the interval in `a1` to [the controller](../src/f/func_0887C240.cpp). At `0x08872FBC` it keeps only the low byte of the result. Zero leaves the step alone. Otherwise [the state setter](../src/f/func_08872EEC.c) writes 4. The branch at `0x08872DC4` dispatches again whenever the stored step changes. [Step 4](../src/f/func_08873008.c) immediately requests 5.
+
+To check the two dispatch entries, the controller call, the byte test and the branch back to the dispatch loop, run this with Python 3 from the repository root and the European executable in place.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+rom = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(address):
+    return unpack_from("<I", rom, address - 0x08804000 + 0x54)[0]
+
+def call(address):
+    instruction = word(address)
+    assert instruction >> 26 == 3
+    return (instruction & 0x03FFFFFF) << 2
+
+for step, target in [(3, 0x08872F94), (4, 0x08873008)]:
+    entry = word(0x089DD330 + 4 * step)
+    assert call(entry + 4) == target
+    print(step, f"{entry:08X}", f"{target:08X}")
+assert call(0x08872FB4) == 0x0887C240
+assert word(0x08A45244) == 0x0887C258
+assert word(0x08872FBC) == 0x304200FF
+assert call(0x08872DB8) == 0x08872EEC
+branch = word(0x08872DC4)
+assert branch >> 26 == 21  # bnel
+offset = (branch & 0x7FFF) - (branch & 0x8000)
+assert 0x08872DC8 + 4 * offset == 0x08872CAC
+```
+
+The two lines start with `3 08872D10` and `4 08872D24`. To repeat the instruction trace, start with zeroed objects and follow these steps.
+
+1. Run [the constructor](../src/f/func_0887BE44.c) with the controller and 1, returning zero from `0x088665C0` and `0x08865EE0`. Store the controller address at `0x08AD2070`. [The slot](../src/f/func_0887C258.cpp) at `+0x5C34` points to a record at `+0x5C3C`. [Its relay](../src/f/func_0887C5D0.cpp) reaches [the default check](../src/f/func_0887C310.cpp) through the method descriptor at `0x089F97B4`.
+2. Store a manager address at `0x08A8812C`. Put the [list head](../src/f/func_0885F234.cpp) at manager offset `+0x9840` and point its `+4` link to itself. For the busy case, insert one node with a link back to the head and a pointer at `+8` to a record with 1 at `+0xAC`.
+3. Set the scene byte to 1 at `+0x1518` and set the word to 3 at `+0x151C`. Start at `0x08872C0C` with the scene and 160 ticks. Return `0x10000` from `0x0886E580`. At `0x0886E590` record `a1` and return without changing the scene. Stop at `0x0887303C` or `0x08872E08`. The empty case recorded 4 and 5. The busy case recorded no change.
+
+In a separate test, a substitute callback returning 256 kept step 3 unchanged, just like zero. [Another caller](../src/f/func_0886B9CC.cpp) checks the full word at `0x0886BA14` and writes 0 at `+0x1F54` for 256 but 1 for zero. We have yet to find a callback that returns 256 in play.
+
+</details>
+
 ### 🆕 Each of the 25 tips has five versions
 
 The European disc has 25 numbered tip files in each of five folders, one for each language code. One request always asks for tip 12. With French active, it asks for the French file. With German active, it asks for the German file. In a test with two calls on the same object, only the first made the request.
@@ -2372,7 +2423,7 @@ In a test of the loading tip code, waiting added 160 ticks to the play time coun
 
 The [numbered tip request](#-each-of-the-25-tips-has-five-versions) at `0x08916418` uses [a completion routine](../src/f/func_08915804.c) that calls [the initializer](../src/f/func_08915BD8.cpp). It sets the byte at `+0x2434` and clears the exit flag at `+0x24CC`. At `0x08916590` the same setup routine calls [the callback installer](../src/f/func_0887BFD4.c) with the update and draw records. Follow the first record from `sp + 0x1B0` to `sp + 0x1B8`. It holds the table at `0x08A46A60`, a three-word method pointer from `0x08A006F8` and the tip object.
 
-Start at `0x0887C240` with the controller in `a0` and 160 ticks in `a1`. Its table at offset `+0x5C50` leads through `0x08A45244` to `0x0887C258`. That routine reads the record pointer at `+0x5C34` and calls [the update relay](../src/f/func_08916DD0.cpp) through table slot `+8`. The relay passes the tip object and the tick count through `__ptmf_scall` at `0x08804728` to [the timer routine](../src/f/func_08915C50.cpp).
+Start at [`0x0887C240`](../src/f/func_0887C240.cpp) with the controller in `a0` and 160 ticks in `a1`. Its table at offset `+0x5C50` leads through `0x08A45244` to [`0x0887C258`](../src/f/func_0887C258.cpp). That routine reads the record pointer at `+0x5C34` and calls [the update relay](../src/f/func_08916DD0.cpp) through table slot `+8`. The relay passes the tip object and the tick count through `__ptmf_scall` at `0x08804728` to [the timer routine](../src/f/func_08915C50.cpp).
 
 For each row, set the bytes at `+0x2434` and `+0x2600` to 1 and the exit flag to 0. Give [the pending list](../src/f/func_0885F234.cpp) at `[0x08A8812C] + 0x9840` an empty sentinel so the check at `0x08915CB0` returns zero. Put 71,999 at `+0x24D0` and 4,640 in the [save clock](#-the-save-description-tops-out-at-9999-hours-59-minutes-and-59-seconds). Each second takes 4,800 ticks.
 

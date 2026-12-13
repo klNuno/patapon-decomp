@@ -1,3 +1,4 @@
+#include "controller_0887C240.h"
 #include "file_manager_0886095C.h"
 
 extern "C" {
@@ -86,7 +87,6 @@ s32 func_0886E580(S_088CE840 *, s32);
 void func_0886F33C(S_088CE840 *, s32, s32);
 void func_0887741C(u8 *, s32);
 void func_0887BF48(Unk_0887BF48 *, s32, s32);
-s32 func_0887C240(void *, s32);
 s32 func_0888B03C(s32 *, char *);
 void func_0888382C(void);
 void *func_088A88C0(void);

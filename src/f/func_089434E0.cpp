@@ -1,4 +1,4 @@
-#include "common.h"
+#include "controller_0887C240.h"
 
 extern "C" {
 
@@ -36,7 +36,6 @@ extern char D_08A03D94[];
 s32 func_08860820(void *, s32);
 s32 func_0886E580(T_089434E0 *, s32);
 void func_0886F33C(T_089434E0 *, s32, s32);
-void func_0887C240(void *, s32);
 void func_08899188(void);
 void func_088E64E0(s32, s32, s32, s32, s32);
 void func_0894259C(S_089434E0 *);

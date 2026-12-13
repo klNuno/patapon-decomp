@@ -59,6 +59,17 @@ Read each pointer as a little-endian word at file offset `address - 0x08804000 +
 
 Splitting those ranges in [the inventory](../config/UCES-00995/functions.tsv) raised the game function count from 9,755 to 9,763 without changing the byte count. Matching all sixteen functions accounted for 252 bytes, comprising 156 in the first functions and 96 in the callbacks.
 
+Two further pairs also end the first function with an indirect jump and a delay slot. In both cases the next function has its own table entry at offset `+8`. Neither needs a member pointer to reach its first instruction.
+
+| First function | Bytes | Second function | Bytes | Pointer to second function | Where to check the table |
+| --- | ---: | --- | ---: | --- | --- |
+| [0886E3FC](../src/f/func_0886E3FC.c) | 20 | [0886E410](../src/f/func_0886E410.c) | 8 | `08A44F20` | [0886B4CC](../src/f/func_0886B4CC.cpp) and [08877FCC](../src/f/func_08877FCC.cpp) install `08A44F18` |
+| [0887C240](../src/f/func_0887C240.cpp) | 24 | [0887C258](../src/f/func_0887C258.cpp) | 52 | `08A45244` | [0887BE44](../src/f/func_0887BE44.c) installs `08A4523C` at controller offset `+0x5C50` |
+
+The [event relay](../src/f/func_088DF4A0.cpp) reaches `0886E3FC` through a method descriptor. The next function reads the pointer at pool offset `+0xA0C`. The two constructors set it to the start of 128 linked nodes of 20 bytes each at `+0x0C`. In `0886B4CC` the pool starts four bytes into the object. In `08877FCC` it starts at the object address. To test the read, replace that pointer with a different address and call the function whose address is stored at `08A44F20` with the pool in `a0`. It returns the replacement. The other pair passes an interval to [the loading controller](discoveries.md#-two-loading-steps-can-finish-in-one-update).
+
+These two extra entries raised the count from 9,763 to 9,765. The boundaries alone added zero bytes. Matching the four functions accounted for 104 distinct bytes.
+
 ## Matching a function
 
 ```sh
