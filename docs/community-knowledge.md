@@ -89,6 +89,8 @@ The two [checks on a number and its shadow](discoveries.md#-a-number-and-its-sha
 
 The [group bar and count](discoveries.md#-two-groups-can-have-the-same-bar-and-different-counts) come from tracing the European executable with sample groups. The sources here do not identify the two values per member as health. [Question 47](mysteries.md#patapon-1) suggests checking them during combat.
 
+The [extra update before eight slots start](discoveries.md#-reversing-the-same-steps-can-delay-eight-slots) comes from tracing the timer and the draw routine in UCES-00995. The test uses synthetic timings. We have no player report here that identifies the screen or confirms a visible delay. [Question 48](mysteries.md#patapon-1) describes what to record.
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.

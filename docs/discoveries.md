@@ -40,6 +40,7 @@ Positioning
 - 🆕 [Two short updates can delay the first two items](#-two-short-updates-can-delay-the-first-two-items). The list gets the whole step that takes the timer past its limit.
 - 🆕 [Two groups can have the same bar and different counts](#-two-groups-can-have-the-same-bar-and-different-counts). In a test, changing two values from 50 and 50 to 100 and 0 left the width unchanged. The count fell from 2 to 1.
 - 🆕 [A number and its shadow can pass the screen check separately](#-a-number-and-its-shadow-can-pass-the-screen-check-separately). At the left edge, the game can send just the shadow to the text routine.
+- 🆕 [Reversing the same steps can delay eight slots](#-reversing-the-same-steps-can-delay-eight-slots). In a test, putting the shorter steps first delayed the panel by one update.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -919,6 +920,72 @@ for a, b, c, d in [(0, 100, 0, 100), (1, 100, 0, 100), (50, 100, 50, 100),
     count = (a > 0) + (c > 0)
     print(f"{a}/{b} {c}/{d} {count} {max(1, 21 * ratio):g} {int(3 * ratio)}")
 ```
+
+</details>
+
+### 🆕 Reversing the same steps can delay eight slots
+
+A panel waits for a transition before it starts updating eight slots. We gave it 30 short steps followed by 30 long ones. It took one more update to start the slots than when we put the long steps first. Both runs had exactly the same total time. The difference came from rounding a little at each step.
+
+📖 We traced the European code with sample timings. The draw routine also waited one more update before it got past the transition. We have yet to identify the screen or see whether the delay costs a visible frame. See [question 48](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+Each row starts with 60 updates totaling 4,800 ticks. The next two updates add one tick and then zero ticks. In the first two rows, the slash separates two blocks of 30 updates. The last row alternates 79 and 81 ticks.
+
+| Ticks per update | Timer after update 60 | First update of the slots |
+| --- | ---: | ---: |
+| 73/87 | 0.9999999403953552 | 62 |
+| 87/73 | 1.0 | 61 |
+| 80 | 0.9999997019767761 | 62 |
+| 79+81 | 1.0 | 61 |
+
+Why does even the second row wait until update 61? The timer remembers whether it was running **at the start** of an update. When it reaches 1.0 it stops, but the panel still sees the saved flag. The next update copies the cleared flag and lets the slots run. In the first row the timer is still just below 1.0 on update 60. The extra tick on update 61 stops it.
+
+- The [constructor](../src/f/func_08982138.c) calls [0x08913614](../src/f/func_08913614.c) at `0x08982218` for the timer at panel offset `+0x3A0`. The [setup routine](../src/f/func_08983240.cpp) writes mode 1 at `+0x3DA4` and calls [0x089139A4](../src/f/func_089139A4.cpp) at `0x08983304` with a duration of 1.0.
+- The [caller](../src/f/func_08981EA0.cpp) passes the panel at `+0xA50` and the tick count to the [update routine](../src/f/func_089837F0.cpp) at `0x08981EF4`. Its call at `0x08983970` advances the [timer](../src/f/func_08913708.cpp). At `0x08913720` the timer saves its active byte from `+0x34` to `+0x40`. It divides the tick count by 4,800 and adds the result to the elapsed time at `0x08913764` and `0x08913768`. Both operations use single precision.
+- On reaching the limit, the timer calls through the member pointer at `0x089137B8`. The [callback](../src/f/func_08913AF0.c) clears only `+0x34` at `0x08913AF4`. The [test](../src/f/func_08913AE0.c) at the panel's call site `0x08983994` reads `+0x40`. When that copy is zero, `0x089839A8` writes mode 2. The loop calls [0x089748C0](../src/f/func_089748C0.c) at `0x08983A04` for each of the eight slots starting at `+0x400`, spaced `0x1A0` bytes apart.
+- With `+0x3F0` set, the [draw routine](../src/f/func_08983B90.cpp) calls the transition routine at `0x08983BBC` even in mode 1. The branch at `0x08983BCC` then skips the rest in mode 1. In mode 2 it reaches `0x08983BD4`.
+
+Run this Python 3 model from the repository root with your own European executable. It checks the calls, callback and timer instructions, then rounds after each division and addition.
+
+```python
+from pathlib import Path
+from struct import pack, unpack, unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+def word(address):
+    return unpack_from("<I", boot, address - 0x08803FAC)[0]
+
+for site, target in [(0x08982218, 0x08913614), (0x08983304, 0x089139A4),
+                     (0x08981EF4, 0x089837F0), (0x08983970, 0x08913708),
+                     (0x089137B8, 0x08804728), (0x08983994, 0x08913AE0),
+                     (0x08983A04, 0x089748C0), (0x08983BBC, 0x089137D0)]:
+    assert word(site) == 0x0C000000 + (target >> 2)
+assert [word(0x08A00380 + i) for i in (0, 4, 8)] == [0, 0xFFFFFFFF, 0x08913AF0]
+assert word(0x08913720) == 0xA0860040 and word(0x08913AF4) == 0xA0800034
+assert word(0x0891375C) == 0x3C034596  # 0x45960000 is 4800.0
+assert word(0x08913764) == 0x46000803 and word(0x08913768) == 0x46001040
+
+def single(value):
+    return unpack("<f", pack("<f", value))[0]
+
+def simulate(steps):
+    assert len(steps) == 60 and sum(steps) == 4800
+    elapsed = 0.0
+    for n, ticks in enumerate(steps + [1, 0], 1):
+        if elapsed == 1.0:
+            return at60, n
+        elapsed = min(1.0, single(elapsed + single(ticks / 4800)))
+        if n == 60:
+            at60 = elapsed
+
+for label, steps in [("73/87", [73]*30 + [87]*30), ("87/73", [87]*30 + [73]*30),
+                     ("80", [80]*60), ("79+81", [79, 81]*30)]:
+    print(label, *simulate(steps))
+```
+
+To compare with the instructions, start with a zeroed panel, initialize its timer at `0x08913614` and call `0x08983240` with a null second argument. We simulated the memory fill and copy, let the timer callback run, and replaced the virtual methods and `0x08866028` with calls that returned immediately. After each update we called `0x08983B90`, skipped the body of `0x089137D0` and stopped at the return or `0x08983BD4`. The first update with eight calls from `0x08983A04` was also the first to reach that address. We repeated this with blocks of 30 steps of `80 - d` and 30 of `80 + d` in both orders. Three of the 79 pairs (`d` from 1 through 79) differed by one update.
 
 </details>
 

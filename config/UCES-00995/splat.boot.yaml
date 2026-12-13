@@ -7738,7 +7738,7 @@ segments:
       - [0x17F7B8, c, f/func_08983764]
       - [0x17F7C8, c, f/func_08983774]
       - [0x17F80C, c, f/func_089837B8]
-      - [0x17F844, asm, text_089837F0]
+      - [0x17F844, cpp, f/func_089837F0]
       - [0x17FBE4, cpp, f/func_08983B90]
       - [0x180018, c, f/func_08983FC4]
       - [0x180040, c, f/func_08983FEC]
