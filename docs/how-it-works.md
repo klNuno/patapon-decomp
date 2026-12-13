@@ -107,6 +107,73 @@ The slot offsets are hexadecimal. Slot `+18` points straight to [088270BC](../sr
 
 The five new boundaries took the count from 9,770 to 9,775 game functions while the matched count stayed at 8,853. Matching six bodies of 20 bytes added 120 bytes and brought the count to 8,859.
 
+### Eleven functions in five ranges
+
+A jump through a table can end a function. Each of the six new starts below follows a `jr t9` and its `nop` delay slot. Each also has its own pointer in the European executable. The two direct calls enter at the original starts. All four branches with destinations inside these ranges stay within their respective functions.
+
+| Original start | Bytes | Starts in order | Incoming pointers or call sites in the same order |
+| --- | ---: | --- | --- |
+| `0893ECB8` | 84 | [0893ECB8](../src/f/func_0893ECB8.cpp), [0893ECC8](../src/f/func_0893ECC8.c) | `08A4737C`, `08A47398` |
+| `088A786C` | 104 | [088A786C](../src/f/func_088A786C.cpp), [088A787C](../src/f/func_088A787C.cpp) | `jal` at `0888DCC8`, `08A45A5C` |
+| `0890938C` | 108 | [0890938C](../src/f/func_0890938C.cpp), [0890939C](../src/f/func_0890939C.c) | `08A4683C`, `08A467EC` |
+| `089CCB28` | 108 | [089CCB28](../src/f/func_089CCB28.cpp), [089CCB40](../src/f/func_089CCB40.cpp) | `jal` at `089CD570`, `08A48E50` |
+| `0897592C` | 116 | [0897592C](../src/f/func_0897592C.cpp), [0897594C](../src/f/func_0897594C.cpp), [0897595C](../src/f/func_0897595C.c) | `08A47F18`, `08A47F1C`, `08A47F38` |
+
+Read each pointer as a little-endian word at file offset `address - 0x08804000 + 0x54`. For a `jal`, shift the low 26 bits left by two. Compare the starts with [functions.tsv](../config/UCES-00995/functions.tsv). The six boundaries raised the game total from 9,775 to 9,781 with 8,859 matched. Matching the eleven bodies added 520 bytes and brought the count to 8,870. The next function at `0893ED0C` stays in assembly.
+
+<details><summary>Checking the callers and table slots</summary>
+
+Offsets below are hexadecimal. The table at object offset `+10` selects the copy and reset operations. With `08A47364`, slot `+18` forwards the source to [slot +14](../src/f/func_0893EBB8.cpp). With `08A47F04`, `+18` calls `+14`, which passes the receiver, the first two source words and two zeros to [slot +10](../src/f/func_0897581C.cpp).
+
+[0893E914](../src/f/func_0893E914.cpp) sets `08A47364` and calls `+34`. This clears `+8` and `+C`, clearing `+4` only if the resource was present. [089757B8](../src/f/func_089757B8.cpp) then installs `08A47F04` and calls its own `+34`. That reset preserves `+4` and sets `+C` to 1.0. Try a null resource and a nonzero word at `+4` to see the difference.
+
+[0888BA68](../src/f/func_0888BA68.c) initializes the object at `+970` via [088A75FC](../src/f/func_088A75FC.cpp). [0888DC04](../src/f/func_0888DC04.cpp) passes this address and zero to `088A786C`, which calls slot `+58` of `08A45A4C`. [088A7810](../src/f/func_088A7810.cpp) takes the same slot of the child at `+470`, now in table `08A45B24`. In a separate caller, `0888EA30`, the instruction at `0888ECD8` calls slot `+10` of the outer object. `088A787C` calls [088A78D4](../src/f/func_088A78D4.c), stores the address of `+440` at `+814` and forwards the second argument to the child's `+10`. The caller ignores the result. The original return type is unknown.
+
+[089090B8](../src/f/func_089090B8.c) installs `08A46820` at `+8`. Slot `+1C` forwards the context to [slot +18](../src/f/func_089096C0.c), which returns zero. The adjacent destructor belongs to [another table](../src/f/func_08909240.c), `08A467E4`. For a non-null receiver it calls [08980154](../src/f/func_08980154.c) with zero and releases the receiver only if the low half of the flag is positive as a signed 16-bit value.
+
+All seven callers of `08980154` use the [same declaration](../include/view_08980154.h). The routine returns its receiver and sign-extends the low half of the flag. The [release function](../src/f/func_0880416C.cpp) takes the pointer in `a0` and passes it unchanged to `0881E77C`. Its C linkage and `throw()` match the previous build. Twenty callers used to declare `int(s32)` and ignore the result. Four [forward the second argument](../src/f/func_0880FC44.cpp) and sixteen [release the receiver](../src/f/func_0885A2F0.c). Those callers now pass a pointer. The changes to existing declarations add no matched bytes. Some older callers elsewhere still declare an integer return or no arguments. The original source types remain unknown.
+
+For the [animation test](discoveries.md#-an-animation-can-advance-when-the-game-skips-its-draw-call), locate the child at `+50` and its table pointer at `+D0`. The draw routine allocates 96 stack bytes. Its matrix starts 16 bytes into the frame and occupies 64 bytes. The local padding accounts for the remaining 16 bytes. The instructions establish the offsets but leave the original local types unknown.
+
+Run this Python 3 check from the repository root. It follows the nine pointers and two calls, checks the six jump endings and adds up the sizes in the function list. Expect `11 520`.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+rows = Path("config/UCES-00995/functions.tsv").read_text().splitlines()
+sizes = {int(a, 16): int(z, 16) for a, z, _ in
+         (line.split() for line in rows if line.startswith("0x"))}
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+ranges = [
+    (0x0893ECB8, 84, [0x08A4737C, 0x08A47398]),
+    (0x088A786C, 104, [0x0888DCC8, 0x08A45A5C]),
+    (0x0890938C, 108, [0x08A4683C, 0x08A467EC]),
+    (0x089CCB28, 108, [0x089CD570, 0x08A48E50]),
+    (0x0897592C, 116, [0x08A47F18, 0x08A47F1C, 0x08A47F38]),
+]
+for start, size, sites in ranges:
+    address = start
+    for site in sites:
+        value = word(site)
+        if site in (0x0888DCC8, 0x089CD570):
+            assert value >> 26 == 3
+            value = (value & 0x03FFFFFF) << 2
+        assert value == address
+        if address != start:
+            assert word(address - 8) == (25 << 21) | 8  # jr t9
+            assert word(address - 4) == 0
+        address += sizes[address]
+    assert address == start + size
+print(sum(len(sites) for _, _, sites in ranges), sum(size for _, size, _ in ranges))
+```
+
+</details>
+
 ## Matching a function
 
 ```sh

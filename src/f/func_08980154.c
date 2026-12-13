@@ -1,4 +1,4 @@
-#include "common.h"
+#include "view_08980154.h"
 
 extern u8 D_08A480F0[];
 void func_0880416C(void *);
@@ -9,11 +9,11 @@ typedef struct {
     u8 *unk_08;
 } T;
 
-T *func_08980154(T *arg0, s16 arg1) {
+void *func_08980154(void *arg0, s16 release) {
     if (arg0 != NULL) {
-        arg0->unk_08 = D_08A480F0;
+        ((T *)arg0)->unk_08 = D_08A480F0;
         func_089801AC((s32)arg0);
-        if (arg1 > 0) {
+        if (release > 0) {
             func_0880416C(arg0);
         }
     }

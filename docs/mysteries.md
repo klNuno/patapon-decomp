@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 61 open questions, 47 concern Patapon 1 (1 to 9 and 24 to 61), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 61 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 62 open questions, 48 concern Patapon 1 (1 to 9 and 24 to 62), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 62 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -51,6 +51,7 @@ Of the 61 open questions, 47 concern Patapon 1 (1 to 9 and 24 to 61), 6 concern 
 - [ ] 59. Which callback runs when [two loading steps finish in one update](discoveries.md#-two-loading-steps-can-finish-in-one-update) during play? Record the controller slot at `+0x5C34`, the state at `+0x151C` and the first visible change on screen. Does the game draw anything between states 3 and 5?
 - [ ] 60. When an object has several [fire points](discoveries.md#-the-closest-fire-point-can-lose-the-draw), which one shows the first flame in play? Record the closest index at `0x08889350`, the drawn index at `0x0888941C` and the name passed at `0x08889830`. Compare the first visible frame when the two indices differ.
 - [ ] 61. Which requests use each end of the [shared memory pool](discoveries.md#-two-handles-share-one-pool-of-memory) during a mission load? For each call to `0x0885FB2C`, log the flag and the handles at `+0x10` and `+0x18` on return. Follow the next allocation through each handle and compare the callers, sizes and lifetimes of the two sets of blocks.
+- [ ] 62. Does any screen keep an [animation running while it skips the draw call](discoveries.md#-an-animation-can-advance-when-the-game-skips-its-draw-call)? Log the object addresses at `089CCB28` and `089CCB40`. For the same object, watch the child at `+0x50` and record its word at `+0x44` and frame position at `+0x54`. When the high byte becomes nonzero again, compare the next frame index with the last one drawn.
 
 ## Patapon 2
 

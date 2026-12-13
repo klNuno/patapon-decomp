@@ -1,4 +1,4 @@
-#include "common.h"
+#include "view_08980154.h"
 
 typedef struct Unk_0898B780 {
     u8 pad_00[0x8];
@@ -10,7 +10,6 @@ typedef struct Unk_0898B780 {
 
 void func_0880416C(void *);
 void func_089458C8(void *, s32);
-void func_08980154(Unk_0898B780 *, s32);
 void func_0898C0C4(void *, s32);
 extern u8 D_08A483EC[];
 extern u8 D_08A48298[];

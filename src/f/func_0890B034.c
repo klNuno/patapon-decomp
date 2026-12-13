@@ -7,7 +7,7 @@ typedef struct {
     u8 unk_EE018;
 } T;
 
-extern int func_0880416C(s32);
+extern void func_0880416C(void *);
 void func_0890AE44(void *, s16);
 void func_0890AFD0(void *, s16);
 
@@ -18,7 +18,7 @@ T *func_0890B034(T *arg0, s16 arg1) {
             func_0890AFD0(&arg0->unk_04, 0);
         }
         if (arg1 > 0) {
-            func_0880416C((s32)arg0);
+            func_0880416C(arg0);
         }
     }
     return arg0;

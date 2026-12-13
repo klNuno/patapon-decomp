@@ -1,4 +1,4 @@
-#include "common.h"
+#include "view_08980154.h"
 
 typedef struct {
     u8 pad_00[8];
@@ -7,7 +7,6 @@ typedef struct {
 
 extern u8 D_08A46820[];
 void func_0880416C(void *);
-void func_08980154(void *, s32);
 
 T *func_08909330(T *arg0, s16 arg1) {
     if (arg0 != NULL) {

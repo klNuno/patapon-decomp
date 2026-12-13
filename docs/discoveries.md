@@ -38,6 +38,7 @@ Mission scripts
 - 🆕 [Adding the same keyword twice replaces both texts](#-adding-the-same-keyword-twice-replaces-both-texts). A script can also put braces around the first text and leave the second one alone.
 
 Positioning
+- 🆕 [An animation can advance when the game skips its draw call](#-an-animation-can-advance-when-the-game-skips-its-draw-call). The counter reached 3.5 with or without a draw call.
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
 - 🆕 [A rectangle can reach full size before the game places its contents](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). The two steps can fall on separate updates when the timer lands exactly on its limit.
 - 🆕 [Two short updates can delay the first two items](#-two-short-updates-can-delay-the-first-two-items). The list gets the whole step that takes the timer past its limit.
@@ -872,6 +873,83 @@ To check the model against the instructions, start at `0x088F09CC` with a zeroed
 </details>
 
 ## Positioning
+
+### 🆕 An animation can advance when the game skips its draw call
+
+In a test with five frames, the counter went from 2.5 to 3.5 even when the game sent no frame to the graphics buffer. Setting the high byte to 1 let it send frame 3 for the same step. A looping animation also got to frame 4, the last frame. It went back to frame 1 only when a step took it past 4.
+
+📖 We traced the European instructions on sample objects. [Question 62](mysteries.md#patapon-1) asks where this happens in play.
+
+<details><summary>Technical details</summary>
+
+[089CC4F8](../src/f/func_089CC4F8.cpp) puts table `08A48E44` at object offset `+28` and [initializes a child](../src/f/func_08865EE0.c) at `+50`. The child has table `08A44B70` at `+80`. Offsets marked with `+` are hexadecimal. [089CCA0C](../src/f/func_089CCA0C.cpp) supplies the two coordinates at `+E0` and `+E4` and [binds a source](../src/f/func_08865FEC.c) to the child.
+
+[089CD504](../src/f/func_089CD504.cpp) passes the pointer at node offset `+8` and the tick count to [089CCB28](../src/f/func_089CCB28.cpp). Child slot `+C` calls [08866058](../src/f/func_08866058.cpp). If the source at child offset `+40` and its first word are nonzero, the routine passes the old integer frame to `0893E4E4`, then adds the rate times [ticks divided by 4,800](../src/f/func_08866564.c) to the float at `+54`. Only a value strictly above `+5C` triggers a reset. With `+50` set it takes the value at `+58` and discards any excess. Otherwise it stops at `+5C`.
+
+Object slot `+C` calls [089CCB40](../src/f/func_089CCB40.cpp). It puts the coordinates in elements 12 and 13 of an identity matrix and [copies all 16 floats](../src/f/func_08864E80.c) into the child. Child slot `+10` calls [0886615C](../src/f/func_0886615C.c). A zero high byte at `+44` stops it here, after the matrix copy. Otherwise it checks the source again and passes the current integer frame to [0893E71C](../src/f/func_0893E71C.cpp). For source table `08A47F04`, [slot +3C](../src/f/func_089759A0.cpp) looks up [the frame address](../src/f/func_088CB0F8.c) and calls [08859B80](../src/f/func_08859B80.c) to write the command.
+
+To repeat the trace, zero the test memory and use these inputs. Use independent runs for each row.
+
+1. Call `089CC4F8(object, 0, 0)` with `088CE4F4` skipped. Set the two coordinates to 7.5 and -3. Use a list with one node in `089CD504`, with the sentinel at list offset `+6C`. Have each point to the other at offset `+4` and put the object at node offset `+8`.
+2. Give the source table `08A47F04` at `+10` and a pointer to a holder at zero. Point holder offset `+10` to a table with one entry (entry address at `+10`, count at `+14`). Put a pointer to the five frame addresses at entry offset zero, count 5 at `+4` and [rate 4.0](../src/f/func_088CB068.c) at `+8`. Use addresses `0x80000` through `0x80040` in steps of 16 bytes.
+3. Call `08865FEC(child, source, 1)`. Set the child floats at `+54`, `+58` and `+5C` to 2.5, 1 and 4. Set `+44` and `+50` from the row. Call `089CD504(list, ticks)` then `089CCB40(object)`. Skip the graphics state calls in `0886615C` and `089759A0`, keeping the calls to `0893E71C`, `088CB02C`, `088CB0F8` and `08859B80`. Return a 20-byte buffer from `088147A4` and stop buffer submission at `088147E0`. Record the argument to `08859B80` and check its low half in the fourth buffer word.
+
+| Ticks | Loop | Word at `+44` | Position after update | Address sent |
+| ---: | ---: | --- | ---: | --- |
+| 1,200 | 1 | `00FFFFFF` | 3.5 | None |
+| 1,200 | 1 | `01000000` | 3.5 | `80030` |
+| 1,800 | 1 | `FFFFFFFF` | 4 | `80040` |
+| 2,400 | 0 | `FFFFFFFF` | 4 | `80040` |
+| 2,400 | 1 | `FFFFFFFF` | 1 | `80010` |
+
+Run this Python 3 example from the repository root. It checks the calls, table entries and constants in your European executable, then models the five rows. It prints `Five cases passed`.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+def call(address):
+    instruction = word(address)
+    assert instruction >> 26 == 3
+    return (instruction & 0x03FFFFFF) << 2
+
+assert call(0x089CD570) == 0x089CCB28
+assert word(0x08A48E44 + 12) == 0x089CCB40
+assert word(0x08A44B70 + 12) == 0x08866058
+assert word(0x08A44B70 + 16) == 0x0886615C
+assert word(0x08A47F04 + 0x28) == 0x08975BD4
+assert word(0x08A47F04 + 0x3C) == 0x089759A0
+assert call(0x08866098) == 0x0893E4E4
+assert call(0x088660C4) == 0x08866564
+assert call(0x088661F8) == 0x0893E71C
+divisor = word(0x088660C8) & 0xFFFF
+mask = (word(0x08866170) & 0xFFFF) << 16
+assert (divisor, mask) == (4800, 0xFF000000)
+
+# Model the test cases with exactly representable inputs.
+frames = [0x80000 + 16 * i for i in range(5)]
+def sample(ticks, loop, color):
+    position = 2.5 + 4 * (ticks / divisor)
+    if position > 4:
+        position = 1 if loop else 4
+    return position, frames[int(position)] if color & mask else None
+
+assert sample(1200, True, 0x00FFFFFF) == (3.5, None)
+assert sample(1200, True, 0x01000000) == (3.5, 0x80030)
+assert sample(1800, True, -1) == (4, 0x80040)
+assert sample(2400, False, -1) == (4, 0x80040)
+assert sample(2400, True, -1) == (1, 0x80010)
+print("Five cases passed")
+```
+
+</details>
 
 ### 🆕 Code 3 can put a point halfway down the left edge
 

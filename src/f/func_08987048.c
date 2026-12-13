@@ -1,8 +1,7 @@
-#include "common.h"
+#include "view_08980154.h"
 
 void func_0880416C(void *);
 s32 func_089458C8(s32, s16);
-void func_08980154(void *, s32);
 s32 func_0898C0C4(s32, s16);
 extern u8 D_08A48298[];
 

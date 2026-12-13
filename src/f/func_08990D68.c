@@ -1,7 +1,7 @@
 typedef short s16;
 typedef int s32;
 
-extern int func_0880416C(s32);
+extern void func_0880416C(void *);
 extern int func_08990DC4(s32);
 
 s32 func_08990D68(s32 arg0, s16 arg1) {
@@ -13,7 +13,7 @@ s32 func_08990D68(s32 arg0, s16 arg1) {
             func_08990DC4(temp_a0);
         }
         if (arg1 > 0) {
-            func_0880416C(arg0);
+            func_0880416C((void *)arg0);
         }
     }
     return arg0;
