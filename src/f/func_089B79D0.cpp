@@ -1,10 +1,6 @@
-#include "common.h"
+#include "vector_08854CD8.h"
 
 extern "C" {
-
-typedef struct {
-    f32 unk_00, unk_04, unk_08, unk_0C;
-} V4;
 
 typedef struct {
     V4 unk_00[4];
@@ -33,7 +29,6 @@ extern V4 D_089F2020[];
 extern V4 D_089F2160[];
 extern char D_089F21A0[][0x10];
 
-void func_08854CD8(V4 *, V4 *, V4 *);
 void func_08854D48(V4 *, char *, void *);
 void func_08855354(M_089CA16C *);
 s32 func_08856400(s32);

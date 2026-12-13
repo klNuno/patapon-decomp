@@ -1,4 +1,5 @@
 #include "object_08931CEC.h"
+#include "vector_08854CD8.h"
 
 extern "C" {
 
@@ -26,13 +27,6 @@ struct V_0898E100 {
 
 typedef struct {
     f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-} V4;
-
-typedef struct {
-    f32 unk_00;
     u8 pad_04[0x10];
     f32 unk_14;
     u8 pad_18[0x10];
@@ -42,7 +36,11 @@ typedef struct {
 
 class T {
 public:
-    u8 pad_00[0x80];
+    u8 pad_00[0x30];
+    V4 unk_30;
+    u8 pad_40[4];
+    s32 unk_44;
+    u8 pad_48[0x38];
     virtual void unk_08();
     virtual void unk_0C();
 };
@@ -64,7 +62,6 @@ typedef struct {
 
 extern V4 D_089EE200[];
 extern u8 D_089EE1F0[];
-void func_08854CD8(V4 *, V4 *, V4 *);
 s32 func_08856400(V_0898E100 *);
 extern int func_08864E80(char *, char *);
 void func_08866B54(void *, s32, s32);
@@ -85,7 +82,7 @@ void func_0898E690(S *arg0, u32 arg1)
 
     arg0->unk_10.unk_0C();
     if (arg0->unk_E0 != 0) {
-        func_08854CD8(&b.unk_00, (V4 *)&arg0->unk_10.pad_00[0x30], D_089EE200);
+        func_08854CD8(&b.unk_00, &arg0->unk_10.unk_30, D_089EE200);
         func_08931CEC(a, (T_08931CEC *)arg0->unk_00->unk_1040, 0x82, NULL, &b.unk_00, NULL, D_089EE1F0);
         arg0->unk_E0 = 0;
     }
@@ -104,7 +101,7 @@ void func_0898E690(S *arg0, u32 arg1)
         c.unk_28 = x;
         func_08864E80((char *)p, (char *)&c);
         V_0898E100 e(1.0f, 1.0f, 1.0f, x);
-        *(s32 *)&arg0->unk_10.pad_00[0x44] = func_08856400(&e);
+        arg0->unk_10.unk_44 = func_08856400(&e);
     } else {
         p = &arg0->unk_10;
         func_08866B54(&d, 0, func_08866B80(p, 0));
@@ -116,7 +113,7 @@ void func_0898E690(S *arg0, u32 arg1)
         d.unk_28 = 1.0f;
         func_08864E80((char *)&arg0->unk_10, (char *)&d);
         V_0898E100 f(1.0f, 1.0f, 1.0f, 1.0f);
-        *(s32 *)&arg0->unk_10.pad_00[0x44] = func_08856400(&f);
+        arg0->unk_10.unk_44 = func_08856400(&f);
     }
 }
 

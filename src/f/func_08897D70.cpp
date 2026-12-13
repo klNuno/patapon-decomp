@@ -1,10 +1,6 @@
-#include "common.h"
+#include "vector_08854CD8.h"
 
 extern "C" {
-
-typedef struct {
-    f32 unk_00, unk_04, unk_08, unk_0C;
-} V4;
 
 typedef struct {
     s32 unk_00;
@@ -87,7 +83,6 @@ void func_08888DF0(It *, It *);
 void func_08888E00(It *);
 void func_088F5D44(A2 *, A0 *, void *, void *, s32, f32);
 void func_08854F60(f32, V4 *, V4 *);
-void func_08854CD8(V4 *, V4 *, V4 *);
 s32 func_0885AB7C(s32, s32, s32);
 extern s32 func_088A85E8(s32);
 H *func_08877444(u8 *);

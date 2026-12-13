@@ -1,11 +1,4 @@
-#include "common.h"
-
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} V_088E8A5C;
+#include "vector_08854CD8.h"
 
 typedef struct {
     u8 pad_00[0x36B10];
@@ -19,7 +12,6 @@ typedef struct {
 
 void func_08852F00(void *, s32);
 s32 *func_0885356C(void *, s32, s32, s32);
-void func_0888FEB4(s32, V_088E8A5C *);
 s32 func_08894FBC(s32, s32, s32);
 s32 func_08899E18(s32, s32);
 
@@ -30,7 +22,7 @@ void func_088E8A5C(A_088E8A5C *arg0, void *arg1) {
     f32 *d;
     W_088E8A5C *w;
     s32 r;
-    V_088E8A5C v;
+    V4 v;
     f32 x;
     f32 y;
 
@@ -46,9 +38,9 @@ void func_088E8A5C(A_088E8A5C *arg0, void *arg1) {
             x = *c;
             v.unk_00 = x;
             v.unk_04 = y;
-            v.unk_08 = 0;
-            v.unk_0C = 0;
-            func_0888FEB4(r, &v);
+            v.unk_08 = 0.0f;
+            v.unk_0C = 0.0f;
+            func_0888FEB4((List_0888FEB4 *)r, &v);
         }
     }
     func_08852F00(arg1, 0);

@@ -1,10 +1,7 @@
 #include "object_08931CEC.h"
+#include "vector_08854CD8.h"
 
 extern "C" {
-
-struct V4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
 
 struct Msg {
     s32 unk_00;
@@ -52,11 +49,11 @@ struct Context {
     s32 unk_14C0;
 };
 
-struct P {
+struct Part_0889EDF0 {
     u8 pad_00[0x90];
-    V4 unk_90;
+    V4 unk_90 __attribute__((aligned(16)));
     u8 pad_A0[0x10];
-    V4 unk_B0;
+    V4 unk_B0 __attribute__((aligned(16)));
     u8 pad_C0[0x34C];
     s32 unk_40C;
     u8 pad_410[8];
@@ -78,7 +75,7 @@ struct Actor_0889EDF0 {
     u8 pad_3A4[8];
     u8 unk_3AC;
     u8 pad_3AD[0x943];
-    P unk_CF0;
+    Part_0889EDF0 unk_CF0;
 };
 
 extern const f32 D_089DD508[];
@@ -100,15 +97,14 @@ void func_08898574(Actor_0889EDF0 *, s32, s32);
 f32 *func_08992A3C(void *, s32);
 s32 func_0889F5DC(u32, void *, void *);
 s32 func_08899DC0(char *, s32, s32);
-void func_08854CD8(V4 *, V4 *, V4 *);
 
 s32 func_0889EDF0(u32 arg0, Actor_0889EDF0 *arg1, void *arg2) {
     Msg msg;
     s32 result[3];
-    V4 pos;
-    V4 scale;
-    V4 rot;
-    V4 add;
+    V4 pos __attribute__((aligned(16)));
+    V4 scale __attribute__((aligned(16)));
+    V4 rot __attribute__((aligned(16)));
+    V4 add __attribute__((aligned(16)));
     State *p = arg1->unk_114;
     s32 code = func_08992D48(p->unk_14);
     if (func_088F5BA0((char *)arg1->unk_114)) {
@@ -126,24 +122,24 @@ s32 func_0889EDF0(u32 arg0, Actor_0889EDF0 *arg1, void *arg2) {
         }
         func_0889D88C((u8 *)&arg1->unk_CF0, 5, 1);
         f32 k = D_089DD508[0];
-        pos.x = ((volatile V4 *)&arg1->unk_CF0.unk_90)->x;
-        pos.y = ((volatile V4 *)&arg1->unk_CF0.unk_90)->y;
-        pos.z = ((volatile V4 *)&arg1->unk_CF0.unk_90)->z;
-        pos.w = ((volatile V4 *)&arg1->unk_CF0.unk_90)->w;
-        pos.y += k;
-        pos.x += D_089FA990[0] * (k * ((f32)(func_0882160C() & 0xFFFF) / 65536.0f - 0.5f));
-        pos.y += D_089FA990[0] * (k * ((f32)(func_0882160C() & 0xFFFF) / 65536.0f - 0.5f));
-        scale.x = 5.0f;
-        scale.y = 5.0f;
-        scale.z = 1.0f;
-        scale.w = 1.0f;
+        pos.unk_00 = ((volatile V4 *)&arg1->unk_CF0.unk_90)->unk_00;
+        pos.unk_04 = ((volatile V4 *)&arg1->unk_CF0.unk_90)->unk_04;
+        pos.unk_08 = ((volatile V4 *)&arg1->unk_CF0.unk_90)->unk_08;
+        pos.unk_0C = ((volatile V4 *)&arg1->unk_CF0.unk_90)->unk_0C;
+        pos.unk_04 += k;
+        pos.unk_00 += D_089FA990[0] * (k * ((f32)(func_0882160C() & 0xFFFF) / 65536.0f - 0.5f));
+        pos.unk_04 += D_089FA990[0] * (k * ((f32)(func_0882160C() & 0xFFFF) / 65536.0f - 0.5f));
+        scale.unk_00 = 5.0f;
+        scale.unk_04 = 5.0f;
+        scale.unk_08 = 1.0f;
+        scale.unk_0C = 1.0f;
         if (func_0882160C() % 2 == 0) {
-            scale.x *= -1.0f;
+            scale.unk_00 *= -1.0f;
         }
-        rot.x = 0.0f;
-        rot.y = 0.0f;
-        rot.z = 0.0f;
-        rot.w = 1.0f;
+        rot.unk_00 = 0.0f;
+        rot.unk_04 = 0.0f;
+        rot.unk_08 = 0.0f;
+        rot.unk_0C = 1.0f;
         func_08931CEC(result, (T_08931CEC *)func_0893D420(&arg1->unk_378, 1), 26, NULL, &pos, &rot, &scale);
         func_08898574(arg1, func_0882160C() % 2 == 0 ? 1 : 2, 0);
         return 1;
@@ -169,9 +165,9 @@ s32 func_0889EDF0(u32 arg0, Actor_0889EDF0 *arg1, void *arg2) {
     if (r != NULL && r->unk_0C->unk_48) {
         return func_0889F5DC(arg0, arg1, arg2);
     }
-    P *q = &arg1->unk_CF0;
+    Part_0889EDF0 *q = &arg1->unk_CF0;
     if (func_08899DC0(arg1->unk_390, arg1->unk_3A0->unk_14C0, 3)) {
-        f32 y = arg1->unk_CF0.unk_90.y;
+        f32 y = arg1->unk_CF0.unk_90.unk_04;
         f32 h = D_089FA994[0];
         f32 sign;
         if (h > y) {
@@ -184,12 +180,12 @@ s32 func_0889EDF0(u32 arg0, Actor_0889EDF0 *arg1, void *arg2) {
             f32 m = D_089FA998[0];
             f32 v = x > m ? m : (x < 0.0f ? 0.0f : x);
             v /= m;
-            add.x = 0.0f;
-            add.y = D_089FA99C[0] * (sign * (v * v));
-            add.z = 0.0f;
-            add.w = 0.0f;
+            add.unk_00 = 0.0f;
+            add.unk_04 = D_089FA99C[0] * (sign * (v * v));
+            add.unk_08 = 0.0f;
+            add.unk_0C = 0.0f;
             func_08854CD8(&q->unk_B0, &q->unk_B0, &add);
-            q->unk_B0.w = 0.0f;
+            q->unk_B0.unk_0C = 0.0f;
         }
     }
     return 0;
