@@ -6,11 +6,22 @@ typedef struct {
 } Pair;
 
 typedef struct {
+    u8 pad_00[0xCC];
+    s32 unk_CC[2];
+    u8 pad_D4[0x124 - 0xD4];
+    u32 unk_124[3];
+    u8 pad_130[4];
+    u32 unk_134[3];
+    u8 pad_140[0x10];
+} Block;
+
+typedef struct {
     u8 pad_00[0x1D6C];
-    char unk_1D6C[0x1EBC - 0x1D6C];
+    Block unk_1D6C;
     u32 unk_1EBC;
     f32 unk_1EC0;
-    u8 pad_1EC4[0x43C0 - 0x1EC4];
+    s32 unk_1EC4;
+    u8 pad_1EC8[0x43C0 - 0x1EC8];
     u8 unk_43C0[0x20004 - 0x43C0];
     f32 unk_20004;
 } S;
@@ -71,11 +82,11 @@ void func_0895587C(void *arg0) {
     obj->unk_1EBC = field(&p, buf, 1);
     func_0894DB50(obj->unk_43C0, 0);
     obj->unk_1EC0 = obj->unk_20004;
-    func_0894CB08(obj->unk_1D6C, 0, 0);
-    func_0894CB08(obj->unk_1D6C, 1, 0);
-    func_0894D014(obj->unk_1D6C, 2, 8);
-    func_0894D028(obj->unk_1D6C, 4, 30);
-    func_0894D03C(obj->unk_1D6C, 4, 30);
-    func_0894D00C(obj->unk_1D6C, 1);
+    func_0894CB08(&obj->unk_1D6C, 0, 0);
+    func_0894CB08(&obj->unk_1D6C, 1, 0);
+    func_0894D014((char *)&obj->unk_1D6C, 2, 8);
+    func_0894D028((char *)&obj->unk_1D6C, 4, 30);
+    func_0894D03C((char *)&obj->unk_1D6C, 4, 30);
+    func_0894D00C((char *)obj + 0x1D6C, 1);
     func_0894DB50(obj->unk_43C0, 0);
 }
