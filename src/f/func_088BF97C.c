@@ -18,7 +18,7 @@ typedef struct {
 
 extern char D_089FB5CC[];
 extern char D_089FB5E0[];
-void func_0881F5C0(void *, s32, s32);
+void *func_0881F5C0(void *, s32, u32);
 void func_088BFA7C(void *, ...);
 void func_088BFAA4(Table *);
 
