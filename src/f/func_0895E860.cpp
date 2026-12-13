@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -13,8 +13,7 @@ typedef struct {
     u8 unk_36C[0x4];
 } T0895E860;
 
-s32 func_0886095C(void);
-u8 func_08863E94(s32, s32);
+s32 func_08863E94(char *, s32);
 s32 func_0895C054(void *);
 s32 func_0895C9DC(void *);
 s32 func_0895D0F4(void *);
@@ -26,7 +25,7 @@ static inline bool h_0895E860(T0895E860 *arg0) {
     if (id < 0) {
         return 0;
     }
-    return func_08863E94(func_0886095C(), id) == 0;
+    return (u8)func_08863E94((char *)func_0886095C(), id) == 0;
 }
 
 s32 func_0895E860(T0895E860 *arg0) {

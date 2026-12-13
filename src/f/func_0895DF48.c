@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u8 pad_00[0x1C];
@@ -23,7 +23,6 @@ typedef struct {
     s32 unk_04;
 } M_0895DA0C;
 
-u8 *func_0886095C(void);
 s32 func_08863E94(char *, s32);
 s32 func_08864354(Obj_08864024 *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, s32 arg5, s32 arg6);
 s32 func_0895B250(void *, M_0895DA0C *, s32);

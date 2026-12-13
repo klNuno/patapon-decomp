@@ -1,6 +1,5 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 extern "C" {
-void *func_0886095C(void);
 extern void func_08863F00(void *, char *);
 void func_08864024(void *, char *);
 extern char D_089F938C[];

@@ -1,4 +1,5 @@
 #include "buffer_0885DD94.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -31,12 +32,11 @@ typedef struct {
 
 void func_0880F3C8(S_0889A664 *, s32);
 void func_08810258(void *, s32);
-s32 func_0886095C(void);
-void func_08861924(s32, char *, s32);
-s32 func_088619B0(s32, s32);
-s32 func_08861E28(s32, char *, s32);
-void func_0886207C(s32, s32, s32);
-s32 func_088623D4(s32, s32, char *, s32, s32, char *);
+void func_08861924(void *, char *, s32);
+s32 func_088619B0(char *, s32);
+s32 func_08861E28(void *, char *, s32);
+void func_0886207C(void *, s32, s32);
+s32 func_088623D4(void *, s32, char *, s32, s32, char *);
 u8 *func_088860C0(void *);
 void func_088860C8(void *);
 s32 func_088860D0(void *);
@@ -60,11 +60,11 @@ void func_0891EE14(O *arg0) {
     arg0->unk_16C0.unk_04 = 1;
     arg0->unk_169C = func_088860C0(arg0->unk_1550) + 0x58;
     if (func_088860C0(arg0->unk_1550) != NULL) {
-        func_0880F3C8(&t, func_088619B0(func_0886095C(), -1));
+        func_0880F3C8(&t, func_088619B0((char *)func_0886095C(), -1));
         func_0880F3C8(&s, func_088860D0(arg0->unk_1550));
         func_088860F4(&s, D_08A01A6C);
         func_088860F4(&s, func_088860C0(arg0->unk_1550) + 0x58);
-        func_0880F3C8(&temp, func_088619B0(func_0886095C(), -1));
+        func_0880F3C8(&temp, func_088619B0((char *)func_0886095C(), -1));
         func_08861924(func_0886095C(), D_08A01A70, -1);
         if (!(s.unk_00 & 1)) {
             data = (char *)&s + 1;

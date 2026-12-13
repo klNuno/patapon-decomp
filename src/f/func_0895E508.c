@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u8 pad_00[0x2C];
@@ -7,7 +7,6 @@ typedef struct {
     s32 unk_160, unk_164;
 } S;
 
-u8 *func_0886095C(void);
 u8 func_08864850(void *, s32, s32, s32);
 s32 sceMpegQueryStreamOffset(void *, void *, s32 *);
 s32 sceMpegQueryStreamSize(void *, s32 *);

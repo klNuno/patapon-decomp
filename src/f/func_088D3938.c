@@ -1,4 +1,5 @@
 #include "buffer_0885DD94.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u8 unk_00;
@@ -19,7 +20,6 @@ typedef struct {
 
 void func_0880F3C8(Str_088D3938 *, void *);
 void func_08810258(Str_088D3938 *, s32);
-void *func_0886095C(void);
 void func_08861924(void *, void *, s32);
 void *func_088619B0(void *, s32);
 s32 func_08861E28(void *, void *, s32);

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u8 pad_00[0x20];
@@ -21,9 +21,8 @@ typedef struct {
     u8 unk_36C[4];
 } S;
 
-s32 func_0886095C(void);
 s32 func_08861FFC(char *, s32, s32);
-u32 func_088647DC(s32, s32);
+s32 func_088647DC(void *, s32);
 void func_0895BB40(S *);
 void func_0895BB48(S *);
 void func_0895D1BC(void *, s32);
@@ -64,7 +63,7 @@ s32 func_0895EA7C(S *arg0) {
     }
     n = sceMpegRingbufferAvailableSize(arg0->unk_34);
     if (n != 0) {
-        t = func_088647DC(func_0886095C(), arg0->unk_2C) >> 11;
+        t = (u32)func_088647DC(func_0886095C(), arg0->unk_2C) >> 11;
         x = sceMpegRingbufferPut(arg0->unk_34, n >= t ? t : n, n) << 11;
     } else {
         x = 0;

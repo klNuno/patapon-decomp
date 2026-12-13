@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u8 pad_00[0x131800];
@@ -18,10 +18,9 @@ typedef struct {
     u32 unk_430;
 } Obj_0895E730;
 
-extern s32 func_0886095C(void);
-s32 func_08863E94(s32, s32);
-void func_08864658(s32, s32, u32);
-void func_088646D4(s32, s32, s32, s32);
+s32 func_08863E94(char *, s32);
+void func_08864658(char *, s32, s32);
+void func_088646D4(void *, s32, s32, s32);
 void func_0895C8D8(void *);
 s32 sceMpegFlushAllStream(void *);
 
@@ -30,9 +29,9 @@ void func_0895E730(Obj_0895E730 *arg0, s32 arg1) {
     u32 n;
 
     if (arg1 == 0) {
-        if (func_08863E94(func_0886095C(), arg0->unk_2C) == 0) {
+        if (func_08863E94((char *)func_0886095C(), arg0->unk_2C) == 0) {
             size = arg0->unk_164 - arg0->unk_160;
-            func_08864658(func_0886095C(), arg0->unk_2C, size);
+            func_08864658((char *)func_0886095C(), arg0->unk_2C, size);
             sceMpegFlushAllStream(arg0->unk_30);
             func_0895C8D8(arg0->unk_194);
             arg0->unk_430 = 0x263;

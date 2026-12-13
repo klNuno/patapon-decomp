@@ -1,13 +1,12 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u8 pad_00[0x2C];
     s32 unk_2C;
 } T0895E290;
 
-extern s32 func_0886095C(void);
-u32 func_088647DC(s32, s32);
-s32 func_08864850(s32, s32, void *, u32);
+s32 func_088647DC(void *, s32);
+s32 func_08864850(void *, s32, void *, u32);
 
 s32 func_0895E290(void *arg0, s32 arg1, T0895E290 *arg2) {
     s32 temp;

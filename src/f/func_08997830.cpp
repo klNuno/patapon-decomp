@@ -1,13 +1,11 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 struct Obj_08998D30;
 struct S_089C56F4;
-struct O_089B4374;
 
 extern s32 func_088148F0(s32, s32);
-O_089B4374 *func_0886095C(void);
-void func_088648E4(O_089B4374 *, s32);
+void func_088648E4(char *, s32);
 s32 func_08877434(s32, s32);
 void func_08995054(void *);
 void func_089992CC(Obj_08998D30 *);
@@ -134,6 +132,6 @@ void func_08997830(Unk4BD70 *arg0)
     arg0->unk_4BD51 = 0;
     arg0->unk_00->func_3C(1);
     scePowerSetClockFrequency350(222, 222, 111);
-    func_088648E4(func_0886095C(), 0);
+    func_088648E4((char *)func_0886095C(), 0);
 }
 }

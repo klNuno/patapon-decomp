@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "commit": "c103000",
+ "commit": "c482a6a",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function of BOOT.BIN .text (config/<VERSION>/functions.tsv). asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {

@@ -1,4 +1,5 @@
 #include "buffer_0885DD94.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -53,7 +54,6 @@ s32 func_08858BA8(void);
 void func_088601C4(void *);
 s32 func_088602A0(char *);
 s32 func_088602A8(char *);
-u8 *func_0886095C(void);
 s32 func_08861E28(void *, char *, s32);
 s32 func_08861FFC(char *, s32, s32);
 void func_0886207C(void *, s32, s32);

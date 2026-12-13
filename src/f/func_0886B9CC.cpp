@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -48,7 +48,6 @@ typedef struct {
 } G;
 
 typedef struct A_0886D70C A_0886D70C;
-typedef struct O_089B4374 O_089B4374;
 typedef struct T T;
 typedef struct Unk_0887BF48 Unk_0887BF48;
 
@@ -76,8 +75,7 @@ extern void *D_08AD2070[];
 
 s32 func_088148F0(s32, s32);
 s32 func_088586E8(void);
-void *func_0886095C(void);
-void func_08864938(O_089B4374 *, s32);
+void func_08864938(char *, s8);
 void func_0886891C(void *, s32);
 s32 func_08868D9C(void *, s32, char *, s32);
 s32 *func_08868E8C(void *, s32, char *);
@@ -139,7 +137,7 @@ s32 func_0886B9CC(S_088CE840 *arg0, s32 arg1) {
         n = arg0->unk_1F4C;
         arg0->unk_1F4C = 0x10000;
         arg0->unk_3C(1);
-        func_08864938((O_089B4374 *)func_0886095C(), 1);
+        func_08864938((char *)func_0886095C(), 1);
         scePowerSetClockFrequency350(0xDE, 0xDE, 0x6F);
     } else {
         n = func_0886E580(arg0, arg1);
@@ -155,7 +153,7 @@ s32 func_0886B9CC(S_088CE840 *arg0, s32 arg1) {
             func_08926A9C((T *)func_089B53E4(func_088586E8()));
             func_0886891C(g, 2);
             arg0->unk_34();
-            func_08864938((O_089B4374 *)func_0886095C(), 0);
+            func_08864938((char *)func_0886095C(), 0);
             func_088698FC(g, D_089F9050, (void *)func_0888382C, 2, 0, 0, 0, 0, 1);
             scePowerSetClockFrequency350(0x14D, 0x14D, 0xA6);
             arg0->unk_1F49 = 0;

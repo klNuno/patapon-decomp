@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 struct Unk50 {
@@ -87,8 +87,7 @@ struct UnkObj {
 extern u8 *D_08AD1F14[];
 void *func_08827A50(s32, s32);
 s32 func_08858BA8(void);
-s32 func_0886095C(void);
-void func_088648E4(s32, s32);
+void func_088648E4(char *, s32);
 s32 func_08877434(s32, u32);
 extern void func_0896B980(char *);
 void func_08994FF0(void *);
@@ -111,7 +110,7 @@ inline u8 *func_00() {
 
 void func_0899708C(UnkObj *arg0) {
     u32 temp_00;
-    func_088648E4(func_0886095C(), 1);
+    func_088648E4((char *)func_0886095C(), 1);
     s32 temp = 0x14D;
     scePowerSetClockFrequency350(temp, temp, 0xA6);
     arg0->unk_00->func_3C(0);

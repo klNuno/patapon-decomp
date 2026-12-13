@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -12,7 +12,6 @@ typedef struct {
     T_08876B88 *unk_14A0;
 } S_08876B88;
 
-void *func_0886095C(void);
 void func_08863F00(void *, char *);
 void func_08864024(void *, char *);
 s32 func_0887744C(void *, char *, s32);

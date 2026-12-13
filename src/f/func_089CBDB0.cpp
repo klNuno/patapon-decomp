@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -33,8 +33,7 @@ typedef struct {
 } G_089CBDB0;
 
 s32 func_08860820(void *, s32);
-s32 func_0886095C(void);
-void func_08864938(s32, s32);
+void func_08864938(char *, s8);
 void func_088769AC(G2_089CBDB0 *);
 void func_089A8A7C(void *, s32);
 void func_089CC10C(void *);
@@ -58,7 +57,7 @@ s32 func_089CBDB0(Unk_089CBDB0 *arg0) {
     temp = (D_08AD1E28[0] != NULL ? D_08AD1E28[0] : NULL)->unk_42820;
     func_089A8A7C(temp->unk_2460, temp->unk_247C);
     func_088769AC(temp);
-    func_08864938(func_0886095C(), 1);
+    func_08864938((char *)func_0886095C(), 1);
     return 1;
 }
 

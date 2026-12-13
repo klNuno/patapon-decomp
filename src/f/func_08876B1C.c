@@ -1,9 +1,8 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern char D_089F9554[];
 
 void func_088226BC(char *, char *, ...);
-void *func_0886095C(void);
 extern void func_08863F00(void *, char *);
 s32 func_089A8B20(void *, s32);
 

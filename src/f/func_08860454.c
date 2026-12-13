@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct Unk Unk;
 
@@ -12,7 +12,6 @@ typedef struct {
 typedef Unk S_0885E0A4;
 
 void func_0885EEE8(S_0885E0A4 *);
-void *func_0886095C(void);
 s32 func_08861624(void *);
 
 void func_08860454(Unk2 *arg0)

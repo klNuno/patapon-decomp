@@ -1,4 +1,5 @@
 #include "file_request_08862AD4.h"
+#include "file_manager_0886095C.h"
 
 #ifdef __MWERKS__
 #pragma divbyzerocheck on
@@ -50,7 +51,6 @@ s32 func_08859C04(void);
 void func_0885A074(s32);
 void func_0885A0EC(char *arg0);
 void func_0885A0F8(S *arg0);
-u8 *func_0886095C(void);
 void func_088785B4(void *, u32);
 void func_0887C28C(s32);
 char *func_0887C590(char *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3);

@@ -1,4 +1,5 @@
 #include "object_089A6180.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     u32 unk_00;
@@ -9,12 +10,11 @@ typedef struct {
 void func_0880F3C8(S_089A6180 *, s32);
 void func_0880F440(void *, u8 *);
 void func_08810258(void *, s32);
-s32 func_0886095C(void);
-void func_08861924(s32, char *, s32);
-s32 func_088619B0(s32, s32);
-s32 func_08861E28(s32, char *, s32);
-void func_0886207C(s32, s32, s32);
-s32 func_088623D4(s32, s32, char *, s32, s32, char *);
+void func_08861924(void *, char *, s32);
+s32 func_088619B0(char *, s32);
+s32 func_08861E28(void *, char *, s32);
+void func_0886207C(void *, s32, s32);
+s32 func_088623D4(void *, s32, char *, s32, s32, char *);
 u8 *func_088860C0(void *);
 void func_088860C8(void *);
 s32 func_088860D0(void *);
@@ -33,7 +33,7 @@ void func_089A6180(O_089A6180 *arg0, Buffer_0885DD94 *arg1) {
 
     func_0880F440(arg0->unk_104, func_088860C0(arg0->unk_12C) + 0x58);
     if (func_088860C0(arg0->unk_12C) != NULL) {
-        func_0880F3C8(&t, func_088619B0(func_0886095C(), -1));
+        func_0880F3C8(&t, func_088619B0((char *)func_0886095C(), -1));
         func_0880F3C8(&s, func_088860D0(arg0->unk_12C));
         func_088860F4(&s, D_08A07308);
         func_088860F4(&s, func_088860C0(arg0->unk_12C) + 0x58);

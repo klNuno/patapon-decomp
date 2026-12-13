@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 
@@ -43,8 +43,7 @@ typedef struct {
 
 void func_0895BB40(Obj_0895E154 *);
 void func_0895BB48(Obj_0895E154 *);
-s32 func_0886095C(void);
-void func_0886455C(s32, s32, s32);
+void func_0886455C(void *, s32, s32);
 void func_0895C72C(u8 *);
 void func_0895BE10(u8 *);
 void sceMpegFreeAvcEsBuf(u8 *, void *);

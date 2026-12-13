@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 typedef struct {
     s32 unk_00;
@@ -17,15 +17,14 @@ typedef struct {
     void *unk_0C;
 } O_089B4374;
 
-O_089B4374 *func_0886095C(void);
 void func_08861534(O_089B4374 *);
 void func_088619D8(O_089B4374 *, s32);
 void func_0886186C(O_089B4374 *, void *);
 void func_08861924(O_089B4374 *, void *, s32);
 void func_088619D0(O_089B4374 *, void *);
 void func_088616AC(O_089B4374 *);
-void func_08864938(O_089B4374 *, s32);
-void func_088648E4(O_089B4374 *, s32);
+void func_08864938(char *, s8);
+void func_088648E4(char *, s32);
 void func_08861C68(O_089B4374 *, s32);
 s32 func_08861AEC(O_089B4374 *, s32, s32, s32, s32);
 void func_0886207C(O_089B4374 *, s32, s32);
@@ -51,7 +50,7 @@ void func_089B4374(void) {
     O_089B4374 *o;
     u32 i;
 
-    o = func_0886095C();
+    o = (O_089B4374 *)func_0886095C();
     func_08861534(o);
     o->unk_00 = func_089B3F94;
     o->unk_04 = func_089B3FD0;
@@ -62,10 +61,10 @@ void func_089B4374(void) {
     func_08861924(o, D_08A08718, 0);
     func_088619D0(o, D_08ADC028);
     func_088616AC(o);
-    func_08864938(o, 0);
-    func_088648E4(o, 1);
-    q = func_0886095C();
-    func_088648E4(q, 1);
+    func_08864938((char *)o, 0);
+    func_088648E4((char *)o, 1);
+    q = (O_089B4374 *)func_0886095C();
+    func_088648E4((char *)q, 1);
     *(I_089B4374 *)e = *(I_089B4374 *)&D_08A08A00[1];
     e[0].unk_08 = D_089F1DD8[0];
     e[1].unk_08 = D_089F1DDC[0];

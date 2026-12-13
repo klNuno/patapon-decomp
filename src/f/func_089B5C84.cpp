@@ -1,4 +1,4 @@
-#include "common.h"
+#include "file_manager_0886095C.h"
 
 extern "C" {
 struct C;
@@ -63,7 +63,6 @@ struct Unk4_089B64F4;
 extern Unk4_089B64F4 D_08AD815C[];
 void *func_08827A50(s32, s32);
 A *func_08827AD4(void);
-extern s32 func_0886095C(void);
 void func_08865EE0(void *);
 void func_08874714(C *, s32);
 void func_088AF260(void *, s32);
