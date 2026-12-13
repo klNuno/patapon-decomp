@@ -60,7 +60,7 @@ The bar under the map is the whole executable's code. About 10 % of it is Sony's
 | Page | What it holds |
 | --- | --- |
 | [docs/discoveries.md](docs/discoveries.md) | The findings, for players first, with the proof folded under each one |
-| [docs/mysteries.md](docs/mysteries.md) | 54 questions about Patapon 1, 2 and 3, with leads on thirty-three of them |
+| [docs/mysteries.md](docs/mysteries.md) | 55 questions about Patapon 1, 2 and 3, with leads on thirty-four of them |
 | [docs/community-knowledge.md](docs/community-knowledge.md) | What players, wikis and earlier projects knew before, with sources |
 | [docs/how-it-works.md](docs/how-it-works.md) | The build pipeline, the compiler settings, how one function is matched, the tools, the repository layout and its checks |
 | [disks/README.md](disks/README.md) | Where your own dump goes and what `make check-disk` does with it |
