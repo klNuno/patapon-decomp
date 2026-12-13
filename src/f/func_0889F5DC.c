@@ -14,7 +14,7 @@ typedef struct W W;
 typedef struct {
     u8 pad_00[0x10];
     U *unk_10;
-    u8 unk_14[4];
+    u8 unk_14[4 * 0x74];
 } P;
 
 typedef struct {
@@ -40,6 +40,9 @@ typedef struct {
     u8 pad_A0[0x10];
     V4 unk_B0;
     V4 unk_C0;
+    u8 pad_D0[0x418 - 0xD0];
+    s32 unk_418[10];
+    u8 pad_440[0x5C8 - 0x440];
 } Q;
 
 typedef struct {
@@ -60,14 +63,15 @@ typedef struct {
 s32 func_08899DC0(s32, s32, s32);
 void func_08854CD8(V4 *, V4 *, V4 *);
 void func_08854F60(f32, V4 *, V4 *);
-extern s32 func_0889D88C(s32, s32, s32);
-void func_088F5AB4(s32, s32);
+extern s32 func_0889D88C(u8 *, s32, u8);
+s32 func_088F5AB4(P *, s32);
 void func_08931DDC(s32, s32, s32, V4 *);
 s32 func_0893D420(void *, s32);
-extern s32 func_08992A3C(s32, s32);
+f32 *func_08992A3C(void *, s32);
 s32 func_08992D48(W *);
 
-s32 func_0889F5DC(u32 arg0, T *arg1) {
+s32 func_0889F5DC(u32 arg0, void *object, void *arg2) {
+    T *arg1 = (T *)object;
     struct { u8 pad_00[0xC]; s32 unk_0C; } a;
     V4 b, c;
     U *u;
@@ -88,7 +92,7 @@ s32 func_0889F5DC(u32 arg0, T *arg1) {
     }
     q = &arg1->unk_CF0;
     func_08992D48((W *)p->unk_14);
-    r = (R *)func_08992A3C((s32)p->unk_14, 7);
+    r = (R *)func_08992A3C(p->unk_14, 7);
     if (r == NULL) {
         return 0;
     }
@@ -98,7 +102,7 @@ s32 func_0889F5DC(u32 arg0, T *arg1) {
     }
     n = ((s32 *)((u32)temp))[1];
     if (n != 0) {
-        func_0889D88C((s32)q, n, 0);
+        func_0889D88C((u8 *)q, n, 0);
     }
     s = arg1->unk_3A0;
     if (s->unk_14CC == 0 && func_08899DC0(arg1->unk_390, s->unk_14C0, 3) == 0) {
@@ -130,7 +134,7 @@ s32 func_0889F5DC(u32 arg0, T *arg1) {
     q->unk_C0.unk_0C = ((volatile V4 *)&b)->unk_0C;
     n = r->unk_34;
     if (n > 0) {
-        func_088F5AB4((s32)p, -n);
+        func_088F5AB4(p, -n);
         a.unk_0C = arg1->unk_374;
         c.unk_00 = ((volatile V4 *)&q->unk_90)->unk_00;
         c.unk_04 = ((volatile V4 *)&q->unk_90)->unk_04;

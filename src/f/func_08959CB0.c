@@ -9,7 +9,7 @@ typedef struct {
     R_08959CB0 *unk_90;
 } T_08959CB0;
 
-typedef struct {
+typedef struct S_08959CB0 {
     u8 pad_00[0x90];
     s32 *unk_90;
     u8 pad_94[0x153C - 0x94];
@@ -17,14 +17,15 @@ typedef struct {
 } S_08959CB0;
 
 s32 func_089598B4(void);
-s32 func_08858BCC(void);
+void *func_08858BCC(void);
 void func_0895A68C(void *, s32);
 void *func_08827A50(s32, s32);
 T_08959CB0 *func_08959040(void *);
-s32 func_089598BC(T_08959CB0 *, s32);
+struct Model_089598BC;
+s32 func_089598BC(struct Model_089598BC *, s32);
 s32 func_0882C338(s32, s32);
 void func_0882C608(s32, s32, s32, s32);
-void func_088663BC(f32, S_08959CB0 *);
+void func_088663BC(S_08959CB0 *, f32);
 
 s32 func_08959CB0(S_08959CB0 *arg0, s32 arg1) {
     T_08959CB0 *o;
@@ -33,18 +34,18 @@ s32 func_08959CB0(S_08959CB0 *arg0, s32 arg1) {
     if ((u8)func_089598B4() == 0) {
         return 0;
     }
-    func_0895A68C(arg0->unk_153C, func_08858BCC());
+    func_0895A68C(arg0->unk_153C, (s32)func_08858BCC());
     arg0->unk_153C = NULL;
-    o = func_08827A50(0x1DC0, func_08858BCC());
+    o = func_08827A50(0x1DC0, (s32)func_08858BCC());
     if (o != NULL) {
         o = func_08959040(o);
     }
     arg0->unk_153C = o;
-    if ((u8)func_089598BC(o, arg1) == 0) {
+    if ((u8)func_089598BC((struct Model_089598BC *)o, arg1) == 0) {
         return 0;
     }
     s = *arg0->unk_90;
     func_0882C608(s, 0, func_0882C338(*(s32 *)arg0->unk_153C->unk_90, 0), 2);
-    func_088663BC(3.4028235e38f, arg0);
+    func_088663BC(arg0, 3.4028235e38f);
     return 1;
 }

@@ -46,6 +46,9 @@ Positioning
 - 🆕 [A transition keeps drawing while it waits for a screen copy](#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy). The transition still draws eight strips if the PSP reports an error. It asks again on the next active draw.
 - 🆕 [A memory address can reverse two draw calls](#-a-memory-address-can-reverse-two-draw-calls). In a test with two objects, changing one pointer reversed the order of the calls.
 
+Reactions
+- 🆕 [The first active slot decides which reaction the game requests](#-the-first-active-slot-decides-which-reaction-the-game-requests). A later slot can win a comparison without changing the request.
+
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
 
@@ -1285,6 +1288,77 @@ for key, flags in cases:
 To repeat the instruction trace, start with zeroed memory and run `0x088C00E0` on a queue with a manager pointer at offset 0. Give the manager allocation and release callbacks at `+0x24` and `+0x28`. Use the capacity pairs (32, 96), (128, 256) and (256, 768). Supply separate buffers for the list heads, 56-byte group records and object pointers. Clear memory as requested by `0x0881F5C0` and skip the logging call at `0x088BFA7C`.
 
 Call `0x088C06D4` on that queue for each object with index zero, the same type at descriptor offset `+0x0C` and the keys and flags above. Leave both target words at key plus 16 zero. Skip the vector helpers at `0x08854BD8` and `0x08855428` with zero depth. [Finish the last group](../src/f/func_088C01F8.c) at `0x088C01F8`, then call `0x088BFAE4` with the table at queue offset `+0xA8` and the queue itself. Return a fresh buffer from `0x08859B14` for each call. Skip texture and graphics setup, record the object in `a1` at `0x088C0938` and return 4. Record the buffer in `t1` at `0x08858260` and skip rendering. All five rows agreed with the instruction trace for both types and all three capacities.
+
+</details>
+
+## Reactions
+
+### 🆕 The first active slot decides which reaction the game requests
+
+📖 Read in the code. What happens when two reactions compete? In a test with slots 2 and 3 active, the game requested reaction 8. Swapping the values 1 and 99 between the slots made no difference. Turning off slot 2 changed the request to 4. Even when the game refused reaction 8 and kept the old one, it skipped the usual fallback.
+
+We traced the European code with sample values. We still need a live encounter to identify the two reactions and see whether they can overlap in play. See [question 54](mysteries.md#patapon-1).
+
+<details>
+<summary>Technical details</summary>
+
+[The handler](../src/f/func_0889EDF0.cpp) takes the pointer at actor offset `+0x114` and passes the four slots at `+0x14` in that block to [the selector](../src/f/func_08992D48.c) at `0x0889EE24`. This example keeps the signed word at block offset `+4` positive so [the check](../src/f/func_088F5BA0.c) at `0x0889EE30` returns zero.
+
+The selector visits slots 0 through 3 in order, stepping by `0x74` bytes. A slot is active when the float at `+8` is greater than zero. Two registers tell different stories.
+
+- The result register `v0` starts at 5 at `0x08992D4C`. The branch at `0x08992D6C` reaches the index assignment at `0x08992D98` only for the first active slot.
+- For each later active slot, the selector follows the pointer at slot offset `+0x14` and compares the signed word at `+0x40` with the previous best at `0x08992D84`. A higher value changes the pointer in `t0` at `0x08992D94`. The branch just before that assignment skips the write to `v0`.
+
+Index 2 requests 8 at `0x0889F0B0`. Index 3 requests 4 at `0x0889F090`. [The request](../src/f/func_0889D88C.c) looks up a value at `actor + 0xCF0 + 0x418 + 4 * request` when there is no override. [The next check](../src/f/func_0889C96C.cpp) compares it with a limit at `0x0889CA44` when the object is ready and has a provider. Equality fails. [The caller](../src/f/func_0889D960.c) writes the request to `actor + 0x10FC` at `0x0889D9A8` only on success. Both branches of the handler return 1 regardless, so [the dispatcher](../src/f/func_0889ED58.c) skips its fallback at `0x0889EDC8`.
+
+We kept slots 0 and 1 inactive, used 0.5 for active slots and zero or a negative number for the others, and started with reaction 6. The lookup values were 104 and 108. We supplied the limit and simulated the callbacks. With no active slots we cleared the byte at block offset `+8` and made the later check at `func_08899DC0` return zero. In that case the handler returns zero and the dispatcher calls the fallback. A 5 under "Best slot" or "Returned slot" means none.
+
+| 2 active | 3 active | Value 2 | Value 3 | Limit | Best slot | Returned slot | Request | Stored | Handler return |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 99 | 109 | 5 | 5 | - | 6 | 0 |
+| 0 | 1 | 1 | 99 | 109 | 3 | 3 | 4 | 4 | 1 |
+| 1 | 0 | 1 | 99 | 109 | 2 | 2 | 8 | 8 | 1 |
+| 1 | 1 | 1 | 99 | 109 | 3 | 2 | 8 | 8 | 1 |
+| 1 | 1 | 99 | 1 | 109 | 2 | 2 | 8 | 8 | 1 |
+| 1 | 1 | 1 | 99 | 108 | 3 | 2 | 8 | 6 | 1 |
+
+Run this with Python 3 from the project root and your European `BOOT.BIN`. It checks the two branch destinations, reads the request numbers from the executable and models the six rows above.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+def branch(address):
+    offset = word(address) & 0xFFFF
+    assert offset < 0x8000
+    return address + 4 + 4 * offset
+
+assert branch(0x08992D6C) == 0x08992D98
+assert branch(0x08992D90) == 0x08992D9C
+none = word(0x08992D4C) & 0xFFFF
+requests = {2: word(0x0889F0AC) & 0xFFFF, 3: word(0x0889F08C) & 0xFFFF}
+for a, b, x, y, limit in [(0, 0, 1, 99, 109), (0, 1, 1, 99, 109),
+                          (1, 0, 1, 99, 109), (1, 1, 1, 99, 109),
+                          (1, 1, 99, 1, 109), (1, 1, 1, 99, 108)]:
+    best = first = none
+    values = {2: x, 3: y}
+    for i, active in [(2, a), (3, b)]:
+        if active and best == none:
+            best = first = i
+        elif active and values[i] > values[best]:
+            best = i
+    request = requests.get(first)
+    stored = request if request and 100 + request < limit else 6
+    handled = int(request is not None)
+    print(f"| {a} | {b} | {x} | {y} | {limit} | {best} | {first} | {request or '-'} | {stored} | {handled} |")
+```
 
 </details>
 

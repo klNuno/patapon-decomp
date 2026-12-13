@@ -103,6 +103,10 @@ The [extra update before eight slots start](discoveries.md#-reversing-the-same-s
 
 The [eight strips of a screen copy](discoveries.md#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy) come from tracing UCES-00995 with simulated display errors. None of the sources here report seeing an old image during that transition. [Question 49](mysteries.md#patapon-1) asks how to check this on a PSP.
 
+### Reactions
+
+The [first active slot](discoveries.md#-the-first-active-slot-decides-which-reaction-the-game-requests) determined the reaction request in a trace of UCES-00995 with sample inputs. None of the reports listed here identify reactions 4 and 8 or show both slots active at once. [Question 54](mysteries.md#patapon-1) describes what to look for in a mission.
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.

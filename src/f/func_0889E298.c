@@ -1,13 +1,13 @@
 #include "common.h"
 
-typedef struct {
+typedef struct Arg3_0889E298 {
     u8 pad_00[0x14];
     s32 unk_14;
 } Arg3_0889E298;
 
 typedef u8 (*Fn_0889E298)(void *, void *, Arg3_0889E298 *, s32);
 
-typedef struct {
+typedef struct Obj_0889E298 {
     u8 pad_00[0x18];
     Fn_0889E298 *unk_18;
 } Obj_0889E298;

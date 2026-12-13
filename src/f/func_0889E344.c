@@ -1,9 +1,12 @@
 typedef unsigned char u8;
 typedef int s32;
+typedef float f32;
 
-extern s32 func_08992A3C(s32, s32);
+f32 *func_08992A3C(void *, s32);
 
-s32 func_0889E344(s32 arg0, char *arg1, s32 arg2, char *arg3) {
+struct Arg3_0889E298;
+u8 func_0889E344(void *arg0, void *object, struct Arg3_0889E298 *arg2, s32 arg3) {
+    char *arg1 = (char *)object;
     s32 temp_v0_2;
     char *temp_v0;
 
@@ -14,7 +17,7 @@ s32 func_0889E344(s32 arg0, char *arg1, s32 arg2, char *arg3) {
     }
     temp_v0_2 = *(s32 *)(arg1 + 0x114);
     if (temp_v0_2 != 0) {
-        func_08992A3C(temp_v0_2 + 0x14, 7);
+        func_08992A3C((void *)(temp_v0_2 + 0x14), 7);
     }
     return 0;
 }

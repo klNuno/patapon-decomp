@@ -26,7 +26,7 @@ typedef struct {
 } T;
 
 extern f32 D_089FAA0C[];
-void func_0889E248(void *, u32, s32);
+s32 func_0889E248(char *, s32, s32);
 void func_0889E7A8(void *, s32);
 void func_08931CEC(void *, s32, s32, s32, void *, s32, s32);
 s32 func_0893D420(void *, s32);
@@ -59,5 +59,5 @@ void func_088A024C(T *arg0, u32 arg1) {
             arg0->unk_A0 = *p;
         }
     }
-    func_0889E248(arg0->unk_10, arg1, arg0->unk_A4);
+    func_0889E248((char *)arg0->unk_10, arg1, arg0->unk_A4);
 }
