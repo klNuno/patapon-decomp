@@ -87,12 +87,12 @@ The C, the names and the docs were written by AI agents, Claude Opus 5.5 and GPT
 
 ## Legal
 
-This project is not affiliated with or endorsed by Sony Interactive Entertainment. The repository holds source code, configuration, tools and notes only: no executable, no disc image and no assets. The build reads everything else from a dump you make of a UMD you own. `.gitignore` and the pre-commit hook in `tools/hooks/` refuse disc images, executables and extracted files.
+Fan project, not affiliated with or endorsed by Sony Interactive Entertainment or Pyramid. The repository holds source code, configuration, tools and notes only: no executable, no disc image, no assets and no dump of the game's text; the findings quote only short names and file names to illustrate them. The build reads everything else from a dump you make of a UMD you own. `.gitignore` and the pre-commit hook in `tools/hooks/` refuse disc images, executables and extracted files.
 
-Licensing: the original tooling is under the MIT licence; the reconstructed game code, the data and the documentation are not. See [LICENSING.md](LICENSING.md) for the exact paths.
+Licensing: the original tooling is under the MIT licence; three generated headers from splat keep their own MIT licence ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); the reconstructed game code, the data and the documentation are not licensed. See [LICENSING.md](LICENSING.md) for the exact paths.
 
 ## Credits
 
-Game knowledge from The Cutting Room Floor (TCRF) and Patapedia; what efonte's patapon-re documents about cheat codes, file lists and the game's scripts; other earlier work by Nemoumbra's PacDecompiler, wizardengineer's psprecomp, idrgn's PBundle and PPEditor, and Pataport ([docs/community-knowledge.md](docs/community-knowledge.md) cites each claim). Disc ids from redump.
+Game knowledge from The Cutting Room Floor (TCRF) and Patapedia; what efonte's patapon-re documents about cheat codes, file lists and the game's scripts; other earlier work by wizardengineer's psprecomp and Pataport ([docs/community-knowledge.md](docs/community-knowledge.md) cites each claim). Disc ids from redump.
 
 Built with splat and spimdisasm, m2c, GNU binutils, wibo, psp-decomp-tools and pycdlib, with the Metrowerks `mwccpsp` compiler from decomp.me's compiler kits; `tools/setup.sh` also installs objdiff, decomp-permuter and asm-differ.

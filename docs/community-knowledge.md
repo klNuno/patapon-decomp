@@ -22,7 +22,7 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 | Regional differences | JP has a tutorial video before the title, removed abroad; EU title adds a LANGUAGE option; JP and US backgrounds differ in text outline and copyright year | observed | TCRF Patapon |
 | Debug mode | Present in every Patapon 1 version, demos included; a cheat patches one call (US address 0x08853148) to a stub that sets it, then Square in Patapolis or Square + L in a mission opens it. Our check: every build, retail included, registers twelve developer test scenes from a vtable slot whose caller is not found yet; whether this list belongs to the debug menu is open ([the test scenes](discoveries.md#-twelve-developer-test-scenes-in-every-build), [question 1](mysteries.md#patapon-1)) | data | efonte/patapon-re CWCheats "Universal Debug Mode Unlocker [P1]" (by Madwig) |
 | Debug menu items | English and Japanese variants: SOUND GAME TRENT / BEAN / BLACK SMITH / COOK / ROCK (minigames), MIRACLE 1 to 4, SONG PATA PATA / PON PON / PON PATA / PON CHAKA, CHARIN +/- 10000, ALL ITEM, ALL UNIT, GOTO MISSION, GOTO ENDING, SET MISSION FLAG, GOTO TITLE; Patapedia says it comes from developer builds | data | [Patapedia "Patapon Debug"](https://patapon.fandom.com/wiki/Patapon_Debug) |
-| Script engine | Game logic runs in "PAC" bytecode files with their own instruction set, plus Lua (39 named Lua functions in the symbol map) | data | efonte/patapon-re (PAC dumps, `ppsspp_p1_*_lua*.sym`), Nemoumbra/PacDecompiler |
+| Script engine | Game logic runs in "PAC" bytecode files with their own instruction set, plus Lua (39 named Lua functions in the symbol map) | data | efonte/patapon-re (PAC dumps, `ppsspp_p1_*_lua*.sym`) |
 | Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,099 functions, 9,786 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
 
 ### Movie languages
@@ -154,7 +154,7 @@ The [tip timer and save clock](discoveries.md#-a-loading-tip-can-skip-a-play-tim
 | SP_NO DATA | Ton Kampon's minigame in Spanish with a level 5 ore says "SP_NO DATA": a missing Spanish string | observed | Patapedia "Glitches and Easter Eggs" |
 | Tochira Beach symbols | The PonPata song at the very start of Tochira Beach shows symbols floating in the air, unexplained | observed | Patapedia "Glitches and Easter Eggs" |
 | Other glitches | Kon Kinpon floats beside Rumble Thump after many mistakes; Manboth attacks while frozen or retreats instead of Freeze Roar; Don Chaka in three beats; Gong floats when his tower falls; Majidonga breathes fire with a closed mouth; rarely passing Ormen Karmen | observed | Patapedia "Glitches and Easter Eggs" |
-| Scripts | PAC bytecode and Lua (72 to 73 named Lua functions), BND bundles, param files | data | efonte/patapon-re, idrgn/PBundle, idrgn/PPEditor |
+| Scripts | PAC bytecode and Lua (72 to 73 named Lua functions), BND bundles, param files | data | efonte/patapon-re |
 
 ## Patapon 3
 
@@ -163,8 +163,8 @@ The [tip timer and save clock](discoveries.md#-a-loading-tip-can-skip-a-play-tim
 | Internal name | Some files call it Labo3; Labo and Labo2 also appear, since Patapon 1 and 2 content is inside | data | [TCRF Patapon 3](https://tcrf.net/Patapon_3) |
 | Debug menu | A large, mostly working debug menu (commands can autoplay) reachable only by a cheat; no known retail way to open it | data | TCRF Patapon 3, Patapedia "Debug Mode" |
 | Unused console logs | A flag (EU 0x0057C358) turns on console logging left in the game | data | efonte/patapon-re CWCheats "Enable Logs [P3] [EUR]" |
-| Security hash check | A cheat disables a "security hash check" (EU) | data | efonte/patapon-re CWCheats |
-| Encrypted data | Data files such as `DATAMS.BND` are Camellia-encrypted | data | efonte/patapon-re Tools/patapon3-enc |
+| Security hash check | A cheat code is named after a "security hash check" (EU) | data | efonte/patapon-re CWCheats |
+| Encrypted data | Data files such as `DATAMS.BND` are Camellia-encrypted | data | efonte/patapon-re |
 | Unused cutscenes | IDs 288 to 320 can be played through mission data: a hopping Uberhero and Ragewolf scene that never ends (softlock), "Uberhero's Dream" (ID 292, the hero tortured by the archfiends, probably cut for the age rating), placeholder scenes in the Field of Angry Giants and the Dark Hero hideout | data | TCRF Patapon 3 |
 | Unused menus | A Set Skills menu with slots that shows stat changes | data | TCRF Patapon 3 |
 | Unused missions | Training missions (status effects, charge attack/defend, summoning, cumulative), two "FOR ADJUSTMENT", DLC missions (Garuru, Cosmo Serpents, Hell Gate Vs, DLC Mission 0020) | data | TCRF Patapon 3 |
@@ -177,9 +177,7 @@ The [tip timer and save clock](discoveries.md#-a-loading-tip-can-skip-a-play-tim
 
 ## Earlier projects
 
-- efonte/patapon-re (MIT): CWCheats for the three games, file lists, PAC dumps, `ppsspp_p1_*_lua*.sym` symbol maps and `Tools/patapon3-enc`, cited in the tables above.
-- Nemoumbra/PacDecompiler: cited for the PAC bytecode of Patapon 1.
-- idrgn/PBundle and idrgn/PPEditor: cited for the scripts, BND bundles and param files of Patapon 2.
+- efonte/patapon-re (MIT): CWCheats for the three games, file lists, PAC dumps and `ppsspp_p1_*_lua*.sym` symbol maps, cited in the tables above.
 - wizardengineer/psprecomp: a static recompiler; its README is cited for the US `BOOT.BIN` of Patapon 1.
 - Pataport: its README is cited for the Patapon 3 code overlays.
 

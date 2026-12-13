@@ -70,7 +70,7 @@ Of the 65 open questions, 51 concern Patapon 1 (1 to 9 and 24 to 65), 6 concern 
 - [ ] 16. Retail has no known way to open the debug menu: is there a dead input check, as in Patapon 2?
 - [ ] 17. What do the unused console logs print once enabled, and where does the flag that gates them come from?
 - [ ] 18. What does the "security hash check" protect (saves, DLC, data files), and what happens when it fails?
-- [ ] 19. Where are the Camellia key and the decryption of `DATAMS.BND`, and is the key the same in every region?
+- [ ] 19. How does the game read `DATAMS.BND`, which earlier projects describe as encrypted, and does every region read it the same way?
 - [ ] 20. Why does the hopping cutscene never end: no end event, or a wait on a flag nothing sets?
 - [ ] 21. Which developer names give special hairstyles: the full list from the code, and is the comparison exact or by prefix?
 - [ ] 22. The invisible unused classes (DUMMY, Hatapon, Dekapon, Megapon, Mahopon, Chakapon): imported tables from Patapon 1 and 2 only, or code paths left for them?
