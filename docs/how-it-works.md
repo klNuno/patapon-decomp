@@ -233,6 +233,57 @@ print(len(pairs) * 2, sum(size for _, _, size in pairs))
 
 </details>
 
+### Two entries at 0890FEBC
+
+[0890FEBC](../src/f/func_0890FEBC.cpp) ends in a jump through a child object's table. The next 780 bytes belong to [0890FED4](../src/f/func_0890FED4.cpp), which prepares [eight calls with a shared scale](discoveries.md#-eight-calls-share-one-scale). Splitting the original 804 bytes changed the count from 8,876 of 9,784 to 8,876 of 9,785 game functions. Matching the two bodies brought it to 8,878 and added 804 bytes. Seven changes to existing units added none.
+
+<details><summary>Follow the two entry paths and verify the split</summary>
+
+All offsets below are hexadecimal. [089109A8](../src/f/func_089109A8.c) passes the object at parent offset `+1C20` to [0890FCF0](../src/f/func_0890FCF0.c). The object gets table `08A4694C`. Its child at `+8F0` gets `08A44C14`, then `08A44C60`, then `08A44CAC`.
+
+* [08910E10](../src/f/func_08910E10.c) passes the same object offset to `0890FEBC`. Its last two instructions are `jr t9` and a delay-slot `nop`. Child slot `+0C` leads to `08869EB0`. It walks the array at child offset `+D88` in steps of `0x60`, calls `088CAD64` on each word at entry offset `+58`, clears that word and finally clears the count at `+D8C`.
+* [089114C4](../src/f/func_089114C4.cpp) decrements a nonzero counter at `+170410` and returns. With a zero counter and a nonzero byte at `+17040D`, the call at `0891152C` takes slot `+14` of the object at `+1C20`. [088D4DB4](../src/f/func_088D4DB4.c) tests byte `+8EC`. When set, [088D5264](../src/f/func_088D5264.cpp) takes slot `+28` to `0890FED4`. Afterward, it also takes slot `+2C` if word `+734` is nonzero or state `+718` is 4.
+
+The new entry saves the return address in its own 144-byte frame. At `08910034`, `a0` points to the eight-byte result at `sp+80`, `a1` holds the object and `a2` selects position zero. At `08916448`, the load through `v0` can look like a reference to `08910000` if paired with an earlier high half. The load at `0891643C` replaces `v0` with a stack value first.
+
+Run this Python 3 check from the repository root with the European executable in place. Expect `2 804`.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+rows = Path("config/UCES-00995/functions.tsv").read_text().splitlines()
+sizes = {int(a, 16): int(z, 16) for a, z, _ in
+         (line.split() for line in rows if line.startswith("0x"))}
+
+def word(a):
+    return unpack_from("<I", boot, a - 0x08804000 + 0x54)[0]
+
+start, second, end = 0x0890FEBC, 0x0890FED4, 0x089101E0
+assert start + sizes[start] == second and second + sizes[second] == end
+assert word(0x08910E34) == 0x0C000000 | (start >> 2)
+assert word(second - 8) == 0x03200008 and word(second - 4) == 0
+assert word(second) == 0x27BDFF70 and word(second + 4) == 0xAFBF001C
+assert word(0x08A44CAC + 12) == 0x08869EB0
+assert word(0x08A4694C + 20) == 0x088D4DB4
+assert word(0x08A4694C + 40) == second
+assert word(0x08A4694C + 44) == 0x088D4730
+assert word(0x0891643C) == 0x8FA20138 and word(0x08916448) == 0x8C420000
+branches = 0
+for pc in range(second, end, 4):
+    if word(pc) >> 26 in (1, 4, 5, 6, 7, 20, 21, 22, 23):
+        delta = unpack_from("<h", boot, pc - 0x08804000 + 0x54)[0]
+        assert second <= pc + 4 + 4 * delta < end
+        branches += 1
+assert branches == 19
+print(2, sizes[start] + sizes[second])
+```
+
+To check the match, run `python3 tools/fmatch.py diff func_0890FED4 src/f/func_0890FED4.cpp` and repeat for `0890FEBC`. The point, matrix and two vectors use 16-byte alignment. Check the call arguments and stack offsets as well as the length. Finish with `make -j2 check` and `cmp orig/UCES-00995/BOOT.BIN build/UCES-00995/BOOT.BIN`.
+
+</details>
+
 ## Matching a function
 
 ```sh

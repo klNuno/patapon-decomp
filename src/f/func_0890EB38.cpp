@@ -1,4 +1,4 @@
-#include "common.h"
+#include "matrix_089101E0.h"
 
 extern "C" {
 
@@ -10,34 +10,6 @@ public:
     virtual void unk_14();
     virtual void unk_18(s32);
 };
-
-typedef struct {
-    f32 unk_00[2];
-} S2_089114C4;
-
-typedef struct {
-    S2_089114C4 unk_00;
-    S2_089114C4 unk_08;
-    S2_089114C4 unk_10;
-    S2_089114C4 unk_18;
-} S3_089114C4;
-
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-} V_089114C4;
-
-typedef struct {
-    f32 unk_00[3];
-    f32 unk_0C;
-    f32 unk_10[3];
-    f32 unk_1C;
-    f32 unk_20[3];
-    f32 unk_2C;
-    f32 unk_30[4];
-} M_089114C4;
 
 typedef struct {
     u8 pad_00[8];
@@ -59,9 +31,7 @@ typedef struct {
 } T;
 
 void func_0886575C(s32, s32, s32);
-void func_08866B54(M_089114C4 *, s32, V_089114C4 *);
-void func_088651A4(void *, M_089114C4 *, S3_089114C4 *, s32, s32);
-extern s32 func_08865870(void);
+void func_08865870(void);
 void *func_0890D084(s32, s32);
 void *func_0890D09C(s32, s32);
 s32 func_0890D0B4(s32);
@@ -109,10 +79,10 @@ void func_0890EB38(T *arg0) {
             a.unk_00 = 0.0f;
             a.unk_04 = 0.0f;
             a.unk_08 = 0.0f;
-            m.unk_00.unk_0C = 0.0f;
-            m.unk_00.unk_1C = 0.0f;
-            m.unk_00.unk_2C = 0.0f;
-            func_08866B54(&m.unk_00, 3, &b);
+            m.unk_00.unk_00[0][3] = 0.0f;
+            m.unk_00.unk_00[1][3] = 0.0f;
+            m.unk_00.unk_00[2][3] = 0.0f;
+            func_08866B54(&m.unk_00, 3, (char *)&b);
             func_0890ED68(&a, 0, &m.unk_00);
             func_088651A4(t, &m.unk_00, NULL, 0, 1);
             func_08865870();
@@ -145,10 +115,10 @@ void func_0890EB38(T *arg0) {
             c.unk_00 = 0.0f;
             c.unk_04 = 0.0f;
             c.unk_08 = 0.0f;
-            n.unk_0C = 0.0f;
-            n.unk_1C = 0.0f;
-            n.unk_2C = 0.0f;
-            func_08866B54(&n, 3, &d);
+            n.unk_00[0][3] = 0.0f;
+            n.unk_00[1][3] = 0.0f;
+            n.unk_00[2][3] = 0.0f;
+            func_08866B54(&n, 3, (char *)&d);
             func_0890ED68(&c, 0, &n);
             func_088651A4(t, &n, NULL, 0, 1);
             func_08865870();

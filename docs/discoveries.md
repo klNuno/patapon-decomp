@@ -38,6 +38,7 @@ Mission scripts
 - 🆕 [Adding the same keyword twice replaces both texts](#-adding-the-same-keyword-twice-replaces-both-texts). A script can also put braces around the first text and leave the second one alone.
 
 Positioning
+- 🆕 [Eight calls share one scale](#-eight-calls-share-one-scale). The same ratio can give a scale of 25 % or 75 % depending on the state.
 - 🆕 [One text layout shifts the center two units left](#-one-text-layout-shifts-the-center-two-units-left). Modes 6 and 7 use the measured width without the extra 16 units from mode 2.
 - 🆕 [An animation can advance when the game skips its draw call](#-an-animation-can-advance-when-the-game-skips-its-draw-call). The counter reached 3.5 with or without a draw call.
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
@@ -874,6 +875,62 @@ To check the model against the instructions, start at `0x088F09CC` with a zeroed
 </details>
 
 ## Positioning
+
+### 🆕 Eight calls share one scale
+
+At one quarter of the count, the game can send the same eight entries to its drawing code at either 25 % or 75 % scale. It depends on the state. The code even allows a negative scale if the count goes past the total. [Which screen uses this?](mysteries.md#patapon-1)
+
+<details><summary>Check the scale, the position and the order of the eight entries</summary>
+
+In [0890FED4](../src/f/func_0890FED4.cpp), let `r` be the unsigned word at `+0x710` divided by the unsigned word at `+0x714`, after converting both to single precision. If the denominator is zero, use zero for `r`. The first two diagonal entries of the matrix get the same value.
+
+| State at `+0x718` | Scale | Count 1, total 4 | Count 5, total 4 | Total 0 |
+| --- | --- | --- | --- | --- |
+| 1 | Return before the eight calls | No calls | No calls | No calls |
+| 2 | `r` | 0.25 | 1.25 | 0 |
+| 4 | 1 | 1 | 1 | 1 |
+| 5 | `1 - r` | 0.75 | -0.25 | 1 |
+| Other | 0 | 0 | 0 | 0 |
+
+[088D5794](../src/f/func_088D5794.cpp) with selector zero takes x and y from `+0x700` and `+0x704`. [08866B54](../src/f/func_08866B54.c) copies (x, y, 0, 1) into row 3. [089101E0](../src/f/func_089101E0.c) takes the identity quaternion and a zero flag before the scale writes. Child slot `+0x18` receives the address `08A000EC`. The call to `0886575C(0, 1, 1)` precedes eight pairs of calls to [0890D058](../src/f/func_0890D058.c) and `088651A4`. The second call takes the lookup result, the matrix address, zero, zero and one. `08865870` follows the eighth pair.
+
+To repeat the argument check, follow the [entry path](how-it-works.md#two-entries-at-0890febc) with a synthetic object. Set the position to (-16.25, 28.5) and the child count to zero. Record the arguments at `088651A4` and return immediately from that call. Check the scale against the table and the final row against (-16.25, 28.5, 0, 1). The parent separately looks up index 19 after this path returns. The test intercepted the drawing calls. It establishes their inputs and leaves the visible result open.
+
+This Python 3 check reads the call sites and their delay slots in the European executable. Run it from the repository root.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(pc):
+    return unpack_from("<I", boot, pc - 0x08804000 + 0x54)[0]
+
+def call(pc, target):
+    assert word(pc) == 0x0C000000 | (target >> 2)
+
+call(0x08910034, 0x088D5794)
+assert word(0x08910038) == 0x00003021
+call(0x0891007C, 0x08866B54)
+call(0x0891008C, 0x089101E0)
+assert word(0x08910094) == 0xE7B40040 and word(0x08910098) == 0xE7B40054
+call(0x089100BC, 0x0886575C)
+indices = []
+for pc in range(0x089100C4, 0x089101C4, 32):
+    call(pc, 0x0890D058)
+    assert word(pc + 4) >> 16 == 0x2404
+    indices.append(word(pc + 4) & 0xFFFF)
+    assert word(pc + 8) == 0x00402021 and word(pc + 12) == 0x27A50040
+    assert word(pc + 16) == 0x3021 and word(pc + 20) == 0x3821
+    call(pc + 24, 0x088651A4)
+    assert word(pc + 28) == 0x24080001
+call(0x089101C4, 0x08865870)
+assert indices == [10, 11, 12, 13, 6, 7, 8, 9]
+print(indices)
+```
+
+</details>
 
 ### 🆕 One text layout shifts the center two units left
 

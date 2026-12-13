@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 63 open questions, 49 concern Patapon 1 (1 to 9 and 24 to 63), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 63 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 64 open questions, 50 concern Patapon 1 (1 to 9 and 24 to 64), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 64 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -53,6 +53,7 @@ Of the 63 open questions, 49 concern Patapon 1 (1 to 9 and 24 to 63), 6 concern 
 - [ ] 61. Which requests use each end of the [shared memory pool](discoveries.md#-two-handles-share-one-pool-of-memory) during a mission load? For each call to `0x0885FB2C`, log the flag and the handles at `+0x10` and `+0x18` on return. Follow the next allocation through each handle and compare the callers, sizes and lifetimes of the two sets of blocks.
 - [ ] 62. Does any screen keep an [animation running while it skips the draw call](discoveries.md#-an-animation-can-advance-when-the-game-skips-its-draw-call)? Log the object addresses at `089CCB28` and `089CCB40`. For the same object, watch the child at `+0x50` and record its word at `+0x44` and frame position at `+0x54`. When the high byte becomes nonzero again, compare the next frame index with the last one drawn.
 - [ ] 63. Which screen uses the [two-unit shift in text position](discoveries.md#-one-text-layout-shifts-the-center-two-units-left)? At `089D1670`, record the caller and the table at receiver offset `+8` for modes 6 and 7. Compare the coordinates passed to `088AE388` with the first visible glyph. Does a later adjustment cancel the shift?
+- [ ] 64. Which screen uses the [eight calls that share a scale](discoveries.md#-eight-calls-share-one-scale)? At `0890FED4`, record the state at `+0x718` and the two words at `+0x710` and `+0x714`. Compare the eight calls with a frame capture. Can the count exceed the total during play?
 
 ## Patapon 2
 

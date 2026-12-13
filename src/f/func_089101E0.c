@@ -1,27 +1,6 @@
-#include "common.h"
+#include "matrix_089101E0.h"
 
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-} S;
-
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    u8 pad_0C[4];
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    u8 pad_1C[4];
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-} T;
-
-void func_089101E0(const S *arg0, s32 arg1, T *arg2) {
+void func_089101E0(const V_089114C4 *arg0, s32 arg1, M_089114C4 *arg2) {
     f32 a;
     f32 b;
     f32 c;
@@ -60,24 +39,24 @@ void func_089101E0(const S *arg0, s32 arg1, T *arg2) {
     bc = b * z;
     cc = c * z;
     if (arg1 == 0) {
-        arg2->unk_00 = 1.0f - (bb + cc);
-        arg2->unk_04 = ab + cd;
-        arg2->unk_08 = ac - bd;
-        arg2->unk_10 = ab - cd;
-        arg2->unk_14 = 1.0f - (aa + cc);
-        arg2->unk_18 = bc + ad;
-        arg2->unk_20 = ac + bd;
-        arg2->unk_24 = bc - ad;
-        arg2->unk_28 = 1.0f - (aa + bb);
+        arg2->unk_00[0][0] = 1.0f - (bb + cc);
+        arg2->unk_00[0][1] = ab + cd;
+        arg2->unk_00[0][2] = ac - bd;
+        arg2->unk_00[1][0] = ab - cd;
+        arg2->unk_00[1][1] = 1.0f - (aa + cc);
+        arg2->unk_00[1][2] = bc + ad;
+        arg2->unk_00[2][0] = ac + bd;
+        arg2->unk_00[2][1] = bc - ad;
+        arg2->unk_00[2][2] = 1.0f - (aa + bb);
     } else {
-        arg2->unk_00 = 1.0f - (bb + cc);
-        arg2->unk_10 = ab + cd;
-        arg2->unk_20 = ac - bd;
-        arg2->unk_04 = ab - cd;
-        arg2->unk_14 = 1.0f - (aa + cc);
-        arg2->unk_24 = bc + ad;
-        arg2->unk_08 = ac + bd;
-        arg2->unk_18 = bc - ad;
-        arg2->unk_28 = 1.0f - (aa + bb);
+        arg2->unk_00[0][0] = 1.0f - (bb + cc);
+        arg2->unk_00[1][0] = ab + cd;
+        arg2->unk_00[2][0] = ac - bd;
+        arg2->unk_00[0][1] = ab - cd;
+        arg2->unk_00[1][1] = 1.0f - (aa + cc);
+        arg2->unk_00[2][1] = bc + ad;
+        arg2->unk_00[0][2] = ac + bd;
+        arg2->unk_00[1][2] = bc - ad;
+        arg2->unk_00[2][2] = 1.0f - (aa + bb);
     }
 }

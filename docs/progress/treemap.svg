@@ -6,13 +6,13 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 9a8584f + edits · 9,784 game functions, 1,717,912 code bytes</text>
-<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.2% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,876 of 9,784 functions are C</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · b4c4e39 + edits · 9,785 game functions, 1,717,912 code bytes</text>
+<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.3% in C · 0.0% read</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,878 of 9,785 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
-<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.8%</text>
+<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.7%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
-<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 75.2%</text>
+<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 75.3%</text>
 <rect x="429.59999999999997" y="92" width="12" height="12" rx="2" fill="#8fe0a0"/>
 <text x="448.59999999999997" y="103" font-size="14" fill="#f0efec">Read: every name ours 0.0%</text>
 <rect x="28.0" y="124.0" width="31.1" height="56.3" class="asm"><title>func_0899B900 4464 B, Assembly</title></rect>
@@ -1954,75 +1954,75 @@
 <rect x="377.6" y="415.1" width="2.0" height="1.6" class="c"></rect>
 <rect x="377.6" y="416.7" width="2.0" height="1.6" class="c"></rect>
 <rect x="204.4" y="271.3" width="175.2" height="146.9" fill="none" stroke="#1a1a19" stroke-width="2.5"/>
-<rect x="204.4" y="418.2" width="23.5" height="48.3" class="asm"><title>func_0890C2AC 2900 B, Assembly</title></rect>
-<rect x="204.4" y="466.5" width="23.5" height="17.5" class="c"><title>func_089058FC 1048 B, C, names left to find</title></rect>
-<rect x="204.4" y="484.0" width="23.5" height="15.0" class="c"><title>func_08907090 900 B, C, names left to find</title></rect>
-<rect x="204.4" y="499.0" width="23.5" height="14.8" class="c"><title>func_08905520 888 B, C, names left to find</title></rect>
-<rect x="204.4" y="513.8" width="23.5" height="13.4" class="asm"><title>func_0890FEBC 804 B, Assembly</title></rect>
-<rect x="204.4" y="527.2" width="23.5" height="12.9" class="c"><title>func_0890636C 776 B, C, names left to find</title></rect>
-<rect x="204.4" y="540.1" width="23.5" height="12.6" class="asm"><title>func_0890F144 756 B, Assembly</title></rect>
-<rect x="204.4" y="552.7" width="23.5" height="12.5" class="c"><title>func_08908D50 748 B, C, names left to find</title></rect>
-<rect x="227.9" y="418.2" width="15.4" height="18.7" class="c"><title>func_08909DB4 736 B, C, names left to find</title></rect>
-<rect x="227.9" y="436.9" width="15.4" height="18.0" class="c"><title>func_0890E52C 708 B, C, names left to find</title></rect>
-<rect x="227.9" y="455.0" width="15.4" height="17.3" class="asm"><title>func_0890DFD4 680 B, Assembly</title></rect>
-<rect x="227.9" y="472.3" width="15.4" height="16.6" class="asm"><title>func_08907414 652 B, Assembly</title></rect>
-<rect x="227.9" y="488.9" width="15.4" height="16.4" class="c"><title>func_0890285C 644 B, C, names left to find</title></rect>
-<rect x="227.9" y="505.3" width="15.4" height="15.3" class="asm"><title>func_0890B668 600 B, Assembly</title></rect>
-<rect x="227.9" y="520.5" width="15.4" height="15.0" class="c"><title>func_089010BC 588 B, C, names left to find</title></rect>
-<rect x="227.9" y="535.5" width="15.4" height="15.0" class="c"><title>func_08908B04 588 B, C, names left to find</title></rect>
-<rect x="227.9" y="550.5" width="15.4" height="14.7" class="c"><title>func_08904510 576 B, C, names left to find</title></rect>
-<rect x="243.3" y="418.2" width="15.5" height="14.2" class="c"><title>func_0890EB38 560 B, C, names left to find</title></rect>
-<rect x="258.8" y="418.2" width="15.4" height="14.2" class="c"><title>func_089088D8 556 B, C, names left to find</title></rect>
+<rect x="204.4" y="418.2" width="23.4" height="48.4" class="asm"><title>func_0890C2AC 2900 B, Assembly</title></rect>
+<rect x="204.4" y="466.7" width="23.4" height="17.5" class="c"><title>func_089058FC 1048 B, C, names left to find</title></rect>
+<rect x="204.4" y="484.2" width="23.4" height="15.0" class="c"><title>func_08907090 900 B, C, names left to find</title></rect>
+<rect x="204.4" y="499.2" width="23.4" height="14.8" class="c"><title>func_08905520 888 B, C, names left to find</title></rect>
+<rect x="204.4" y="514.0" width="23.4" height="13.0" class="c"><title>func_0890FED4 780 B, C, names left to find</title></rect>
+<rect x="204.4" y="527.0" width="23.4" height="13.0" class="c"><title>func_0890636C 776 B, C, names left to find</title></rect>
+<rect x="204.4" y="540.0" width="23.4" height="12.6" class="asm"><title>func_0890F144 756 B, Assembly</title></rect>
+<rect x="204.4" y="552.6" width="23.4" height="12.5" class="c"><title>func_08908D50 748 B, C, names left to find</title></rect>
+<rect x="227.8" y="418.2" width="15.4" height="18.7" class="c"><title>func_08909DB4 736 B, C, names left to find</title></rect>
+<rect x="227.8" y="436.9" width="15.4" height="18.0" class="c"><title>func_0890E52C 708 B, C, names left to find</title></rect>
+<rect x="227.8" y="455.0" width="15.4" height="17.3" class="asm"><title>func_0890DFD4 680 B, Assembly</title></rect>
+<rect x="227.8" y="472.3" width="15.4" height="16.6" class="asm"><title>func_08907414 652 B, Assembly</title></rect>
+<rect x="227.8" y="488.9" width="15.4" height="16.4" class="c"><title>func_0890285C 644 B, C, names left to find</title></rect>
+<rect x="227.8" y="505.3" width="15.4" height="15.3" class="asm"><title>func_0890B668 600 B, Assembly</title></rect>
+<rect x="227.8" y="520.5" width="15.4" height="15.0" class="c"><title>func_089010BC 588 B, C, names left to find</title></rect>
+<rect x="227.8" y="535.5" width="15.4" height="15.0" class="c"><title>func_08908B04 588 B, C, names left to find</title></rect>
+<rect x="227.8" y="550.5" width="15.4" height="14.7" class="c"><title>func_08904510 576 B, C, names left to find</title></rect>
+<rect x="243.2" y="418.2" width="15.5" height="14.2" class="c"><title>func_0890EB38 560 B, C, names left to find</title></rect>
+<rect x="258.7" y="418.2" width="15.4" height="14.2" class="c"><title>func_089088D8 556 B, C, names left to find</title></rect>
 <rect x="274.1" y="418.2" width="15.4" height="14.2" class="asm"><title>func_0890C080 556 B, Assembly</title></rect>
 <rect x="289.5" y="418.2" width="15.3" height="14.2" class="asm"><title>func_08906D3C 552 B, Assembly</title></rect>
-<rect x="304.8" y="418.2" width="15.1" height="14.2" class="c"><title>func_089005B0 548 B, C, names left to find</title></rect>
+<rect x="304.7" y="418.2" width="15.2" height="14.2" class="c"><title>func_089005B0 548 B, C, names left to find</title></rect>
 <rect x="319.9" y="418.2" width="15.0" height="14.2" class="asm"><title>func_08902FEC 544 B, Assembly</title></rect>
 <rect x="334.9" y="418.2" width="14.9" height="14.2" class="c"><title>func_0890F568 540 B, C, names left to find</title></rect>
 <rect x="349.9" y="418.2" width="14.9" height="14.2" class="c"><title>func_0890F9F8 540 B, C, names left to find</title></rect>
 <rect x="364.8" y="418.2" width="14.8" height="14.2" class="asm"><title>func_0890BCD4 536 B, Assembly</title></rect>
-<rect x="243.3" y="432.4" width="14.4" height="14.5" class="asm"><title>func_0890EF30 532 B, Assembly</title></rect>
-<rect x="243.3" y="446.9" width="14.4" height="14.3" class="c"><title>func_089086CC 524 B, C, names left to find</title></rect>
-<rect x="243.3" y="461.2" width="14.4" height="13.8" class="c"><title>func_08901B14 508 B, C, names left to find</title></rect>
-<rect x="243.3" y="475.0" width="14.4" height="13.4" class="c"><title>func_089084E0 492 B, C, names left to find</title></rect>
-<rect x="243.3" y="488.4" width="14.4" height="13.3" class="c"><title>func_0890192C 488 B, C, names left to find</title></rect>
-<rect x="243.3" y="501.7" width="14.4" height="13.3" class="c"><title>func_089048F0 488 B, C, names left to find</title></rect>
-<rect x="243.3" y="515.0" width="14.4" height="12.6" class="c"><title>func_0890D440 464 B, C, names left to find</title></rect>
-<rect x="243.3" y="527.6" width="14.4" height="12.5" class="c"><title>func_08900A80 460 B, C, names left to find</title></rect>
-<rect x="243.3" y="540.2" width="14.4" height="12.5" class="c"><title>func_08908314 460 B, C, names left to find</title></rect>
-<rect x="243.3" y="552.7" width="14.4" height="12.4" class="c"><title>func_08909BEC 456 B, C, names left to find</title></rect>
-<rect x="257.7" y="432.4" width="14.3" height="12.4" class="c"><title>func_0890A868 452 B, C, names left to find</title></rect>
-<rect x="272.0" y="432.4" width="14.3" height="12.4" class="c"><title>func_0890D814 452 B, C, names left to find</title></rect>
-<rect x="286.3" y="432.4" width="13.7" height="12.4" class="c"><title>func_08900F0C 432 B, C, names left to find</title></rect>
-<rect x="300.0" y="432.4" width="13.7" height="12.4" class="c"><title>func_089077A8 432 B, C, names left to find</title></rect>
+<rect x="243.2" y="432.4" width="14.4" height="14.5" class="asm"><title>func_0890EF30 532 B, Assembly</title></rect>
+<rect x="243.2" y="446.9" width="14.4" height="14.3" class="c"><title>func_089086CC 524 B, C, names left to find</title></rect>
+<rect x="243.2" y="461.1" width="14.4" height="13.8" class="c"><title>func_08901B14 508 B, C, names left to find</title></rect>
+<rect x="243.2" y="475.0" width="14.4" height="13.4" class="c"><title>func_089084E0 492 B, C, names left to find</title></rect>
+<rect x="243.2" y="488.4" width="14.4" height="13.3" class="c"><title>func_0890192C 488 B, C, names left to find</title></rect>
+<rect x="243.2" y="501.7" width="14.4" height="13.3" class="c"><title>func_089048F0 488 B, C, names left to find</title></rect>
+<rect x="243.2" y="515.0" width="14.4" height="12.6" class="c"><title>func_0890D440 464 B, C, names left to find</title></rect>
+<rect x="243.2" y="527.6" width="14.4" height="12.5" class="c"><title>func_08900A80 460 B, C, names left to find</title></rect>
+<rect x="243.2" y="540.2" width="14.4" height="12.5" class="c"><title>func_08908314 460 B, C, names left to find</title></rect>
+<rect x="243.2" y="552.7" width="14.4" height="12.4" class="c"><title>func_08909BEC 456 B, C, names left to find</title></rect>
+<rect x="257.6" y="432.4" width="14.3" height="12.4" class="c"><title>func_0890A868 452 B, C, names left to find</title></rect>
+<rect x="271.9" y="432.4" width="14.3" height="12.4" class="c"><title>func_0890D814 452 B, C, names left to find</title></rect>
+<rect x="286.2" y="432.4" width="13.7" height="12.4" class="c"><title>func_08900F0C 432 B, C, names left to find</title></rect>
+<rect x="299.9" y="432.4" width="13.7" height="12.4" class="c"><title>func_089077A8 432 B, C, names left to find</title></rect>
 <rect x="313.6" y="432.4" width="13.4" height="12.4" class="c"><title>func_08906928 424 B, C, names left to find</title></rect>
-<rect x="327.1" y="432.4" width="13.4" height="12.4" class="c"><title>func_0890816C 424 B, C, names left to find</title></rect>
+<rect x="327.0" y="432.4" width="13.4" height="12.4" class="c"><title>func_0890816C 424 B, C, names left to find</title></rect>
 <rect x="340.5" y="432.4" width="13.2" height="12.4" class="c"><title>func_08906674 416 B, C, names left to find</title></rect>
-<rect x="353.7" y="432.4" width="13.0" height="12.4" class="c"><title>func_0890DA3C 412 B, C, names left to find</title></rect>
+<rect x="353.6" y="432.4" width="13.0" height="12.4" class="c"><title>func_0890DA3C 412 B, C, names left to find</title></rect>
 <rect x="366.7" y="432.4" width="12.9" height="12.4" class="c"><title>func_0890320C 408 B, C, names left to find</title></rect>
-<rect x="257.7" y="444.8" width="12.4" height="12.8" class="c"><title>func_08902E58 404 B, C, names left to find</title></rect>
-<rect x="257.7" y="457.5" width="12.4" height="12.5" class="c"><title>func_08902C4C 396 B, C, names left to find</title></rect>
-<rect x="257.7" y="470.1" width="12.4" height="12.3" class="c"><title>func_08900D88 388 B, C, names left to find</title></rect>
-<rect x="257.7" y="482.3" width="12.4" height="12.3" class="c"><title>func_08907F84 388 B, C, names left to find</title></rect>
-<rect x="257.7" y="494.6" width="12.4" height="12.0" class="c"><title>func_08901F80 380 B, C, names left to find</title></rect>
-<rect x="257.7" y="506.6" width="12.4" height="12.0" class="c"><title>func_089020FC 380 B, C, names left to find</title></rect>
-<rect x="257.7" y="518.7" width="12.4" height="11.9" class="c"><title>func_08900908 376 B, C, names left to find</title></rect>
-<rect x="257.7" y="530.6" width="12.4" height="11.5" class="asm"><title>func_089017C0 364 B, Assembly</title></rect>
-<rect x="257.7" y="542.1" width="12.4" height="11.5" class="c"><title>func_089033A4 364 B, C, names left to find</title></rect>
-<rect x="257.7" y="553.6" width="12.4" height="11.5" class="c"><title>func_08903510 364 B, C, names left to find</title></rect>
-<rect x="270.0" y="444.8" width="11.7" height="12.2" class="c"><title>func_08904784 364 B, C, names left to find</title></rect>
-<rect x="281.8" y="444.8" width="11.6" height="12.2" class="c"><title>func_08907D2C 360 B, C, names left to find</title></rect>
-<rect x="293.3" y="444.8" width="11.2" height="12.2" class="c"><title>func_089024E0 348 B, C, names left to find</title></rect>
-<rect x="304.5" y="444.8" width="11.2" height="12.2" class="c"><title>func_0890ACD4 348 B, C, names left to find</title></rect>
-<rect x="315.7" y="444.8" width="11.1" height="12.2" class="c"><title>func_08901308 344 B, C, names left to find</title></rect>
-<rect x="326.8" y="444.8" width="10.8" height="12.2" class="c"><title>func_08900348 336 B, C, names left to find</title></rect>
-<rect x="337.6" y="444.8" width="10.7" height="12.2" class="asm"><title>func_0890B8FC 332 B, Assembly</title></rect>
-<rect x="348.3" y="444.8" width="10.4" height="12.2" class="c"><title>func_08907BE8 324 B, C, names left to find</title></rect>
-<rect x="358.8" y="444.8" width="10.4" height="12.2" class="c"><title>func_0890CE00 324 B, C, names left to find</title></rect>
-<rect x="369.2" y="444.8" width="10.4" height="12.2" class="c"><title>func_0890ED68 324 B, C, names left to find</title></rect>
+<rect x="257.6" y="444.7" width="12.4" height="12.8" class="c"><title>func_08902E58 404 B, C, names left to find</title></rect>
+<rect x="257.6" y="457.5" width="12.4" height="12.5" class="c"><title>func_08902C4C 396 B, C, names left to find</title></rect>
+<rect x="257.6" y="470.1" width="12.4" height="12.3" class="c"><title>func_08900D88 388 B, C, names left to find</title></rect>
+<rect x="257.6" y="482.3" width="12.4" height="12.3" class="c"><title>func_08907F84 388 B, C, names left to find</title></rect>
+<rect x="257.6" y="494.6" width="12.4" height="12.0" class="c"><title>func_08901F80 380 B, C, names left to find</title></rect>
+<rect x="257.6" y="506.6" width="12.4" height="12.0" class="c"><title>func_089020FC 380 B, C, names left to find</title></rect>
+<rect x="257.6" y="518.7" width="12.4" height="11.9" class="c"><title>func_08900908 376 B, C, names left to find</title></rect>
+<rect x="257.6" y="530.6" width="12.4" height="11.5" class="asm"><title>func_089017C0 364 B, Assembly</title></rect>
+<rect x="257.6" y="542.1" width="12.4" height="11.5" class="c"><title>func_089033A4 364 B, C, names left to find</title></rect>
+<rect x="257.6" y="553.6" width="12.4" height="11.5" class="c"><title>func_08903510 364 B, C, names left to find</title></rect>
+<rect x="270.0" y="444.7" width="11.7" height="12.2" class="c"><title>func_08904784 364 B, C, names left to find</title></rect>
+<rect x="281.7" y="444.7" width="11.6" height="12.2" class="c"><title>func_08907D2C 360 B, C, names left to find</title></rect>
+<rect x="293.3" y="444.7" width="11.2" height="12.2" class="c"><title>func_089024E0 348 B, C, names left to find</title></rect>
+<rect x="304.5" y="444.7" width="11.2" height="12.2" class="c"><title>func_0890ACD4 348 B, C, names left to find</title></rect>
+<rect x="315.7" y="444.7" width="11.1" height="12.2" class="c"><title>func_08901308 344 B, C, names left to find</title></rect>
+<rect x="326.8" y="444.7" width="10.8" height="12.2" class="c"><title>func_08900348 336 B, C, names left to find</title></rect>
+<rect x="337.6" y="444.7" width="10.7" height="12.2" class="asm"><title>func_0890B8FC 332 B, Assembly</title></rect>
+<rect x="348.3" y="444.7" width="10.4" height="12.2" class="c"><title>func_08907BE8 324 B, C, names left to find</title></rect>
+<rect x="358.7" y="444.7" width="10.4" height="12.2" class="c"><title>func_0890CE00 324 B, C, names left to find</title></rect>
+<rect x="369.2" y="444.7" width="10.4" height="12.2" class="c"><title>func_0890ED68 324 B, C, names left to find</title></rect>
 <rect x="270.0" y="456.9" width="11.1" height="11.3" class="c"><title>func_0890E9F8 320 B, C, names left to find</title></rect>
 <rect x="270.0" y="468.2" width="11.1" height="11.2" class="c"><title>func_08900C4C 316 B, C, names left to find</title></rect>
 <rect x="270.0" y="479.4" width="11.1" height="10.9" class="c"><title>func_089007D4 308 B, C, names left to find</title></rect>
-<rect x="270.0" y="490.3" width="11.1" height="10.9" class="c"><title>func_08902278 308 B, C, names left to find</title></rect>
+<rect x="270.0" y="490.2" width="11.1" height="10.9" class="c"><title>func_08902278 308 B, C, names left to find</title></rect>
 <rect x="270.0" y="501.1" width="11.1" height="10.9" class="c"><title>func_089023AC 308 B, C, names left to find</title></rect>
 <rect x="270.0" y="512.0" width="11.1" height="10.7" class="c"><title>func_08901460 304 B, C, names left to find</title></rect>
 <rect x="270.0" y="522.7" width="11.1" height="10.7" class="c"><title>func_08905048 304 B, C, names left to find</title></rect>
@@ -2033,7 +2033,7 @@
 <rect x="292.2" y="456.9" width="11.1" height="10.2" class="c"><title>func_0890B264 288 B, C, names left to find</title></rect>
 <rect x="303.3" y="456.9" width="11.1" height="10.2" class="c"><title>func_0890D254 288 B, C, names left to find</title></rect>
 <rect x="314.4" y="456.9" width="10.9" height="10.2" class="c"><title>func_08903834 284 B, C, names left to find</title></rect>
-<rect x="325.4" y="456.9" width="10.9" height="10.2" class="c"><title>func_08907958 284 B, C, names left to find</title></rect>
+<rect x="325.3" y="456.9" width="10.9" height="10.2" class="c"><title>func_08907958 284 B, C, names left to find</title></rect>
 <rect x="336.3" y="456.9" width="10.9" height="10.2" class="c"><title>func_0890BF64 284 B, C, names left to find</title></rect>
 <rect x="347.2" y="456.9" width="10.8" height="10.2" class="c"><title>func_08900498 280 B, C, names left to find</title></rect>
 <rect x="358.0" y="456.9" width="10.8" height="10.2" class="c"><title>func_08904C18 280 B, C, names left to find</title></rect>
@@ -2042,219 +2042,220 @@
 <rect x="281.1" y="477.3" width="10.7" height="10.1" class="asm"><title>func_0890CF44 276 B, Assembly</title></rect>
 <rect x="281.1" y="487.4" width="10.7" height="9.9" class="c"><title>func_0890BB54 272 B, C, names left to find</title></rect>
 <rect x="281.1" y="497.3" width="10.7" height="9.9" class="c"><title>func_0890F458 272 B, C, names left to find</title></rect>
-<rect x="281.1" y="507.3" width="10.7" height="9.8" class="c"><title>func_0890D140 268 B, C, names left to find</title></rect>
-<rect x="281.1" y="517.1" width="10.7" height="9.6" class="c"><title>func_08903950 264 B, C, names left to find</title></rect>
+<rect x="281.1" y="507.2" width="10.7" height="9.8" class="c"><title>func_0890D140 268 B, C, names left to find</title></rect>
+<rect x="281.1" y="517.0" width="10.7" height="9.6" class="c"><title>func_08903950 264 B, C, names left to find</title></rect>
 <rect x="281.1" y="526.7" width="10.7" height="9.6" class="c"><title>func_08903E58 264 B, C, names left to find</title></rect>
 <rect x="281.1" y="536.3" width="10.7" height="9.6" class="c"><title>func_08903F60 264 B, C, names left to find</title></rect>
 <rect x="281.1" y="546.0" width="10.7" height="9.6" class="c"><title>func_08906168 264 B, C, names left to find</title></rect>
 <rect x="281.1" y="555.6" width="10.7" height="9.5" class="c"><title>func_08900244 260 B, C, names left to find</title></rect>
-<rect x="291.8" y="467.1" width="10.0" height="10.2" class="c"><title>func_08901590 260 B, C, names left to find</title></rect>
-<rect x="301.9" y="467.1" width="10.0" height="10.2" class="c"><title>func_08903D54 260 B, C, names left to find</title></rect>
-<rect x="311.9" y="467.1" width="9.9" height="10.2" class="c"><title>func_08903B54 256 B, C, names left to find</title></rect>
-<rect x="321.8" y="467.1" width="9.9" height="10.2" class="c"><title>func_08903C54 256 B, C, names left to find</title></rect>
-<rect x="331.6" y="467.1" width="9.7" height="10.2" class="c"><title>func_08903A58 252 B, C, names left to find</title></rect>
-<rect x="341.4" y="467.1" width="9.6" height="10.2" class="c"><title>func_08902AE0 248 B, C, names left to find</title></rect>
-<rect x="350.9" y="467.1" width="9.6" height="10.2" class="c"><title>func_08905368 248 B, C, names left to find</title></rect>
-<rect x="360.5" y="467.1" width="9.6" height="10.2" class="c"><title>func_0890B384 248 B, C, names left to find</title></rect>
-<rect x="370.0" y="467.1" width="9.6" height="10.2" class="c"><title>func_0890F7E0 248 B, C, names left to find</title></rect>
+<rect x="291.8" y="467.1" width="10.0" height="10.1" class="c"><title>func_08901590 260 B, C, names left to find</title></rect>
+<rect x="301.8" y="467.1" width="10.0" height="10.1" class="c"><title>func_08903D54 260 B, C, names left to find</title></rect>
+<rect x="311.8" y="467.1" width="9.9" height="10.1" class="c"><title>func_08903B54 256 B, C, names left to find</title></rect>
+<rect x="321.7" y="467.1" width="9.9" height="10.1" class="c"><title>func_08903C54 256 B, C, names left to find</title></rect>
+<rect x="331.6" y="467.1" width="9.7" height="10.1" class="c"><title>func_08903A58 252 B, C, names left to find</title></rect>
+<rect x="341.3" y="467.1" width="9.6" height="10.1" class="c"><title>func_08902AE0 248 B, C, names left to find</title></rect>
+<rect x="350.9" y="467.1" width="9.6" height="10.1" class="c"><title>func_08905368 248 B, C, names left to find</title></rect>
+<rect x="360.5" y="467.1" width="9.6" height="10.1" class="c"><title>func_0890B384 248 B, C, names left to find</title></rect>
+<rect x="370.0" y="467.1" width="9.6" height="10.1" class="c"><title>func_0890F7E0 248 B, C, names left to find</title></rect>
 <rect x="291.8" y="477.2" width="10.2" height="9.6" class="c"><title>func_0890F8D8 248 B, C, names left to find</title></rect>
-<rect x="302.0" y="477.2" width="10.0" height="9.6" class="c"><title>func_0890BA50 244 B, C, names left to find</title></rect>
-<rect x="312.0" y="477.2" width="9.8" height="9.6" class="c"><title>func_08907E94 240 B, C, names left to find</title></rect>
+<rect x="301.9" y="477.2" width="10.0" height="9.6" class="c"><title>func_0890BA50 244 B, C, names left to find</title></rect>
+<rect x="311.9" y="477.2" width="9.8" height="9.6" class="c"><title>func_08907E94 240 B, C, names left to find</title></rect>
 <rect x="321.8" y="477.2" width="9.8" height="9.6" class="asm"><title>func_0890E8C0 240 B, Assembly</title></rect>
 <rect x="331.6" y="477.2" width="9.8" height="9.6" class="c"><title>func_0890FD98 240 B, C, names left to find</title></rect>
-<rect x="341.5" y="477.2" width="9.7" height="9.6" class="c"><title>func_08901D10 236 B, C, names left to find</title></rect>
+<rect x="341.4" y="477.2" width="9.7" height="9.6" class="c"><title>func_08901D10 236 B, C, names left to find</title></rect>
 <rect x="351.1" y="477.2" width="9.7" height="9.6" class="c"><title>func_0890607C 236 B, C, names left to find</title></rect>
 <rect x="360.8" y="477.2" width="9.5" height="9.6" class="c"><title>func_0890A724 232 B, C, names left to find</title></rect>
 <rect x="370.3" y="477.2" width="9.3" height="9.6" class="c"><title>func_08904F64 228 B, C, names left to find</title></rect>
 <rect x="291.8" y="486.8" width="8.6" height="10.3" class="c"><title>func_0890A2EC 228 B, C, names left to find</title></rect>
 <rect x="291.8" y="497.1" width="8.6" height="10.2" class="c"><title>func_08909980 224 B, C, names left to find</title></rect>
 <rect x="291.8" y="507.3" width="8.6" height="10.0" class="c"><title>func_0890367C 220 B, C, names left to find</title></rect>
-<rect x="291.8" y="517.3" width="8.6" height="10.0" class="c"><title>func_08903758 220 B, C, names left to find</title></rect>
+<rect x="291.8" y="517.2" width="8.6" height="10.0" class="c"><title>func_08903758 220 B, C, names left to find</title></rect>
 <rect x="291.8" y="527.2" width="8.6" height="10.0" class="c"><title>func_0890528C 220 B, C, names left to find</title></rect>
 <rect x="291.8" y="537.2" width="8.6" height="9.6" class="c"><title>func_08905E3C 212 B, C, names left to find</title></rect>
-<rect x="291.8" y="546.8" width="8.6" height="9.2" class="c"><title>func_089042D8 204 B, C, names left to find</title></rect>
+<rect x="291.8" y="546.8" width="8.6" height="9.3" class="c"><title>func_089042D8 204 B, C, names left to find</title></rect>
 <rect x="291.8" y="556.1" width="8.6" height="9.1" class="c"><title>func_0890B580 200 B, C, names left to find</title></rect>
-<rect x="300.5" y="486.8" width="8.6" height="8.9" class="c"><title>func_08904068 196 B, C, names left to find</title></rect>
-<rect x="300.5" y="495.7" width="8.6" height="8.9" class="c"><title>func_0890A3D0 196 B, C, names left to find</title></rect>
-<rect x="300.5" y="504.7" width="8.6" height="8.9" class="c"><title>func_0890E3B8 196 B, C, names left to find</title></rect>
-<rect x="300.5" y="513.6" width="8.6" height="8.7" class="c"><title>func_089051CC 192 B, C, names left to find</title></rect>
-<rect x="300.5" y="522.3" width="8.6" height="8.7" class="c"><title>func_08905FBC 192 B, C, names left to find</title></rect>
-<rect x="300.5" y="531.1" width="8.6" height="8.7" class="c"><title>func_0890B47C 192 B, C, names left to find</title></rect>
-<rect x="300.5" y="539.8" width="8.6" height="8.7" class="c"><title>func_0890DCFC 192 B, C, names left to find</title></rect>
-<rect x="300.5" y="548.6" width="8.6" height="8.4" class="c"><title>func_0890AB10 184 B, C, names left to find</title></rect>
-<rect x="300.5" y="556.9" width="8.6" height="8.2" class="c"><title>func_08909480 180 B, C, names left to find</title></rect>
-<rect x="309.1" y="486.8" width="9.0" height="7.8" class="c"><title>func_0890A238 180 B, C, names left to find</title></rect>
-<rect x="318.1" y="486.8" width="9.0" height="7.8" class="c"><title>func_0890A538 180 B, C, names left to find</title></rect>
-<rect x="327.2" y="486.8" width="9.0" height="7.8" class="c"><title>func_0890E27C 180 B, C, names left to find</title></rect>
-<rect x="336.2" y="486.8" width="8.8" height="7.8" class="c"><title>func_08904DB4 176 B, C, names left to find</title></rect>
-<rect x="345.0" y="486.8" width="8.8" height="7.8" class="c"><title>func_0890FC40 176 B, C, names left to find</title></rect>
+<rect x="300.4" y="486.8" width="8.6" height="8.9" class="c"><title>func_08904068 196 B, C, names left to find</title></rect>
+<rect x="300.4" y="495.7" width="8.6" height="8.9" class="c"><title>func_0890A3D0 196 B, C, names left to find</title></rect>
+<rect x="300.4" y="504.6" width="8.6" height="8.9" class="c"><title>func_0890E3B8 196 B, C, names left to find</title></rect>
+<rect x="300.4" y="513.5" width="8.6" height="8.7" class="c"><title>func_089051CC 192 B, C, names left to find</title></rect>
+<rect x="300.4" y="522.3" width="8.6" height="8.7" class="c"><title>func_08905FBC 192 B, C, names left to find</title></rect>
+<rect x="300.4" y="531.0" width="8.6" height="8.7" class="c"><title>func_0890B47C 192 B, C, names left to find</title></rect>
+<rect x="300.4" y="539.8" width="8.6" height="8.7" class="c"><title>func_0890DCFC 192 B, C, names left to find</title></rect>
+<rect x="300.4" y="548.5" width="8.6" height="8.4" class="c"><title>func_0890AB10 184 B, C, names left to find</title></rect>
+<rect x="300.4" y="556.9" width="8.6" height="8.2" class="c"><title>func_08909480 180 B, C, names left to find</title></rect>
+<rect x="309.0" y="486.8" width="9.1" height="7.8" class="c"><title>func_0890A238 180 B, C, names left to find</title></rect>
+<rect x="318.1" y="486.8" width="9.1" height="7.8" class="c"><title>func_0890A538 180 B, C, names left to find</title></rect>
+<rect x="327.1" y="486.8" width="9.1" height="7.8" class="c"><title>func_0890E27C 180 B, C, names left to find</title></rect>
+<rect x="336.2" y="486.8" width="8.9" height="7.8" class="c"><title>func_08904DB4 176 B, C, names left to find</title></rect>
+<rect x="345.0" y="486.8" width="8.9" height="7.8" class="c"><title>func_0890FC40 176 B, C, names left to find</title></rect>
 <rect x="353.9" y="486.8" width="8.6" height="7.8" class="c"><title>func_08906B74 172 B, C, names left to find</title></rect>
 <rect x="362.5" y="486.8" width="8.6" height="7.8" class="c"><title>func_08909AC8 172 B, C, names left to find</title></rect>
 <rect x="371.2" y="486.8" width="8.4" height="7.8" class="c"><title>func_0890FCF0 168 B, C, names left to find</title></rect>
-<rect x="309.1" y="494.6" width="8.0" height="8.0" class="c"><title>func_08900118 164 B, C, names left to find</title></rect>
-<rect x="317.1" y="494.6" width="8.0" height="8.0" class="c"><title>func_08906884 164 B, C, names left to find</title></rect>
-<rect x="325.1" y="494.6" width="8.0" height="8.0" class="c"><title>func_0890A494 164 B, C, names left to find</title></rect>
-<rect x="333.0" y="494.6" width="8.0" height="8.0" class="c"><title>func_0890A680 164 B, C, names left to find</title></rect>
-<rect x="341.0" y="494.6" width="7.8" height="8.0" class="c"><title>func_0890263C 160 B, C, names left to find</title></rect>
-<rect x="348.8" y="494.6" width="7.8" height="8.0" class="c"><title>func_08904E64 160 B, C, names left to find</title></rect>
-<rect x="356.6" y="494.6" width="7.8" height="8.0" class="c"><title>func_0890DDBC 160 B, C, names left to find</title></rect>
-<rect x="364.4" y="494.6" width="7.6" height="8.0" class="c"><title>func_08901EE4 156 B, C, names left to find</title></rect>
-<rect x="372.0" y="494.6" width="7.6" height="8.0" class="c"><title>func_08907B30 156 B, C, names left to find</title></rect>
-<rect x="309.1" y="502.6" width="7.3" height="8.1" class="c"><title>func_08904408 152 B, C, names left to find</title></rect>
-<rect x="309.1" y="510.7" width="7.3" height="8.1" class="c"><title>func_089076A8 152 B, C, names left to find</title></rect>
-<rect x="309.1" y="518.8" width="7.3" height="7.9" class="c"><title>func_0890A5EC 148 B, C, names left to find</title></rect>
-<rect x="309.1" y="526.7" width="7.3" height="7.7" class="c"><title>func_08906AD0 144 B, C, names left to find</title></rect>
-<rect x="309.1" y="534.4" width="7.3" height="7.7" class="c"><title>func_08907AA0 144 B, C, names left to find</title></rect>
-<rect x="309.1" y="542.1" width="7.3" height="7.7" class="c"><title>func_0890A1A8 144 B, C, names left to find</title></rect>
-<rect x="309.1" y="549.8" width="7.3" height="7.7" class="c"><title>func_0890DE5C 144 B, C, names left to find</title></rect>
-<rect x="309.1" y="557.5" width="7.3" height="7.7" class="c"><title>func_0890E830 144 B, C, names left to find</title></rect>
-<rect x="316.4" y="502.6" width="7.7" height="7.1" class="c"><title>func_0890424C 140 B, C, names left to find</title></rect>
-<rect x="316.4" y="509.8" width="7.7" height="7.1" class="c"><title>func_0890988C 140 B, C, names left to find</title></rect>
-<rect x="316.4" y="516.9" width="7.7" height="7.1" class="c"><title>func_0890B198 140 B, C, names left to find</title></rect>
-<rect x="316.4" y="524.0" width="7.7" height="6.9" class="c"><title>func_089001BC 136 B, C, names left to find</title></rect>
-<rect x="316.4" y="530.9" width="7.7" height="6.9" class="c"><title>func_089027D4 136 B, C, names left to find</title></rect>
-<rect x="316.4" y="537.9" width="7.7" height="6.9" class="asm"><title>func_08909638 136 B, Assembly</title></rect>
-<rect x="316.4" y="544.8" width="7.7" height="6.9" class="c"><title>func_0890E330 136 B, C, names left to find</title></rect>
-<rect x="316.4" y="551.7" width="7.7" height="6.7" class="c"><title>func_08904D30 132 B, C, names left to find</title></rect>
-<rect x="316.4" y="558.4" width="7.7" height="6.7" class="c"><title>func_089062E8 132 B, C, names left to find</title></rect>
-<rect x="324.1" y="502.6" width="7.1" height="7.3" class="asm"><title>func_089095B4 132 B, Assembly</title></rect>
-<rect x="331.2" y="502.6" width="7.1" height="7.3" class="c"><title>func_0890AA8C 132 B, C, names left to find</title></rect>
-<rect x="338.4" y="502.6" width="7.1" height="7.3" class="c"><title>func_0890B114 132 B, C, names left to find</title></rect>
-<rect x="345.5" y="502.6" width="6.9" height="7.3" class="c"><title>func_08902DD8 128 B, C, names left to find</title></rect>
-<rect x="352.4" y="502.6" width="6.9" height="7.3" class="c"><title>func_08909534 128 B, C, names left to find</title></rect>
-<rect x="359.3" y="502.6" width="6.9" height="7.3" class="c"><title>func_0890ABC8 128 B, C, names left to find</title></rect>
-<rect x="366.2" y="502.6" width="6.7" height="7.3" class="c"><title>func_08901DFC 124 B, C, names left to find</title></rect>
-<rect x="372.9" y="502.6" width="6.7" height="7.3" class="c"><title>func_089026DC 124 B, C, names left to find</title></rect>
-<rect x="324.1" y="509.9" width="6.9" height="7.0" class="c"><title>func_08902758 124 B, C, names left to find</title></rect>
-<rect x="324.1" y="516.9" width="6.9" height="7.0" class="c"><title>func_0890903C 124 B, C, names left to find</title></rect>
-<rect x="324.1" y="523.9" width="6.9" height="7.0" class="c"><title>func_089091C4 124 B, C, names left to find</title></rect>
-<rect x="324.1" y="530.9" width="6.9" height="7.0" class="c"><title>func_0890979C 124 B, C, names left to find</title></rect>
-<rect x="324.1" y="537.8" width="6.9" height="7.0" class="c"><title>func_0890DBD8 124 B, C, names left to find</title></rect>
-<rect x="324.1" y="544.8" width="6.9" height="6.8" class="c"><title>func_08906270 120 B, C, names left to find</title></rect>
-<rect x="324.1" y="551.6" width="6.9" height="6.8" class="c"><title>func_08909114 120 B, C, names left to find</title></rect>
-<rect x="324.1" y="558.4" width="6.9" height="6.8" class="c"><title>func_08909B74 120 B, C, names left to find</title></rect>
-<rect x="331.1" y="509.9" width="7.1" height="6.6" class="c"><title>func_0890BEEC 120 B, C, names left to find</title></rect>
-<rect x="338.2" y="509.9" width="7.1" height="6.6" class="c"><title>func_0890DEEC 120 B, C, names left to find</title></rect>
-<rect x="345.3" y="509.9" width="6.9" height="6.6" class="c"><title>func_08902BD8 116 B, C, names left to find</title></rect>
-<rect x="352.2" y="509.9" width="6.9" height="6.6" class="c"><title>func_0890AE44 116 B, C, names left to find</title></rect>
-<rect x="359.1" y="509.9" width="6.9" height="6.6" class="c"><title>func_0890B034 116 B, C, names left to find</title></rect>
-<rect x="366.0" y="509.9" width="6.9" height="6.6" class="c"><title>func_0890D624 116 B, C, names left to find</title></rect>
-<rect x="372.9" y="509.9" width="6.7" height="6.6" class="c"><title>func_089044A0 112 B, C, names left to find</title></rect>
-<rect x="331.1" y="516.5" width="7.0" height="6.3" class="c"><title>func_08904B38 112 B, C, names left to find</title></rect>
-<rect x="338.0" y="516.5" width="7.0" height="6.3" class="c"><title>func_08904BA8 112 B, C, names left to find</title></rect>
-<rect x="345.0" y="516.5" width="7.0" height="6.3" class="c"><title>func_08906814 112 B, C, names left to find</title></rect>
-<rect x="352.0" y="516.5" width="7.0" height="6.3" class="c"><title>func_0890972C 112 B, C, names left to find</title></rect>
-<rect x="358.9" y="516.5" width="7.0" height="6.3" class="c"><title>func_0890BC64 112 B, C, names left to find</title></rect>
-<rect x="365.9" y="516.5" width="7.0" height="6.3" class="c"><title>func_0890DF64 112 B, C, names left to find</title></rect>
-<rect x="372.9" y="516.5" width="6.7" height="6.3" class="c"><title>func_08901E78 108 B, C, names left to find</title></rect>
-<rect x="331.1" y="522.8" width="6.8" height="6.3" class="c"><title>func_08905F10 108 B, C, names left to find</title></rect>
-<rect x="331.1" y="529.0" width="6.8" height="6.3" class="c"><title>func_089096C0 108 B, C, names left to find</title></rect>
-<rect x="331.1" y="535.3" width="6.8" height="6.3" class="c"><title>func_0890EEAC 108 B, C, names left to find</title></rect>
-<rect x="331.1" y="541.5" width="6.8" height="6.0" class="c"><title>func_08909918 104 B, C, names left to find</title></rect>
-<rect x="331.1" y="547.5" width="6.8" height="6.0" class="c"><title>func_0890E4B4 104 B, C, names left to find</title></rect>
-<rect x="331.1" y="553.6" width="6.8" height="5.8" class="c"></rect>
-<rect x="331.1" y="559.3" width="6.8" height="5.8" class="c"></rect>
-<rect x="337.8" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="343.8" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="349.8" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="355.7" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="361.7" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="367.7" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="373.6" y="522.8" width="6.0" height="6.6" class="c"></rect>
-<rect x="337.8" y="529.3" width="6.3" height="6.0" class="c"></rect>
-<rect x="337.8" y="535.3" width="6.3" height="6.0" class="c"></rect>
-<rect x="337.8" y="541.3" width="6.3" height="6.0" class="c"></rect>
-<rect x="337.8" y="547.4" width="6.3" height="6.0" class="c"></rect>
-<rect x="337.8" y="553.4" width="6.3" height="6.0" class="c"></rect>
-<rect x="337.8" y="559.4" width="6.3" height="5.8" class="c"></rect>
-<rect x="344.1" y="529.3" width="5.9" height="6.1" class="c"></rect>
-<rect x="350.0" y="529.3" width="5.9" height="6.1" class="c"></rect>
-<rect x="355.9" y="529.3" width="5.9" height="6.1" class="c"></rect>
-<rect x="361.8" y="529.3" width="5.9" height="6.1" class="c"></rect>
-<rect x="367.8" y="529.3" width="5.9" height="6.1" class="c"></rect>
-<rect x="373.7" y="529.3" width="5.9" height="6.1" class="c"></rect>
-<rect x="344.1" y="535.4" width="6.0" height="6.0" class="c"></rect>
-<rect x="344.1" y="541.5" width="6.0" height="6.0" class="c"></rect>
-<rect x="344.1" y="547.5" width="6.0" height="6.0" class="c"></rect>
-<rect x="344.1" y="553.6" width="6.0" height="5.8" class="c"></rect>
-<rect x="344.1" y="559.3" width="6.0" height="5.8" class="c"></rect>
-<rect x="350.0" y="535.4" width="6.8" height="5.1" class="c"></rect>
-<rect x="356.8" y="535.4" width="6.5" height="5.1" class="c"></rect>
-<rect x="363.3" y="535.4" width="5.5" height="5.1" class="c"></rect>
-<rect x="368.8" y="535.4" width="5.5" height="5.1" class="c"></rect>
-<rect x="374.4" y="535.4" width="5.2" height="5.1" class="c"></rect>
-<rect x="350.0" y="540.5" width="5.3" height="5.0" class="c"></rect>
-<rect x="350.0" y="545.5" width="5.3" height="5.0" class="c"></rect>
-<rect x="350.0" y="550.5" width="5.3" height="5.0" class="c"></rect>
-<rect x="350.0" y="555.5" width="5.3" height="5.0" class="c"></rect>
-<rect x="350.0" y="560.4" width="5.3" height="4.7" class="c"></rect>
-<rect x="355.4" y="540.5" width="5.3" height="4.7" class="c"></rect>
-<rect x="360.7" y="540.5" width="5.3" height="4.7" class="c"></rect>
-<rect x="366.0" y="540.5" width="5.0" height="4.7" class="c"></rect>
-<rect x="371.0" y="540.5" width="4.3" height="4.7" class="c"></rect>
-<rect x="375.3" y="540.5" width="4.3" height="4.7" class="c"></rect>
-<rect x="355.4" y="545.2" width="4.7" height="4.3" class="c"></rect>
-<rect x="355.4" y="549.5" width="4.7" height="4.3" class="c"></rect>
-<rect x="355.4" y="553.8" width="4.7" height="4.0" class="c"></rect>
-<rect x="355.4" y="557.8" width="4.7" height="3.7" class="c"></rect>
-<rect x="355.4" y="561.5" width="4.7" height="3.7" class="c"></rect>
-<rect x="360.1" y="545.2" width="4.1" height="3.9" class="c"></rect>
-<rect x="364.2" y="545.2" width="4.1" height="3.9" class="c"></rect>
-<rect x="368.2" y="545.2" width="4.1" height="3.9" class="c"></rect>
-<rect x="372.3" y="545.2" width="4.1" height="3.9" class="c"></rect>
-<rect x="376.4" y="545.2" width="3.3" height="3.9" class="c"></rect>
-<rect x="360.1" y="549.1" width="3.4" height="3.7" class="c"></rect>
-<rect x="360.1" y="552.7" width="3.4" height="3.7" class="c"></rect>
-<rect x="360.1" y="556.4" width="3.4" height="3.2" class="c"></rect>
-<rect x="360.1" y="559.6" width="3.4" height="2.8" class="c"></rect>
-<rect x="360.1" y="562.4" width="3.4" height="2.8" class="c"></rect>
+<rect x="309.0" y="494.5" width="8.0" height="8.0" class="c"><title>func_08900118 164 B, C, names left to find</title></rect>
+<rect x="309.0" y="502.5" width="8.0" height="8.0" class="c"><title>func_08906884 164 B, C, names left to find</title></rect>
+<rect x="309.0" y="510.5" width="8.0" height="8.0" class="c"><title>func_0890A494 164 B, C, names left to find</title></rect>
+<rect x="309.0" y="518.5" width="8.0" height="8.0" class="c"><title>func_0890A680 164 B, C, names left to find</title></rect>
+<rect x="309.0" y="526.5" width="8.0" height="7.8" class="c"><title>func_0890263C 160 B, C, names left to find</title></rect>
+<rect x="309.0" y="534.3" width="8.0" height="7.8" class="c"><title>func_08904E64 160 B, C, names left to find</title></rect>
+<rect x="309.0" y="542.1" width="8.0" height="7.8" class="c"><title>func_0890DDBC 160 B, C, names left to find</title></rect>
+<rect x="309.0" y="549.9" width="8.0" height="7.6" class="c"><title>func_08901EE4 156 B, C, names left to find</title></rect>
+<rect x="309.0" y="557.5" width="8.0" height="7.6" class="c"><title>func_08907B30 156 B, C, names left to find</title></rect>
+<rect x="317.0" y="494.5" width="8.1" height="7.3" class="c"><title>func_08904408 152 B, C, names left to find</title></rect>
+<rect x="325.2" y="494.5" width="8.1" height="7.3" class="c"><title>func_089076A8 152 B, C, names left to find</title></rect>
+<rect x="333.3" y="494.5" width="7.9" height="7.3" class="c"><title>func_0890A5EC 148 B, C, names left to find</title></rect>
+<rect x="341.2" y="494.5" width="7.7" height="7.3" class="c"><title>func_08906AD0 144 B, C, names left to find</title></rect>
+<rect x="348.9" y="494.5" width="7.7" height="7.3" class="c"><title>func_08907AA0 144 B, C, names left to find</title></rect>
+<rect x="356.5" y="494.5" width="7.7" height="7.3" class="c"><title>func_0890A1A8 144 B, C, names left to find</title></rect>
+<rect x="364.2" y="494.5" width="7.7" height="7.3" class="c"><title>func_0890DE5C 144 B, C, names left to find</title></rect>
+<rect x="371.9" y="494.5" width="7.7" height="7.3" class="c"><title>func_0890E830 144 B, C, names left to find</title></rect>
+<rect x="317.0" y="501.9" width="7.1" height="7.7" class="c"><title>func_0890424C 140 B, C, names left to find</title></rect>
+<rect x="324.2" y="501.9" width="7.1" height="7.7" class="c"><title>func_0890988C 140 B, C, names left to find</title></rect>
+<rect x="331.3" y="501.9" width="7.1" height="7.7" class="c"><title>func_0890B198 140 B, C, names left to find</title></rect>
+<rect x="338.4" y="501.9" width="6.9" height="7.7" class="c"><title>func_089001BC 136 B, C, names left to find</title></rect>
+<rect x="345.4" y="501.9" width="6.9" height="7.7" class="c"><title>func_089027D4 136 B, C, names left to find</title></rect>
+<rect x="352.3" y="501.9" width="6.9" height="7.7" class="asm"><title>func_08909638 136 B, Assembly</title></rect>
+<rect x="359.2" y="501.9" width="6.9" height="7.7" class="c"><title>func_0890E330 136 B, C, names left to find</title></rect>
+<rect x="366.2" y="501.9" width="6.7" height="7.7" class="c"><title>func_08904D30 132 B, C, names left to find</title></rect>
+<rect x="372.9" y="501.9" width="6.7" height="7.7" class="c"><title>func_089062E8 132 B, C, names left to find</title></rect>
+<rect x="317.0" y="509.6" width="7.2" height="7.1" class="asm"><title>func_089095B4 132 B, Assembly</title></rect>
+<rect x="317.0" y="516.7" width="7.2" height="7.1" class="c"><title>func_0890AA8C 132 B, C, names left to find</title></rect>
+<rect x="317.0" y="523.8" width="7.2" height="7.1" class="c"><title>func_0890B114 132 B, C, names left to find</title></rect>
+<rect x="317.0" y="531.0" width="7.2" height="6.9" class="c"><title>func_08902DD8 128 B, C, names left to find</title></rect>
+<rect x="317.0" y="537.9" width="7.2" height="6.9" class="c"><title>func_08909534 128 B, C, names left to find</title></rect>
+<rect x="317.0" y="544.8" width="7.2" height="6.9" class="c"><title>func_0890ABC8 128 B, C, names left to find</title></rect>
+<rect x="317.0" y="551.7" width="7.2" height="6.7" class="c"><title>func_08901DFC 124 B, C, names left to find</title></rect>
+<rect x="317.0" y="558.4" width="7.2" height="6.7" class="c"><title>func_089026DC 124 B, C, names left to find</title></rect>
+<rect x="324.3" y="509.6" width="7.0" height="6.9" class="c"><title>func_08902758 124 B, C, names left to find</title></rect>
+<rect x="331.3" y="509.6" width="7.0" height="6.9" class="c"><title>func_0890903C 124 B, C, names left to find</title></rect>
+<rect x="338.3" y="509.6" width="7.0" height="6.9" class="c"><title>func_089091C4 124 B, C, names left to find</title></rect>
+<rect x="345.3" y="509.6" width="7.0" height="6.9" class="c"><title>func_0890979C 124 B, C, names left to find</title></rect>
+<rect x="352.3" y="509.6" width="7.0" height="6.9" class="c"><title>func_0890DBD8 124 B, C, names left to find</title></rect>
+<rect x="359.3" y="509.6" width="6.8" height="6.9" class="c"><title>func_08906270 120 B, C, names left to find</title></rect>
+<rect x="366.1" y="509.6" width="6.8" height="6.9" class="c"><title>func_08909114 120 B, C, names left to find</title></rect>
+<rect x="372.8" y="509.6" width="6.8" height="6.9" class="c"><title>func_08909B74 120 B, C, names left to find</title></rect>
+<rect x="324.3" y="516.5" width="6.6" height="7.2" class="c"><title>func_0890BEEC 120 B, C, names left to find</title></rect>
+<rect x="324.3" y="523.6" width="6.6" height="7.2" class="c"><title>func_0890DEEC 120 B, C, names left to find</title></rect>
+<rect x="324.3" y="530.8" width="6.6" height="6.9" class="c"><title>func_08902BD8 116 B, C, names left to find</title></rect>
+<rect x="324.3" y="537.7" width="6.6" height="6.9" class="c"><title>func_0890AE44 116 B, C, names left to find</title></rect>
+<rect x="324.3" y="544.6" width="6.6" height="6.9" class="c"><title>func_0890B034 116 B, C, names left to find</title></rect>
+<rect x="324.3" y="551.5" width="6.6" height="6.9" class="c"><title>func_0890D624 116 B, C, names left to find</title></rect>
+<rect x="324.3" y="558.5" width="6.6" height="6.7" class="c"><title>func_089044A0 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="516.5" width="6.3" height="7.0" class="c"><title>func_08904B38 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="523.5" width="6.3" height="7.0" class="c"><title>func_08904BA8 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="530.5" width="6.3" height="7.0" class="c"><title>func_08906814 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="537.4" width="6.3" height="7.0" class="c"><title>func_0890972C 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="544.4" width="6.3" height="7.0" class="c"><title>func_0890BC64 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="551.4" width="6.3" height="7.0" class="c"><title>func_0890DF64 112 B, C, names left to find</title></rect>
+<rect x="330.8" y="558.4" width="6.3" height="6.7" class="c"><title>func_08901E78 108 B, C, names left to find</title></rect>
+<rect x="337.1" y="516.5" width="6.3" height="6.7" class="c"><title>func_08905F10 108 B, C, names left to find</title></rect>
+<rect x="343.4" y="516.5" width="6.3" height="6.7" class="c"><title>func_089096C0 108 B, C, names left to find</title></rect>
+<rect x="349.7" y="516.5" width="6.3" height="6.7" class="c"><title>func_0890EEAC 108 B, C, names left to find</title></rect>
+<rect x="355.9" y="516.5" width="6.0" height="6.7" class="c"><title>func_08909918 104 B, C, names left to find</title></rect>
+<rect x="362.0" y="516.5" width="6.0" height="6.7" class="c"><title>func_0890E4B4 104 B, C, names left to find</title></rect>
+<rect x="368.0" y="516.5" width="5.8" height="6.7" class="c"></rect>
+<rect x="373.8" y="516.5" width="5.8" height="6.7" class="c"></rect>
+<rect x="337.1" y="523.2" width="6.5" height="6.0" class="c"></rect>
+<rect x="337.1" y="529.2" width="6.5" height="6.0" class="c"></rect>
+<rect x="337.1" y="535.2" width="6.5" height="6.0" class="c"></rect>
+<rect x="337.1" y="541.2" width="6.5" height="6.0" class="c"></rect>
+<rect x="337.1" y="547.2" width="6.5" height="6.0" class="c"></rect>
+<rect x="337.1" y="553.2" width="6.5" height="6.0" class="c"></rect>
+<rect x="337.1" y="559.1" width="6.5" height="6.0" class="c"></rect>
+<rect x="343.7" y="523.2" width="6.0" height="6.2" class="c"></rect>
+<rect x="349.7" y="523.2" width="6.0" height="6.2" class="c"></rect>
+<rect x="355.7" y="523.2" width="6.0" height="6.2" class="c"></rect>
+<rect x="361.8" y="523.2" width="6.0" height="6.2" class="c"></rect>
+<rect x="367.8" y="523.2" width="6.0" height="6.2" class="c"></rect>
+<rect x="373.8" y="523.2" width="5.8" height="6.2" class="c"></rect>
+<rect x="343.7" y="529.5" width="6.1" height="5.9" class="c"></rect>
+<rect x="343.7" y="535.4" width="6.1" height="5.9" class="c"></rect>
+<rect x="343.7" y="541.4" width="6.1" height="5.9" class="c"></rect>
+<rect x="343.7" y="547.3" width="6.1" height="5.9" class="c"></rect>
+<rect x="343.7" y="553.2" width="6.1" height="5.9" class="c"></rect>
+<rect x="343.7" y="559.2" width="6.1" height="5.9" class="c"></rect>
+<rect x="349.7" y="529.5" width="6.1" height="5.9" class="c"></rect>
+<rect x="355.8" y="529.5" width="6.1" height="5.9" class="c"></rect>
+<rect x="361.9" y="529.5" width="6.1" height="5.9" class="c"></rect>
+<rect x="368.0" y="529.5" width="5.8" height="5.9" class="c"></rect>
+<rect x="373.8" y="529.5" width="5.8" height="5.9" class="c"></rect>
+<rect x="349.7" y="535.4" width="6.0" height="5.8" class="c"></rect>
+<rect x="349.7" y="541.2" width="6.0" height="5.5" class="c"></rect>
+<rect x="349.7" y="546.7" width="6.0" height="4.7" class="c"></rect>
+<rect x="349.7" y="551.4" width="6.0" height="4.7" class="c"></rect>
+<rect x="349.7" y="556.2" width="6.0" height="4.5" class="c"></rect>
+<rect x="349.7" y="560.7" width="6.0" height="4.5" class="c"></rect>
+<rect x="355.7" y="535.4" width="4.9" height="5.4" class="c"></rect>
+<rect x="360.6" y="535.4" width="4.9" height="5.4" class="c"></rect>
+<rect x="365.5" y="535.4" width="4.9" height="5.4" class="c"></rect>
+<rect x="370.4" y="535.4" width="4.6" height="5.4" class="c"></rect>
+<rect x="375.0" y="535.4" width="4.6" height="5.4" class="c"></rect>
+<rect x="355.7" y="540.8" width="5.5" height="4.6" class="c"></rect>
+<rect x="361.2" y="540.8" width="5.1" height="4.6" class="c"></rect>
+<rect x="366.3" y="540.8" width="4.4" height="4.6" class="c"></rect>
+<rect x="370.7" y="540.8" width="4.4" height="4.6" class="c"></rect>
+<rect x="375.2" y="540.8" width="4.4" height="4.6" class="c"></rect>
+<rect x="355.7" y="545.4" width="4.5" height="4.5" class="c"></rect>
+<rect x="355.7" y="549.9" width="4.5" height="4.1" class="c"></rect>
+<rect x="355.7" y="554.1" width="4.5" height="3.8" class="c"></rect>
+<rect x="355.7" y="557.9" width="4.5" height="3.8" class="c"></rect>
+<rect x="355.7" y="561.7" width="4.5" height="3.5" class="c"></rect>
+<rect x="360.2" y="545.4" width="4.2" height="3.7" class="c"></rect>
+<rect x="364.4" y="545.4" width="4.2" height="3.7" class="c"></rect>
+<rect x="368.6" y="545.4" width="4.2" height="3.7" class="c"></rect>
+<rect x="372.9" y="545.4" width="3.4" height="3.7" class="c"></rect>
+<rect x="376.2" y="545.4" width="3.4" height="3.7" class="c"></rect>
+<rect x="360.2" y="549.1" width="3.2" height="3.9" class="c"></rect>
+<rect x="360.2" y="553.0" width="3.2" height="3.4" class="c"></rect>
+<rect x="360.2" y="556.4" width="3.2" height="2.9" class="c"></rect>
+<rect x="360.2" y="559.3" width="3.2" height="2.9" class="c"></rect>
+<rect x="360.2" y="562.2" width="3.2" height="2.9" class="c"></rect>
 <rect x="363.5" y="549.1" width="2.9" height="3.2" class="c"></rect>
 <rect x="363.5" y="552.3" width="2.9" height="3.2" class="c"></rect>
 <rect x="363.5" y="555.5" width="2.9" height="3.2" class="c"></rect>
 <rect x="363.5" y="558.7" width="2.9" height="3.2" class="c"></rect>
 <rect x="363.5" y="561.9" width="2.9" height="3.2" class="c"></rect>
 <rect x="366.4" y="549.1" width="2.6" height="3.0" class="c"></rect>
-<rect x="369.1" y="549.1" width="2.6" height="3.0" class="c"></rect>
+<rect x="369.0" y="549.1" width="2.6" height="3.0" class="c"></rect>
 <rect x="371.7" y="549.1" width="2.6" height="3.0" class="c"></rect>
 <rect x="374.3" y="549.1" width="2.6" height="3.0" class="c"></rect>
 <rect x="377.0" y="549.1" width="2.6" height="3.0" class="c"></rect>
-<rect x="366.4" y="552.0" width="2.4" height="2.6" class="c"></rect>
+<rect x="366.4" y="552.1" width="2.4" height="2.6" class="c"></rect>
 <rect x="366.4" y="554.7" width="2.4" height="2.6" class="c"></rect>
 <rect x="366.4" y="557.3" width="2.4" height="2.6" class="c"></rect>
 <rect x="366.4" y="559.9" width="2.4" height="2.6" class="c"></rect>
 <rect x="366.4" y="562.5" width="2.4" height="2.6" class="c"></rect>
-<rect x="368.8" y="552.0" width="2.7" height="2.3" class="c"></rect>
-<rect x="371.5" y="552.0" width="2.7" height="2.3" class="c"></rect>
-<rect x="374.2" y="552.0" width="2.7" height="2.3" class="c"></rect>
-<rect x="376.9" y="552.0" width="2.7" height="2.3" class="c"></rect>
-<rect x="368.8" y="554.4" width="2.2" height="2.2" class="c"></rect>
-<rect x="368.8" y="556.5" width="2.2" height="2.2" class="c"></rect>
-<rect x="368.8" y="558.7" width="2.2" height="2.2" class="c"></rect>
-<rect x="368.8" y="560.8" width="2.2" height="2.2" class="c"></rect>
-<rect x="368.8" y="563.0" width="2.2" height="2.2" class="c"></rect>
-<rect x="371.0" y="554.4" width="2.3" height="2.0" class="c"></rect>
-<rect x="373.4" y="554.4" width="2.3" height="2.0" class="c"></rect>
-<rect x="375.7" y="554.4" width="2.3" height="2.0" class="c"></rect>
+<rect x="368.8" y="552.1" width="2.7" height="2.3" class="c"></rect>
+<rect x="371.5" y="552.1" width="2.7" height="2.3" class="c"></rect>
+<rect x="374.2" y="552.1" width="2.7" height="2.3" class="c"></rect>
+<rect x="376.9" y="552.1" width="2.7" height="2.3" class="c"></rect>
+<rect x="368.8" y="554.4" width="2.2" height="2.1" class="c"></rect>
+<rect x="368.8" y="556.6" width="2.2" height="2.1" class="c"></rect>
+<rect x="368.8" y="558.7" width="2.2" height="2.1" class="c"></rect>
+<rect x="368.8" y="560.8" width="2.2" height="2.1" class="c"></rect>
+<rect x="368.8" y="563.0" width="2.2" height="2.1" class="c"></rect>
+<rect x="371.0" y="554.4" width="2.4" height="2.0" class="c"></rect>
+<rect x="373.3" y="554.4" width="2.4" height="2.0" class="c"></rect>
+<rect x="375.7" y="554.4" width="2.4" height="2.0" class="c"></rect>
 <rect x="378.0" y="554.4" width="1.6" height="2.0" class="c"></rect>
 <rect x="371.0" y="556.4" width="1.7" height="1.8" class="c"></rect>
 <rect x="372.7" y="556.4" width="1.7" height="1.8" class="c"></rect>
-<rect x="374.5" y="556.4" width="1.7" height="1.8" class="c"></rect>
+<rect x="374.4" y="556.4" width="1.7" height="1.8" class="c"></rect>
 <rect x="376.2" y="556.4" width="1.7" height="1.8" class="c"></rect>
 <rect x="377.9" y="556.4" width="1.7" height="1.8" class="c"></rect>
 <rect x="371.0" y="558.2" width="1.8" height="1.7" class="c"></rect>
-<rect x="371.0" y="559.9" width="1.8" height="1.7" class="c"></rect>
+<rect x="371.0" y="560.0" width="1.8" height="1.7" class="c"></rect>
 <rect x="371.0" y="561.7" width="1.8" height="1.7" class="c"></rect>
 <rect x="371.0" y="563.4" width="1.8" height="1.7" class="c"></rect>
 <rect x="372.8" y="558.2" width="1.7" height="1.8" class="c"></rect>
 <rect x="374.5" y="558.2" width="1.7" height="1.8" class="c"></rect>
 <rect x="376.2" y="558.2" width="1.7" height="1.8" class="c"></rect>
 <rect x="377.9" y="558.2" width="1.7" height="1.8" class="c"></rect>
-<rect x="372.8" y="560.0" width="1.8" height="1.7" class="c"></rect>
-<rect x="372.8" y="561.7" width="1.8" height="1.7" class="c"></rect>
-<rect x="372.8" y="563.4" width="1.8" height="1.7" class="c"></rect>
-<rect x="374.7" y="560.0" width="1.6" height="1.9" class="c"></rect>
-<rect x="376.3" y="560.0" width="1.6" height="1.9" class="c"></rect>
-<rect x="378.0" y="560.0" width="1.6" height="1.9" class="c"></rect>
+<rect x="372.8" y="560.1" width="1.9" height="1.7" class="c"></rect>
+<rect x="372.8" y="561.8" width="1.9" height="1.7" class="c"></rect>
+<rect x="372.8" y="563.4" width="1.9" height="1.7" class="c"></rect>
+<rect x="374.7" y="560.1" width="1.7" height="1.9" class="c"></rect>
+<rect x="376.3" y="560.1" width="1.7" height="1.9" class="c"></rect>
+<rect x="378.0" y="560.1" width="1.7" height="1.9" class="c"></rect>
 <rect x="374.7" y="562.0" width="2.0" height="1.6" class="c"></rect>
 <rect x="374.7" y="563.5" width="2.0" height="1.6" class="c"></rect>
 <rect x="376.6" y="562.0" width="1.5" height="2.1" class="c"></rect>
@@ -9881,8 +9882,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="770.80" height="30" fill="#3fa35a"/>
-<rect x="798.80" y="746" width="253.73" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="771.28" height="30" fill="#3fa35a"/>
+<rect x="799.28" y="746" width="253.25" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>
