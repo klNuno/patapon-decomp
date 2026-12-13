@@ -23,7 +23,7 @@ What players, wikis and earlier technical projects said about Patapon 1, 2 and 3
 | Debug mode | Present in every Patapon 1 version, demos included; a cheat patches one call (US address 0x08853148) to a stub that sets it, then Square in Patapolis or Square + L in a mission opens it. Our check: every build, retail included, registers twelve developer test scenes from a vtable slot whose caller is not found yet; whether this list belongs to the debug menu is open ([the test scenes](discoveries.md#-twelve-developer-test-scenes-in-every-build), [question 1](mysteries.md#patapon-1)) | data | efonte/patapon-re CWCheats "Universal Debug Mode Unlocker [P1]" (by Madwig) |
 | Debug menu items | English and Japanese variants: SOUND GAME TRENT / BEAN / BLACK SMITH / COOK / ROCK (minigames), MIRACLE 1 to 4, SONG PATA PATA / PON PON / PON PATA / PON CHAKA, CHARIN +/- 10000, ALL ITEM, ALL UNIT, GOTO MISSION, GOTO ENDING, SET MISSION FLAG, GOTO TITLE; Patapedia says it comes from developer builds | data | [Patapedia "Patapon Debug"](https://patapon.fandom.com/wiki/Patapon_Debug) |
 | Script engine | Game logic runs in "PAC" bytecode files with their own instruction set, plus Lua (39 named Lua functions in the symbol map) | data | efonte/patapon-re (PAC dumps, `ppsspp_p1_*_lua*.sym`), Nemoumbra/PacDecompiler |
-| Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,068 functions, 9,755 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
+| Executable | US `BOOT.BIN` is a plain `ET_EXEC`; a static recompiler finds about 9,700 to 14,104 functions in it. Our check, on the EU `BOOT.BIN`: plain too, 11,076 functions, 9,763 of the game and 1,313 in Sony's libraries | data | wizardengineer/psprecomp README |
 
 ### Movie languages
 
@@ -36,6 +36,8 @@ The same European archive also has [five versions of each numbered tip](discover
 TCRF lists unused voices for Ramuja, Capeta and Geito and separate class callouts for mission selection. We found all three names in [fifteen Japanese entries on the European disc](discoveries.md#-the-european-disc-still-carries-the-colony-messages). The names give us a way to compare the text with the reported voices. No recording has been matched to an entry.
 
 Our [deployment check](discoveries.md#-your-army-can-be-ready-with-an-empty-slot) explains when the hints change, using the European executable and its British English and French message tables. Whether a class voice can play during selection is still [question 6](mysteries.md#patapon-1).
+
+The reports above do not describe how the game selects a member after a removal. We traced [the new selection and the order of the group](discoveries.md#-removing-a-member-keeps-the-others-in-order) in the European code. [Question 58](mysteries.md#patapon-1) asks how this looks in play.
 
 ### Cap recovery
 

@@ -1,14 +1,13 @@
-extern "C" {
+#include "common.h"
 
-typedef struct V08_0 { virtual void vfunc_08(); } V08_0;
+struct Handler_0897EFE8 {
+    virtual void invoke(s32 value);
+};
 
-void func_0897EFE8(char ***arg0) {
-    char **temp_a0;
-
-    temp_a0 = *arg0;
-    if (temp_a0 != 0) {
-        ((V08_0 *) (temp_a0))->vfunc_08();
+extern "C" void func_0897EFE8(Handler_0897EFE8 **slot, s32 value) {
+    Handler_0897EFE8 *handler = *slot;
+    if (handler == NULL) {
+        return;
     }
-}
-
+    handler->invoke(value);
 }

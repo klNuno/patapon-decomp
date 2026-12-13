@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 57 open questions, 43 concern Patapon 1 (1 to 9 and 24 to 57), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 57 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 58 open questions, 44 concern Patapon 1 (1 to 9 and 24 to 58), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 58 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -47,6 +47,7 @@ Of the 57 open questions, 43 concern Patapon 1 (1 to 9 and 24 to 57), 6 concern 
 - [ ] 55. Does the language option change [all 25 tips](discoveries.md#-each-of-the-25-tips-has-five-versions)? Repeat the same mission with French and English selected. Record the path at `0x08876B6C` and compare it with the tip on screen. Does the game display tip 12 each time it requests that file?
 - [ ] 56. Does holding a button before a loading tip appears change [which updates count toward play time](discoveries.md#-a-loading-tip-can-skip-a-play-time-update)? Compare the word read at `0x0887ED88`, the exit flag and the save clock across the first two updates with a held button and a fresh press.
 - [ ] 57. Does a mission use [the old flag after a missing object ID](discoveries.md#-a-missing-object-can-leave-a-mission-flag-set)? Trace argument 1 of `gimmickGetStatus` after a failed search and check whether the script reads it before the next write.
+- [ ] 58. Which action triggers [the change in group order](discoveries.md#-removing-a-member-keeps-the-others-in-order) at `0x0899ABC0`? With six members, compare removing the first and third. Track the panel index at `+0x0C` and check which member the cursor highlights.
 
 ## Patapon 2
 

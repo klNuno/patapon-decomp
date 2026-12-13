@@ -40,6 +40,25 @@ flowchart TD
 
 The member function relays use the compiler's `#pragma exceptions off` inside their own files. For example, [the tip update](../src/f/func_08916DD0.cpp) ends in a jump to `__ptmf_scall` with the receiver load in the delay slot. With exceptions on, build 219 emits a stack frame and a call instead. The [two callback layouts](../include/callback_08916DD0.h) each occupy 20 bytes on the PSP. A host compiler can use a different size for a member function pointer.
 
+## Callback boundaries
+
+The initial split grouped eight callbacks with the functions just before them. In each row the first function ends with an indirect jump and its delay slot. A separate table entry points to the next instruction. The callback starts there, takes the address of a member pointer and jumps to `__ptmf_scall`. Each entry has its own pointer in the executable.
+
+| First function | Bytes | Callback | Table | Address holding the callback | One place that loads the table |
+|---|---:|---|---|---|---|
+| `088602E0` | 28 | `088602FC` | `08A44A8C` | `08A44A94` | `0885FD24` |
+| `0887C5B0` | 20 | `0887C5C4` | `08A451DC` | `08A451E4` | `0887C1E0` |
+| `0887C5DC` | 12 | `0887C5E8` | `08A45200` | `08A45208` | `0887C0C0` |
+| `0888999C` | 20 | `088899B0` | `08A453D0` | `08A453D8` | `0892C8F4` |
+| `089093F8` | 16 | `08909408` | `08A46874` | `08A46880` | `088FD560` |
+| `0897EFC8` | 20 | `0897EFDC` | `08A48088` | `08A48090` | `089B0F60` |
+| `0899B30C` | 20 | `0899B320` | `08A48628` | `08A48630` | `0899AAAC` |
+| `0899B32C` | 20 | `0899B340` | `08A48610` | `08A48618` | `0899AB5C` |
+
+Read each pointer as a little-endian word at file offset `address - 0x08804000 + 0x54` in the European executable. Run `.venv/bin/python -I tools/fmatch.py asm func_08909408` after `make split` and repeat with both addresses in each row to check the jumps. [The callback at 08909408](../src/f/func_08909408.cpp) uses table offset `+12`, receiver `+4` and method `+8`. [The caller](../src/f/func_08915278.cpp) passes an operation and a result. [The target](../src/f/func_08904750.c) stores the result at receiver offset `+0x50`. The other seven use table offset `+8`, method `+4` and receiver `+16`.
+
+Splitting those ranges in [the inventory](../config/UCES-00995/functions.tsv) raised the game function count from 9,755 to 9,763 without changing the byte count. Matching all sixteen functions accounted for 252 bytes, comprising 156 in the first functions and 96 in the callbacks.
+
 ## Matching a function
 
 ```sh

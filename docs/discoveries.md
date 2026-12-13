@@ -56,6 +56,7 @@ Disc access
 
 Deployment
 - 🆕 [Your army can be ready with an empty slot](#-your-army-can-be-ready-with-an-empty-slot). The hint depends on how many units remain in reserve and whether all three slots are full.
+- 🆕 [Removing a member keeps the others in order](#-removing-a-member-keeps-the-others-in-order). With six members, removing the third selected the second.
 
 Caps
 - 🆕 [Each cap marks one Patapon for recovery](#-each-cap-marks-one-patapon-for-recovery). Two calls for the same battle slot before recovery still save just one member.
@@ -1675,6 +1676,53 @@ assert messages == {0x1B: 48, 0x1A: 97, 0x19: 440}
 ```
 
 The [community reports](community-knowledge.md#colony-and-deployment-messages) concern class voices. [Question 6](mysteries.md#patapon-1) remains open.
+
+</details>
+
+### 🆕 Removing a member keeps the others in order
+
+Imagine six Patapons lined up as A B C D E F. When we removed C in a test of the formation code, D moved up next to B. The game kept C in the sixth slot but counted only the first five. It selected B. When we removed A instead, the new first member was B and the game selected B again.
+
+📖 Read in the European code and tested with six synthetic members. The selection is an index in memory. We have yet to see which action triggers this change or where the cursor lands on screen.
+
+<details><summary>Technical details</summary>
+
+[The formation routine](../src/f/func_089A5010.c) finds [the group](../src/f/func_08998080.c) and reads [the current index](../src/f/func_089A04FC.c) from the panel at `+0x4E80`. With a nonempty group, [the setup routine](../src/f/func_0899A9F4.c) saves that index at `group + 0x102C`. The group constructor at `0x08999504` puts a method pointer from `0x08A06BA8` at `+0x1034`. Its target is [the removal routine](../src/f/func_0899ABC0.cpp).
+
+1. At `0x0899AC1C`, [the first call](../src/f/func_0899B064.cpp) passes the previous index, clamped to zero. The delay slot loads `0.5f` into `f12`. On the path from `0x089A5010`, [the method](../src/f/func_089A53F0.c) calls [the panel update](../src/f/func_089A0504.c). It reads the old member's coordinate before writing the new index to `panel + 0x0C` and the float to `panel + 0x164`.
+2. [The loop bound](../src/f/func_0899B05C.c) is six. The loop copies the other five 16-byte records in order, appends the selected record, then [copies the list back](../src/f/func_0899AEE0.cpp). The pointer is at `+0xF90`. The [active count](../src/f/func_0899A900.c) at `+0xF98` drops by one.
+3. At `0x0899ADE8`, [the second call](../src/f/func_0899AEB0.cpp) computes its index from `+0x102C` again. Both calls passed the same index for each of the six starting positions. A callback that changes that field could produce a different result.
+
+We interpreted the European instructions on synthetic objects. We ran the constructor fragment from `0x08999584` through `0x08999660`, called `0x089A5010` with its second argument zero and invoked the stored method separately. We supplied a memory copy, skipped `0x0899E290` and recorded the arguments at `0x089A48B0` in place of its body. With the plain function pointers accepted by `0x0899A9F4`, [the first relay](../src/f/func_0899B320.cpp) and [the second relay](../src/f/func_0899B340.cpp) gave the same indices. The formation routine itself supplies member methods.
+
+Run this smaller check from the repository root with Python 3 and the European `BOOT.BIN`. It checks the stored method, both dispatch tables, the float and the loop bound, then models the six selections. The middle column shows the active members and the last column shows the new selection.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+assert word(0x08A06BB0) == 0x0899ABC0
+assert word(0x08A48654) == 0x0899B064
+assert word(0x08A48648) == 0x0899AEB0
+load, move = word(0x0899AC18), word(0x0899AC20)
+assert load >> 26 == 15 and (load >> 16) & 31 == 2  # lui v0
+assert (load & 65535) << 16 == 0x3F000000  # 0.5f
+assert move >> 21 == (17 << 5) + 4  # mtc1
+assert (move >> 16) & 31 == 2 and (move >> 11) & 31 == 12
+assert word(0x08A06BF0) == word(0x08A06BF4) == 0
+assert word(0x0899B060) & 65535 == 6
+for index in range(6):
+    members = list("ABCDEF")
+    removed = members.pop(index)
+    members.append(removed)
+    print(removed, "".join(members[:5]), members[max(0, index - 1)])
+```
+
+[Question 58](mysteries.md#patapon-1) tracks the on-screen check.
 
 </details>
 
