@@ -15,7 +15,7 @@ u8 *func_08852BA8(void *);
 s32 func_089A8D10(s32, s32);
 void func_0882687C(u16 *, void *);
 void func_08826830(u16 *, void *);
-void func_088AD400(s32, u16 *, s32);
+void func_088AD400(u32, const u16 *, const u16 *);
 void func_08852F00(void *, s32);
 
 void func_088F09CC(T_088F09CC *arg0, void *arg1) {
@@ -49,6 +49,6 @@ void func_088F09CC(T_088F09CC *arg0, void *arg1) {
     } else {
         func_0882687C(buf, (void *)s);
     }
-    func_088AD400(*p1, buf, t);
+    func_088AD400(*p1, buf, (const u16 *)t);
     func_08852F00(arg1, 0);
 }

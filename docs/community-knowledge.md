@@ -77,6 +77,8 @@ The PAC and Lua work listed under Script engine identifies two ways the game run
 
 In a separate test, [a repeated request delayed a pending event](discoveries.md#-a-second-request-can-delay-a-pending-event) by one update. The evidence comes from the European executable. We have yet to trace a request to a mission or identify which scripting system, if any, sends it.
 
+The [keyword replacement test](discoveries.md#-adding-the-same-keyword-twice-replaces-both-texts) uses four calls to `keywordstringAdd` in the European code. The sources here do not tell us how a reader uses the braces. See [question 50](mysteries.md#patapon-1).
+
 ### Positioning
 
 The [two positions for code 3](discoveries.md#-code-3-can-put-a-point-halfway-down-the-left-edge) come from a test of the European executable with synthetic coordinates. The sources listed here do not identify what the two routines position. [Question 42](mysteries.md#patapon-1) follows the points to the next calls.
@@ -90,6 +92,8 @@ The two [checks on a number and its shadow](discoveries.md#-a-number-and-its-sha
 The [group bar and count](discoveries.md#-two-groups-can-have-the-same-bar-and-different-counts) come from tracing the European executable with sample groups. The sources here do not identify the two values per member as health. [Question 47](mysteries.md#patapon-1) suggests checking them during combat.
 
 The [extra update before eight slots start](discoveries.md#-reversing-the-same-steps-can-delay-eight-slots) comes from tracing the timer and the draw routine in UCES-00995. The test uses synthetic timings. We have no player report here that identifies the screen or confirms a visible delay. [Question 48](mysteries.md#patapon-1) describes what to record.
+
+The [eight strips of a screen copy](discoveries.md#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy) come from tracing UCES-00995 with simulated display errors. None of the sources here report seeing an old image during that transition. [Question 49](mysteries.md#patapon-1) asks how to check this on a PSP.
 
 ### Disc access
 

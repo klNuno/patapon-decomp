@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "commit": "16a32b7",
+ "commit": "f333aff",
  "tracked_tree_dirty": true,
  "metric": "Code bytes of each function of BOOT.BIN .text (config/<VERSION>/functions.tsv). asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
@@ -8,12 +8,12 @@
   "game_bytes": 1717912,
   "levels": {
    "asm": {
-    "functions": 965,
-    "bytes": 435960
+    "functions": 964,
+    "bytes": 435620
    },
    "c": {
-    "functions": 8790,
-    "bytes": 1281952
+    "functions": 8791,
+    "bytes": 1282292
    },
    "read": {
     "functions": 0,
@@ -21,10 +21,10 @@
    }
   },
   "unknowns": {
-   "unk_fields": 29803,
-   "m2c_names": 16283,
-   "d_globals": 4743,
-   "func_calls": 17482
+   "unk_fields": 29807,
+   "m2c_names": 16286,
+   "d_globals": 4744,
+   "func_calls": 17489
   },
   "sony_functions": 1313,
   "sony_bytes": 196584,
@@ -2905,6 +2905,7 @@
   ["func_088AD190","0x088AD190",196,"src/f/func_088AD190.c",4,2,0,0,"c"],
   ["func_088AD254","0x088AD254",104,"src/f/func_088AD254.cpp",1,0,2,0,"c"],
   ["func_088AD2BC","0x088AD2BC",324,"src/f/func_088AD2BC.c",3,2,2,1,"c"],
+  ["func_088AD400","0x088AD400",340,"src/f/func_088AD400.cpp",4,3,1,7,"c"],
   ["func_088AD554","0x088AD554",8,"src/f/func_088AD554.c",1,1,0,0,"c"],
   ["func_088AD55C","0x088AD55C",100,"src/f/func_088AD55C.c",5,2,0,0,"c"],
   ["func_088AD5C0","0x088AD5C0",56,"src/f/func_088AD5C0.c",3,3,0,0,"c"],

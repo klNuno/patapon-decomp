@@ -3070,7 +3070,7 @@ segments:
       - [0xA91E4, c, f/func_088AD190]
       - [0xA92A8, cpp, f/func_088AD254]
       - [0xA9310, c, f/func_088AD2BC]
-      - [0xA9454, asm, text_088AD400]
+      - [0xA9454, cpp, f/func_088AD400]
       - [0xA95A8, c, f/func_088AD554]
       - [0xA95B0, c, f/func_088AD55C]
       - [0xA9614, c, f/func_088AD5C0]

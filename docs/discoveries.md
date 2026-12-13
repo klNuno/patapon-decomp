@@ -33,6 +33,7 @@ Rhythm
 Mission scripts
 - 🆕 [A layout query can leave two old values in place](#-a-layout-query-can-leave-two-old-values-in-place). The command clears both flags on a miss but leaves the last two outputs untouched.
 - 🆕 [A second request can delay a pending event](#-a-second-request-can-delay-a-pending-event). In one mode, a repeat that passed the filter postponed the call by one update.
+- 🆕 [Adding the same keyword twice replaces both texts](#-adding-the-same-keyword-twice-replaces-both-texts). A script can also put braces around the first text and leave the second one alone.
 
 Positioning
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
@@ -41,6 +42,7 @@ Positioning
 - 🆕 [Two groups can have the same bar and different counts](#-two-groups-can-have-the-same-bar-and-different-counts). In a test, changing two values from 50 and 50 to 100 and 0 left the width unchanged. The count fell from 2 to 1.
 - 🆕 [A number and its shadow can pass the screen check separately](#-a-number-and-its-shadow-can-pass-the-screen-check-separately). At the left edge, the game can send just the shadow to the text routine.
 - 🆕 [Reversing the same steps can delay eight slots](#-reversing-the-same-steps-can-delay-eight-slots). In a test, putting the shorter steps first delayed the panel by one update.
+- 🆕 [A transition keeps drawing while it waits for a screen copy](#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy). The transition still draws eight strips if the PSP reports an error. It asks again on the next active draw.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -615,6 +617,55 @@ We also replayed these rows against the original instructions through both virtu
 
 </details>
 
+### 🆕 Adding the same keyword twice replaces both texts
+
+A script can give a keyword a pair of texts and put braces around the first one. When we added another pair with the same ID, both texts changed. Turning off the flag also removed the braces. Adding a different ID kept both pairs.
+
+📖 We traced the European command with short test strings. This tells us what the command stores. We have yet to see where a player reads those strings or whether the braces appear on screen. See [question 50](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+Start with an empty table. Each row shows the table after one call, keeping the previous rows in memory. Each entry reads `ID / first text / second text`.
+
+| Flag | ID | Texts supplied | Entries in memory |
+| ---: | ---: | --- | --- |
+| 1 | 7 | A, B | `7/{A}/B` |
+| 0 | 7 | C, D | `7/C/D` |
+| 1 | 2 | E, F | `2/{E}/F` `7/C/D` |
+| 1 | 7 | A, B | `2/{E}/F` `7/{A}/B` |
+
+- In UCES-00995, the word at `0x089FDB4C` points to [0x088F09CC](../src/f/func_088F09CC.c). The command name `keywordstringAdd` starts four bytes later. Slot 0 controls the braces, slot 1 gives the ID and slots 2 and 3 supply offsets for the two text lookups. A nonzero flag makes the handler put the first text between the two characters at `0x089FDBE0` and `0x089FDBE4`. It passes the second text straight through at `0x088F0B0C`.
+- [0x088AD400](../src/f/func_088AD400.cpp) uses [an unsigned search](../src/f/func_088AD614.cpp) for the ID. Only a miss takes the path through [the insertion routine](../src/f/func_088AD55C.c), `0x088B0EAC` and a second lookup. Both paths reach the two copy loops at `0x088AD4F0` and `0x088AD51C`. The two text fields begin at offsets `+4` and `+0x84` in a `0x104`-byte entry.
+
+Run this Python 3 model from the repository root. It checks the command and call sites in the European executable and reads the delimiters from the file. The dictionary models the entries after each call.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+base = 0x08803FAC
+
+def word(address):
+    return unpack_from("<I", boot, address - base)[0]
+
+assert word(0x089FDB4C) == 0x088F09CC
+assert boot[0x089FDB50-base:].split(b"\0", 1)[0] == b"keywordstringAdd"
+for site, target in [(0x088F0B0C, 0x088AD400), (0x088AD43C, 0x088AD614),
+                     (0x088AD498, 0x088AD55C), (0x088AD4D8, 0x088AD614)]:
+    assert word(site) == (3 << 26) | (target >> 2)
+left, right = (chr(word(a)) for a in (0x089FDBE0, 0x089FDBE4))
+entries = {}
+for flag, key, first, second in [(1, 7, "A", "B"), (0, 7, "C", "D"),
+                                  (1, 2, "E", "F"), (1, 7, "A", "B")]:
+    entries[key] = (left + first + right if flag else first, second)
+    print(len(entries), *(f"{k}/{a}/{b}" for k, (a, b) in sorted(entries.items())))
+```
+
+To check the model against the instructions, start at `0x088F09CC` with a zeroed object in `a0` and a mock script in `a1`. Set `0x08AD682C` to space for four entries and the count at `0x08AD6830` to zero. At `0x0885356C` return pointers to the four arguments by index. For the last two arguments use offsets 16 and 20 into the block returned by `0x08852BA8`. Put 0 and 1 there and have `0x089A8D10` return the corresponding null-terminated 16-bit text. Skip `0x08852F00`. We let the lookup, insertion, sorting and copies run and read each field up to its first zero. Only the first and third calls increased the count.
+
+</details>
+
 ## Positioning
 
 ### 🆕 Code 3 can put a point halfway down the left edge
@@ -986,6 +1037,79 @@ for label, steps in [("73/87", [73]*30 + [87]*30), ("87/73", [87]*30 + [73]*30),
 ```
 
 To compare with the instructions, start with a zeroed panel, initialize its timer at `0x08913614` and call `0x08983240` with a null second argument. We simulated the memory fill and copy, let the timer callback run, and replaced the virtual methods and `0x08866028` with calls that returned immediately. After each update we called `0x08983B90`, skipped the body of `0x089137D0` and stopped at the return or `0x08983BD4`. The first update with eight calls from `0x08983A04` was also the first to reach that address. We repeated this with blocks of 30 steps of `80 - d` and 30 of `80 + d` in both orders. Three of the 79 pairs (`d` from 1 through 79) differed by one update.
+
+</details>
+
+### 🆕 A transition keeps drawing while it waits for a screen copy
+
+A colony transition draws a snapshot in eight vertical strips. We made the first two requests for the screen image fail. Both times the game still sent the old buffer to the drawing code. The third request succeeded. The transition then reused that snapshot, even when we selected the return transition.
+
+📖 We traced the European executable with simulated display responses. An old image could carry over if the buffer already held one. The [constructor](../src/f/func_08939304.cpp) clears the buffer, so a fresh one starts with zeros. We have yet to identify the colony views, see the pixels or confirm a display error on a PSP. See [question 49](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+The [`setColonyMode` handler](../src/f/func_088FE778.c) reads a five-by-five table at `0x089E3D98`. In a trace of all 25 pairs of modes from 0 to 4, only 0 to 2 and 1 to 2 started at step 6. The reverse changes started at step 10. To repeat the test, start each pair at step zero. Put the current mode at offset `+4` of the colony object and return the address of the requested mode from `0x0885356C`. Record the step in `a1` at `0x08852EDC` if reached. Skip the mode change and later handlers.
+
+For a separate draw test, we put the number 99 in the destination buffer and numbered the available images by draw call. A dash means the game skipped the display query. We left the transition active throughout.
+
+| Draw | Setup argument | Display result | Buffer marker sent to draw | Copy still pending |
+| ---: | --- | --- | ---: | --- |
+| 1 | 0 | Error (-1) | 99 | Yes |
+| 2 | | Error (+1) | 99 | Yes |
+| 3 | | Success (0) | 3 | No |
+| 4 | | - | 3 | No |
+| 5 | 1 | - | 3 | No |
+| 6 | 0 | Success (0) | 6 | No |
+
+- Step 6 advances to 7. Cases 7 and 10 in [0x088FE2F4](../src/f/func_088FE2F4.cpp) pass 0 and 1 to [the setup routine](../src/f/func_089397E4.c). These calls at `0x088FE474` and `0x088FE4DC` activate the object at [offset +0x80](../src/f/func_088DE5C0.c). Argument 0 sets the pending byte at `+0x28C` to 1. Argument 1 leaves it alone.
+- The [draw caller](../src/f/func_088DDC8C.cpp) calls `0x08939B98` at `0x088DDD4C`. In the retail disassembly, a zero byte at `+0x48` skips the whole draw. When the pending byte equals 1, the call at `0x08939BC8` gets a new value for that byte and `0x08939BD0` stores it. Both outcomes reach the draw at `0x08939CA4`.
+- [0x08939FF4](../src/f/func_08939FF4.c) calls `sceDisplayGetFrameBuf` with sync 0. A nonzero result returns 1 without copying. On success it copies `0x80000` bytes to the pointer at `+4`, calls `sceKernelDcacheWritebackAll` and returns 0. The [import list](../config/UCES-00995/symbol_addrs.boot.txt) names both calls.
+- [0x08939DCC](../src/f/func_08939DCC.c) passes that same pointer as the fifth argument to `0x088159A8`. It submits eight rectangles to `0x088651A4`, each 60 by 272, starting at x positions from 0 to 420 in steps of 60 before scaling. The caller submits three more rectangles around the image. All six draws reached all eleven calls. A call count alone cannot tell us which pixels appeared.
+
+Run this Python 3 model from the repository root with the European `BOOT.BIN`. It checks the call sites, the flag offsets and the two loop bounds before replaying the table. The output columns give the draw number, query count, copy count, pending byte, marker and rectangle count.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+assert word(0x089FE5B0) == 0x088FE778
+assert boot[0x089FE5B4-0x08803FAC:].split(b"\0", 1)[0] == b"setColonyMode"
+pairs = {(i, j) for i in range(5) for j in range(5)
+         if word(0x089E3D98 + 4*(5*i + j)) == 2}
+assert pairs == {(0, 2), (1, 2), (2, 0), (2, 1)}
+for site, target in [(0x088FE474, 0x089397E4), (0x088FE4DC, 0x089397E4),
+                     (0x088DDD4C, 0x08939B98), (0x08939BC8, 0x08939FF4),
+                     (0x0893A028, 0x089D7BC0), (0x0893A040, 0x0881F120),
+                     (0x0893A048, 0x089D7A90), (0x08939CA4, 0x08939DCC),
+                     (0x08939EDC, 0x088159A8), (0x08939F8C, 0x088651A4),
+                     (0x08939D94, 0x088651A4)]:
+    assert word(site) == (3 << 26) | (target >> 2)
+
+assert word(0x08939BAC) & 0xFFFF == 0x48
+for site in (0x08939810, 0x08939BB8, 0x08939BD0):
+    assert word(site) & 0xFFFF == 0x28C
+strips, borders = [word(site) & 0xFFFF for site in (0x08939FA4, 0x08939DA8)]
+assert (strips, borders) == (8, 3)
+
+marker, pending = 99, 0
+for draw, response in enumerate([-1, 1, 0, 0, 0, 0], 1):
+    if draw in (1, 6):  # Setup argument 0. Argument 1 on draw 5 preserves the byte.
+        pending = 1
+    query = int(pending == 1)
+    copied = 0
+    if query:
+        pending = int(response != 0)
+        if not pending:
+            marker, copied = draw, 1
+    print(draw, query, copied, pending, marker, strips + borders)
+```
+
+For an independent check, run the instructions at `0x089397E4`, `0x08939B98`, `0x08939FF4` and `0x08939DCC` with the same object in memory. Start with a zeroed object and set `+4` to a test buffer. Pass the object in `a0` and the setup argument in `a1`. We returned the results above at `0x089D7BC0`, supplied a source pointer through its first argument on success and copied just the marker at `0x0881F120` after checking the length in `a2`. We read the marker through `t0` at `0x088159A8`, recorded the rectangles through `a0` at `0x088651A4` and skipped rendering. We held the floating result of `0x0881A1E0` at 1 and skipped the other helpers. With `+0x48` clear and a copy pending, no query or rectangle call ran.
 
 </details>
 

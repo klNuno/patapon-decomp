@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 48 open questions, 34 concern Patapon 1 (1 to 9 and 24 to 48), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 48 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 50 open questions, 36 concern Patapon 1 (1 to 9 and 24 to 50), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 50 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -38,6 +38,8 @@ Of the 48 open questions, 34 concern Patapon 1 (1 to 9 and 24 to 48), 6 concern 
 - [ ] 46. Which screen uses [the number with two color passes](discoveries.md#-a-number-and-its-shadow-can-pass-the-screen-check-separately)? Watch the position at `0x08934B9C`. Does either pass ever disappear on its own in play?
 - [ ] 47. Does the [bar beside the group count](discoveries.md#-two-groups-can-have-the-same-bar-and-different-counts) show squad health? Watch the two words behind member offset `+0x114` when a Patapon takes damage. Can you see any of the bar when the count reaches zero?
 - [ ] 48. Which screen uses the [panel with eight slots](discoveries.md#-reversing-the-same-steps-can-delay-eight-slots)? Log the tick counts at `0x08981EF4` and watch for a draw between the timer stopping and the mode changing to 2. Can the rounding difference leave the panel waiting for a visible frame?
+- [ ] 49. Which colony views correspond to modes 0, 1 and 2? When the game draws [the snapshot in eight strips](discoveries.md#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy), watch the return value at `0x0893A030` on a PSP. Does a failed request ever leave an earlier image on screen?
+- [ ] 50. Where does the game display [the two texts for a keyword](discoveries.md#-adding-the-same-keyword-twice-replaces-both-texts)? Trace reads of the two fields after a script repeats an ID. Are the braces visible or does the game interpret them?
 
 ## Patapon 2
 
