@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "commit": "8262a33",
- "tracked_tree_dirty": true,
+ "commit": "203b220",
+ "tracked_tree_dirty": false,
  "metric": "Code bytes of each function of BOOT.BIN .text (config/<VERSION>/functions.tsv). asm: still assembly; c: matching C with names left to find; read: every name ours.",
  "totals": {
   "game_functions": 9755,
@@ -21,7 +21,7 @@
    }
   },
   "unknowns": {
-   "unk_fields": 29869,
+   "unk_fields": 29875,
    "m2c_names": 16314,
    "d_globals": 4766,
    "func_calls": 17573
@@ -2616,7 +2616,7 @@
   ["func_0889EB00","0x0889EB00",8,"src/f/func_0889EB00.c",0,0,0,0,"c"],
   ["func_0889ED34","0x0889ED34",36,"src/f/func_0889ED34.c",0,3,0,1,"c"],
   ["func_0889ED58","0x0889ED58",152,"src/f/func_0889ED58.c",2,4,0,1,"c"],
-  ["func_0889EDF0","0x0889EDF0",1140,"src/f/func_0889EDF0.cpp",18,3,5,14,"c"],
+  ["func_0889EDF0","0x0889EDF0",1140,"src/f/func_0889EDF0.cpp",22,3,5,14,"c"],
   ["func_0889F264","0x0889F264",268,"src/f/func_0889F264.c",9,4,0,1,"c"],
   ["func_0889F370","0x0889F370",620,"src/f/func_0889F370.c",19,3,0,8,"c"],
   ["func_0889F5DC","0x0889F5DC",592,"src/f/func_0889F5DC.c",25,2,0,9,"c"],
@@ -7580,7 +7580,7 @@
   ["func_0898E444","0x0898E444",124,"src/f/func_0898E444.c",14,1,0,4,"c"],
   ["func_0898E4C0","0x0898E4C0",360,"src/f/func_0898E4C0.cpp",20,8,1,7,"c"],
   ["func_0898E628","0x0898E628",104,"src/f/func_0898E628.cpp",3,2,0,1,"c"],
-  ["func_0898E690","0x0898E690",624,"src/f/func_0898E690.cpp",9,2,2,6,"c"],
+  ["func_0898E690","0x0898E690",624,"src/f/func_0898E690.cpp",11,2,2,6,"c"],
   ["func_0898E900","0x0898E900",80,"src/f/func_0898E900.cpp",3,1,0,0,"c"],
   ["func_0898E950","0x0898E950",204,"src/f/func_0898E950.c",2,1,1,0,"c"],
   ["func_0898EA1C","0x0898EA1C",20,"src/f/func_0898EA1C.c",2,1,0,0,"c"],
