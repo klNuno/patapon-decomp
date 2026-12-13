@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 
 extern "C" {
 
@@ -49,7 +49,7 @@ public:
 
 typedef struct {
     u8 pad_00[0x1040];
-    u8 unk_1040[1];
+    s32 unk_1040[0x58 / 4];
 } B;
 
 typedef struct {
@@ -69,12 +69,10 @@ s32 func_08856400(V_0898E100 *);
 extern int func_08864E80(char *, char *);
 void func_08866B54(void *, s32, s32);
 s32 func_08866B80(void *, s32);
-struct R_089033A4;
-void func_08931CEC(R_089033A4 *, u8 *, s32, s32 *, void *, void *, void *);
 
 void func_0898E690(S *arg0, u32 arg1)
 {
-    u8 a[8];
+    s32 a[2];
     struct {
         V4 unk_00;
         u8 pad_10[8];
@@ -88,7 +86,7 @@ void func_0898E690(S *arg0, u32 arg1)
     arg0->unk_10.unk_0C();
     if (arg0->unk_E0 != 0) {
         func_08854CD8(&b.unk_00, (V4 *)&arg0->unk_10.pad_00[0x30], D_089EE200);
-        func_08931CEC((R_089033A4 *)a, arg0->unk_00->unk_1040, 0x82, NULL, &b.unk_00, NULL, D_089EE1F0);
+        func_08931CEC(a, (T_08931CEC *)arg0->unk_00->unk_1040, 0x82, NULL, &b.unk_00, NULL, D_089EE1F0);
         arg0->unk_E0 = 0;
     }
     n = arg0->unk_B8;

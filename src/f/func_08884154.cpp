@@ -1,4 +1,4 @@
-#include "common.h"
+#include "buffer_0885DD94.h"
 
 extern "C" {
 
@@ -17,15 +17,6 @@ public:
     virtual void v10(s32, u32, V *, s32);
 };
 
-typedef struct B {
-    s32 unk_00;
-    s32 unk_04;
-    u8 unk_08;
-    u8 pad_09[3];
-    s32 unk_0C;
-    s32 unk_10;
-} B;
-
 typedef struct H {
     u8 pad_00[0xE8];
     V *unk_E8;
@@ -38,7 +29,7 @@ typedef struct T2 {
     u8 pad_EC[4];
     s32 unk_F0;
     u8 pad_F4[0x14];
-    B unk_108;
+    Buffer_0885DD94 unk_108;
 } T2;
 
 typedef struct T {
@@ -58,8 +49,6 @@ H *func_0896CE18(void *, s32, s32, s32);
 T2 *func_0896CFE0(H *, s32, s32);
 void func_08869030(void *, s32, s32, T2 *, s32, s32);
 s32 func_0893E8A8(s32);
-void func_0885DE4C(B *);
-s32 func_0885DD94(B *, s32, char *, s32);
 void func_0881F120(s32, s32, s32);
 s32 func_08975570(s32, s32);
 Q_0888390C *func_08884388(s32, s32);
@@ -73,7 +62,7 @@ void func_08884154(s32 arg0, s32 arg1, s32 arg2, T *arg3) {
     T2 *t;
     V *v;
     s32 f;
-    B *b;
+    Buffer_0885DD94 *b;
     Q_0888390C *q;
     void *d;
 

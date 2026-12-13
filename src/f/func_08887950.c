@@ -1,4 +1,4 @@
-#include "common.h"
+#include "buffer_0885DD94.h"
 
 typedef struct {
     u32 unk_00;
@@ -14,15 +14,14 @@ typedef struct {
 } H_08887950;
 
 typedef struct {
-    H_08887950 *unk_00;
-    u8 pad_04[0x1C];
+    Buffer_0885DD94 buffer;
+    u8 pad_14[0xC];
     u8 unk_20[0xFB4 - 0x20];
     u8 unk_FB4[4];
 } O_08887950;
 
 void func_0880F3C8(S_08887950 *, s32);
 void func_08810258(void *, s32);
-void func_0885DD94(O_08887950 *, s32, char *, s32);
 s32 func_0886095C(void);
 void func_08861924(s32, char *, s32);
 s32 func_088619B0(s32, s32);
@@ -63,8 +62,8 @@ void func_08887950(O_08887950 *arg0) {
         } else {
             data = s.unk_08;
         }
-        func_0885DD94(arg0, func_08861E28(func_0886095C(), data, -1), D_089FA1E8, 0x29);
-        v = arg0->unk_00;
+        func_0885DD94(&arg0->buffer, func_08861E28(func_0886095C(), data, -1), D_089FA1E8, 0x29);
+        v = (H_08887950 *)arg0->buffer.unk_00;
         if (!(s.unk_00 & 1)) {
             data = (char *)&s + 1;
         } else {
@@ -76,7 +75,7 @@ void func_08887950(O_08887950 *arg0) {
         func_08810258(&s, -1);
         func_08810258(&t, -1);
     }
-    v = arg0->unk_00;
+    v = (H_08887950 *)arg0->buffer.unk_00;
     p.unk_00 = v->unk_40 == 0 ? NULL : (u8 *)v + v->unk_40;
     func_0887FE50(arg0->unk_20, v->unk_30 == 0 ? NULL : (u8 *)v + v->unk_30, &p.unk_00, 0);
     func_0887FE38(arg0->unk_20, 1);

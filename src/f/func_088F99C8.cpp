@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 extern "C" {
 struct A {
     virtual void unk_08();
@@ -77,7 +77,6 @@ void func_0886A45C(s32, s32);
 s32 func_0893AF70(s32, u8 *);
 void func_08930340(void *, u32, s32, s32);
 R *func_08923B30(void *);
-void func_08931CEC(void *, s32, s32, s32, void *, s32, s32);
 
 void func_088F99C8(S *arg0)
 {
@@ -130,7 +129,7 @@ void func_088F99C8(S *arg0)
                         if (r >= 0) {
                             q = func_08923B30(arg0->unk_34);
                             q->unk_00 = r;
-                            func_08931CEC(tmp, (s32)(arg0->unk_D8 + 0x1040), g->unk_84, (s32)q->unk_04, NULL, 0, 0);
+                            func_08931CEC(tmp, (T_08931CEC *)(arg0->unk_D8 + 0x1040), g->unk_84, q->unk_04, NULL, NULL, NULL);
                             q->unk_10 = tmp[0];
                             q->unk_14 = tmp[1];
                         }

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 
 extern "C" {
 
@@ -96,7 +96,6 @@ void func_089425C8(char *, s32, s32, s32, s32, s8, s8);
 s32 func_0889D88C(u8 *, s32, u8);
 s32 func_0882160C(void);
 s32 func_0893D420(void *, s32);
-void func_08931CEC(void *, void *, s32, s32, void *, void *, void *);
 void func_08898574(Actor_0889EDF0 *, s32, s32);
 f32 *func_08992A3C(void *, s32);
 s32 func_0889F5DC(u32, void *, void *);
@@ -145,7 +144,7 @@ s32 func_0889EDF0(u32 arg0, Actor_0889EDF0 *arg1, void *arg2) {
         rot.y = 0.0f;
         rot.z = 0.0f;
         rot.w = 1.0f;
-        func_08931CEC(result, (void *)func_0893D420(&arg1->unk_378, 1), 26, 0, &pos, &rot, &scale);
+        func_08931CEC(result, (T_08931CEC *)func_0893D420(&arg1->unk_378, 1), 26, NULL, &pos, &rot, &scale);
         func_08898574(arg1, func_0882160C() % 2 == 0 ? 1 : 2, 0);
         return 1;
     }

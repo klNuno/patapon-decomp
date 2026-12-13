@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_089A6180.h"
 
 extern "C" {
 
@@ -43,20 +43,6 @@ typedef struct {
     f32 unk_18;
 } S;
 
-struct O_089A6180 {
-    u8 pad_00[0x100];
-    s32 unk_100;
-    u8 pad_104[0xC];
-    s32 unk_110;
-    u8 pad_114[0x18];
-    u8 unk_12C[0x158];
-    s32 unk_284;
-    u8 unk_288;
-    u8 pad_289[3];
-    s32 unk_28C;
-    s32 unk_290;
-};
-
 extern s32 D_089EF8C8[];
 extern s32 func_08837814(s32, s32);
 extern s32 func_0883B984(s32, s32);
@@ -68,7 +54,6 @@ void func_08920CFC(T *, s32, f32, f32);
 S *func_0897BE0C(void *, s32, s32, s32);
 void func_0897C3F4(f32, void *, s32);
 It func_0897C818(void *, s32);
-void func_089A6180(O_089A6180 *arg0, s32 *arg1);
 u8 *func_089B53D8(s32);
 
 void func_089A630C(O_089A6180 *arg0, s32 arg1)
@@ -87,7 +72,7 @@ void func_089A630C(O_089A6180 *arg0, s32 arg1)
         func_08885840(arg0->unk_12C, arg1);
         if (func_088860C0(arg0->unk_12C) != NULL) {
             func_089A6180(arg0, &arg0->unk_110);
-            n = func_08837814(arg0->unk_110, 0);
+            n = func_08837814(arg0->unk_110.unk_00, 0);
             arg0->unk_290 = n;
             if (n >= 0) {
                 arg0->unk_288 = 0;

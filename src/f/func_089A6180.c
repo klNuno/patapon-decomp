@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_089A6180.h"
 
 typedef struct {
     u32 unk_00;
@@ -6,16 +6,9 @@ typedef struct {
     char *unk_08;
 } S_089A6180;
 
-typedef struct {
-    u8 pad_00[0x104];
-    u8 unk_104[0x28];
-    u8 unk_12C[4];
-} O_089A6180;
-
 void func_0880F3C8(S_089A6180 *, s32);
 void func_0880F440(void *, u8 *);
 void func_08810258(void *, s32);
-void func_0885DD94(s32 *, s32, char *, s32);
 s32 func_0886095C(void);
 void func_08861924(s32, char *, s32);
 s32 func_088619B0(s32, s32);
@@ -31,7 +24,7 @@ extern char D_08A0730C[];
 extern char D_08A07310[];
 extern char D_08A88158[];
 
-void func_089A6180(O_089A6180 *arg0, s32 *arg1) {
+void func_089A6180(O_089A6180 *arg0, Buffer_0885DD94 *arg1) {
     S_089A6180 t;
     S_089A6180 s;
     char *data;
@@ -51,7 +44,7 @@ void func_089A6180(O_089A6180 *arg0, s32 *arg1) {
             data = s.unk_08;
         }
         func_0885DD94(arg1, func_08861E28(func_0886095C(), data, -1), D_08A07310, 0x39);
-        v = *arg1;
+        v = arg1->unk_00;
         if (!(s.unk_00 & 1)) {
             data = (char *)&s + 1;
         } else {

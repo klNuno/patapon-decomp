@@ -1,16 +1,19 @@
-typedef int s32;
+#include "common.h"
 
 extern "C" {
 
-typedef struct V0C_0 { virtual void vfunc_08(); virtual void vfunc_0C(s32, s32, s32, s32); } V0C_0;
-extern s32 func_0881E750(s32);
+struct V_0885E020 {
+    virtual void vfunc_08();
+    virtual s32 vfunc_0C(char *, s32, s32, s32);
+};
 
-void func_0885E020(char **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_0881E750(s32);
+
+s32 func_0885E020(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4) {
     if (arg0 == 0) {
-        func_0881E750(arg1);
-        return;
+        return func_0881E750(arg1);
     }
-    ((V0C_0 *) (arg0))->vfunc_0C(arg3, arg4, arg1, arg2);
+    return ((V_0885E020 *)arg0)->vfunc_0C(arg3, arg4, arg1, arg2);
 }
 
 }

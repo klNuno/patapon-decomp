@@ -1,15 +1,6 @@
-#include "common.h"
+#include "buffer_0885DD94.h"
 
 extern "C" {
-
-typedef struct B {
-    s32 unk_00;
-    s32 unk_04;
-    u8 unk_08;
-    u8 pad_09[3];
-    s32 unk_0C;
-    s32 unk_10;
-} B;
 
 class V {
 public:
@@ -36,7 +27,7 @@ typedef struct H {
 
 typedef struct T2 {
     u8 pad_00[0x108];
-    B unk_108;
+    Buffer_0885DD94 unk_108;
 } T2;
 
 typedef struct T {
@@ -51,8 +42,6 @@ extern u8 D_08AD22A1[];
 extern char D_089DDF1C[];
 H *func_0896CE18(void *, s32, s32, s32);
 T2 *func_0896CFE0(H *, s32, s32);
-void func_0885DE4C(B *);
-s32 func_0885DD94(B *, s32, char *, s32);
 void func_0881F120(s32, s32, s32);
 
 void func_08884020(s32 arg0, s32 arg1, s32 arg2, T *arg3) {
@@ -60,7 +49,7 @@ void func_08884020(s32 arg0, s32 arg1, s32 arg2, T *arg3) {
     H *h = func_0896CE18(arg3->unk_108, D_089F9BB8[0], 0, 1);
     V *v;
     T2 *t;
-    B *b;
+    Buffer_0885DD94 *b;
 
     if (h != NULL) {
         t = func_0896CFE0(h, arg0, arg3->unk_00);

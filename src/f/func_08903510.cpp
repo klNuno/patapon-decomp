@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 
 extern "C" {
 
@@ -51,7 +51,6 @@ s32 func_088C6464(u8 *);
 void func_088F8B8C(H_08903510 *, s32, s32);
 R_08903510 *func_08923B30(u8 *);
 s32 func_088E557C(void *, s32);
-void func_08931CEC(P_08903510 *, u8 *, s32, void *, s32, s32, s32);
 void func_088F5328(void *, s32);
 
 void func_08903510(S_08903510 *arg0, void *arg1) {
@@ -69,7 +68,7 @@ void func_08903510(S_08903510 *arg0, void *arg1) {
     func_088F8B8C(&h, func_088C6464(arg0->unk_10 + 0x506F0), *a);
     r = func_08923B30(h.unk_08 + 0x34);
     r->unk_00 = func_088E557C(h.unk_08, *b);
-    func_08931CEC(&p, arg0->unk_10 + 0x1040, *c, r->unk_04, 0, 0, 0);
+    func_08931CEC(&p, (T_08931CEC *)(arg0->unk_10 + 0x1040), *c, r->unk_04, NULL, NULL, NULL);
     r->unk_10 = p.unk_00;
     r->unk_14 = p.unk_04;
     func_08852F00(arg1, 0);

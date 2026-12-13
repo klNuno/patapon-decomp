@@ -1,4 +1,4 @@
-#include "common.h"
+#include "buffer_0885DD94.h"
 
 typedef struct {
     u32 unk_00;
@@ -15,7 +15,6 @@ typedef struct {
 void func_0880F3C8(S_0889A664 *, s32);
 void func_0880F440(void *, u8 *);
 void func_08810258(void *, s32);
-void func_0885DD94(s32 *, s32, char *, s32);
 s32 func_0886095C(void);
 void func_08861924(s32, char *, s32);
 s32 func_088619B0(s32, s32);
@@ -31,7 +30,7 @@ extern char D_089FA5E4[];
 extern char D_089FA5E8[];
 extern char D_08A88158[];
 
-void func_0889A664(O_0889A664 *arg0, s32 *arg1) {
+void func_0889A664(O_0889A664 *arg0, Buffer_0885DD94 *arg1) {
     S_0889A664 t;
     S_0889A664 s;
     char *data;
@@ -51,7 +50,7 @@ void func_0889A664(O_0889A664 *arg0, s32 *arg1) {
             data = s.unk_08;
         }
         func_0885DD94(arg1, func_08861E28(func_0886095C(), data, -1), D_089FA5E8, 0x3A);
-        v = *arg1;
+        v = arg1->unk_00;
         if (!(s.unk_00 & 1)) {
             data = (char *)&s + 1;
         } else {

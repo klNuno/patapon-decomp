@@ -9,7 +9,6 @@ typedef struct Base_0894832C {
 } Obj;
 
 extern char D_08A03F8C[];
-void func_089481D4(Path_0894828C *, Path_0894828C *, char *);
 s32 func_0894A1E4(char *);
 void func_0894A1EC(char *);
 s32 func_0894A1F4(s32);

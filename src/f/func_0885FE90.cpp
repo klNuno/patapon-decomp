@@ -1,4 +1,4 @@
-#include "common.h"
+#include "buffer_0885DD94.h"
 
 extern "C" {
 
@@ -9,10 +9,7 @@ typedef struct {
 } FileInfo;
 
 struct Buffer_0885FE90 {
-    s32 data;
-    s32 capacity;
-    u8 pad_08[8];
-    s32 status;
+    Buffer_0885DD94 storage;
     u8 pad_14[4];
     virtual void unk_08();
     virtual s32 unk_0C();
@@ -30,9 +27,7 @@ struct Callback_0885FE90 {
 
 struct FileRequest {
     FileBuffer *buffer;
-    u8 unk_04[0xC];
-    s32 unk_10;
-    u8 pad_14[4];
+    Buffer_0885DD94 unk_04;
     s32 unk_18;
     u8 pad_1C[0x4C];
     s32 handle;
@@ -55,8 +50,6 @@ u32 func_08822BC4(char *);
 void func_08822D5C(char *, char *, s32);
 s32 func_08858B9C(void);
 s32 func_08858BA8(void);
-s32 func_0885DD94(Buffer_0885FE90 *, s32, s32, s32);
-s32 func_0885DE4C(void *);
 void func_088601C4(void *);
 s32 func_088602A0(char *);
 s32 func_088602A8(char *);
@@ -71,12 +64,12 @@ extern char D_089F8A90[];
 
 static inline void resetRequest(FileRequest *arg0) {
     arg0->buffer = NULL;
-    arg0->unk_10 = func_08858BA8();
+    arg0->unk_04.unk_0C = func_08858BA8();
     arg0->unk_18 = func_08858B9C();
     arg0->handle = -1;
     arg0->state = 0;
     func_08822B3C(arg0->path, D_089F8A74);
-    func_0885DE4C(arg0->unk_04);
+    func_0885DE4C(&arg0->unk_04);
     arg0->size = 0;
 }
 
@@ -105,13 +98,13 @@ void func_0885FE90(FileRequest *arg0) {
             arg0->size = size - arg0->offset;
         }
         buffer = arg0->buffer;
-        if (buffer->data == 0) {
+        if (buffer->storage.unk_00 == 0) {
             size = arg0->size;
-            if (!func_0885DD94(buffer, size, (s32)D_089F8A90, size)) {
+            if (!func_0885DD94(&buffer->storage, size, D_089F8A90, size)) {
                 return;
             }
-        } else if (buffer->capacity < arg0->size) {
-            buffer->status = 2;
+        } else if (buffer->storage.unk_04 < arg0->size) {
+            buffer->storage.unk_10 = 2;
         }
         if (arg0->buffer->unk_0C() == 1) {
             FileBuffer *o = arg0->buffer;
@@ -127,17 +120,17 @@ void func_0885FE90(FileRequest *arg0) {
         offset = arg0->offset;
         length = arg0->size;
         arg0->handle = func_088623E0((Obj_08862270 *)manager, 0, arg0->path,
-            arg0->buffer->data, length, offset, arg0->unk_E4);
+            arg0->buffer->storage.unk_00, length, offset, arg0->unk_E4);
         if (arg0->handle == -1) {
             return;
         }
         arg0->state = 3;
-        arg0->buffer->status = 1;
+        arg0->buffer->storage.unk_10 = 1;
         return;
     case 3:
         if (func_08861FFC((char *)manager, arg0->handle, 1) == 6) {
             func_0886207C(manager, arg0->handle, 1);
-            arg0->buffer->status = 0;
+            arg0->buffer->storage.unk_10 = 0;
             buffer = arg0->buffer;
             if (arg0->unk_B8 != 0) {
                 if (func_088602A8(arg0->unk_D4) != 0) {
@@ -154,7 +147,7 @@ void func_0885FE90(FileRequest *arg0) {
             resetRequest(arg0);
             sceKernelDcacheWritebackAll();
         } else if (func_08861FFC((char *)manager, arg0->handle, 1) == 7) {
-            arg0->buffer->status = 2;
+            arg0->buffer->storage.unk_10 = 2;
             resetRequest(arg0);
         }
         break;

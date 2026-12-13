@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 
 typedef struct {
     f32 unk_00;
@@ -39,8 +39,6 @@ f32 func_08856234(f32);
 void func_08866464(Mtx *, void *, void *);
 void func_08866B54(Mtx *, s32, void *);
 void *func_08866B80(Mtx *, s32);
-typedef struct { u8 pad_00[0xC]; } R_089033A4;
-void func_08931CEC(R_089033A4 *, u8 *, s32, s32 *, void *, void *, void *);
 s32 func_0893D420(void *, s32);
 
 static inline void func_089288E4_inline(V *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
@@ -88,7 +86,7 @@ s32 func_089288E4(C *arg0, D *arg1) {
     func_089288E4_inline(&temp4.unk_00, temp7, 0.0f, 0.0f, 1.0f);
     if (arg0->unk_00 != 0) {
         temp.unk_0C = arg0->unk_00;
-        func_08931CEC((R_089033A4 *)&temp, (u8 *)func_0893D420(&temp.unk_0C, 1), arg1->unk_08, NULL, &temp3, &temp4, NULL);
+        func_08931CEC(&temp, (T_08931CEC *)func_0893D420(&temp.unk_0C, 1), arg1->unk_08, NULL, &temp3, &temp4, NULL);
     }
     return 1;
 }

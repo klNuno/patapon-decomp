@@ -33,6 +33,7 @@ typedef struct Path_0894828C {
 #ifdef __cplusplus
 extern "C" {
 #endif
+void func_089481D4(Path_0894828C *, Path_0894828C *, char *);
 Path_0894828C *func_0894828C(Path_0894828C *, char *);
 void func_08959C14(Path_0894828C *, Path_0894828C *, u32, u32);
 #ifdef __cplusplus

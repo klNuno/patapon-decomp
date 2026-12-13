@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 
 typedef struct { u8 pad_00[0x18]; s32 unk_18; } W;
 typedef struct { u8 pad_00[0x92D0]; s32 unk_92D0; } X;
@@ -12,7 +12,7 @@ typedef struct {
     u8 pad_00[0x3A0];
     U *unk_3A0;
     u8 pad_3A4[0x9DC];
-    u8 unk_D80[4];
+    s32 unk_D80[4];
 } V;
 typedef struct { u8 pad_00[0x378]; u8 unk_378[4]; } P;
 typedef struct {
@@ -28,11 +28,10 @@ typedef struct {
 extern f32 D_089FAA0C[];
 s32 func_0889E248(char *, s32, s32);
 void func_0889E7A8(void *, s32);
-void func_08931CEC(void *, s32, s32, s32, void *, s32, s32);
 s32 func_0893D420(void *, s32);
 
 void func_088A024C(T *arg0, u32 arg1) {
-    u8 temp[8];
+    s32 temp[2];
     f32 x;
     f32 *p;
     s32 a;
@@ -50,7 +49,7 @@ void func_088A024C(T *arg0, u32 arg1) {
         y = arg0->unk_A0;
         if (0.0f == y) {
             if (q->unk_18 != -1) {
-                func_08931CEC(temp, a, q->unk_18, 0, v->unk_D80, 0, 0);
+                func_08931CEC(temp, (T_08931CEC *)a, q->unk_18, NULL, v->unk_D80, NULL, NULL);
             }
             arg0->unk_A0 = 0.5f;
         } else {

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "buffer_0885DD94.h"
 
 extern "C" {
 
@@ -24,14 +24,13 @@ typedef struct {
     u8 pad_00[0x1550];
     u8 unk_1550[0x14C];
     u8 *unk_169C;
-    u8 *unk_16A0;
-    u8 pad_16A4[0x1C];
+    Buffer_0885DD94 unk_16A0;
+    u8 pad_16B4[0xC];
     B unk_16C0;
 } O;
 
 void func_0880F3C8(S_0889A664 *, s32);
 void func_08810258(void *, s32);
-void func_0885DD94(s32 *, s32, char *, s32);
 s32 func_0886095C(void);
 void func_08861924(s32, char *, s32);
 s32 func_088619B0(s32, s32);
@@ -72,8 +71,8 @@ void func_0891EE14(O *arg0) {
         } else {
             data = s.unk_08;
         }
-        func_0885DD94((s32 *)&arg0->unk_16A0, func_08861E28(func_0886095C(), data, -1), D_08A01A74, 0x7A);
-        v = (s32)arg0->unk_16A0;
+        func_0885DD94(&arg0->unk_16A0, func_08861E28(func_0886095C(), data, -1), D_08A01A74, 0x7A);
+        v = arg0->unk_16A0.unk_00;
         if (s.unk_00 & 1) {
             data = s.unk_08;
         } else {
@@ -87,7 +86,7 @@ void func_0891EE14(O *arg0) {
             data = temp.unk_08;
         }
         func_08861924(func_0886095C(), data, -1);
-        temp2 = arg0->unk_16A0;
+        temp2 = (u8 *)arg0->unk_16A0.unk_00;
         if ((u32)(*temp2 - 0xFE) < 2U) {
             arg0->unk_16C0.unk_14(0.0f, 0.0f, 0, D_089E64A0, temp2 + 2);
         }

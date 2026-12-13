@@ -1,4 +1,4 @@
-#include "common.h"
+#include "object_08931CEC.h"
 
 extern "C" {
 
@@ -77,7 +77,6 @@ void func_0886A45C(s32, s32);
 s32 func_0893AF70(s32, u8 *);
 void func_08930340(void *, s32, s32, s32);
 R *func_08923B30(void *);
-void func_08931CEC(s32 *, u8 *, s32, void *, s32, s32, s32);
 
 void func_088E5804(S *arg0) {
     H h;
@@ -128,7 +127,7 @@ void func_088E5804(S *arg0) {
                 if (r >= 0) {
                     R *t = func_08923B30(arg0->unk_34);
                     t->unk_00 = r;
-                    func_08931CEC(v, arg0->unk_D8 + 0x1040, g->unk_84, t->unk_04, 0, 0, 0);
+                    func_08931CEC(v, (T_08931CEC *)(arg0->unk_D8 + 0x1040), g->unk_84, t->unk_04, NULL, NULL, NULL);
                     t->unk_10 = v[0];
                     t->unk_14 = v[1];
                 }

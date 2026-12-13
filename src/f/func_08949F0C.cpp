@@ -1,28 +1,6 @@
-#include "common.h"
+#include "directory_08949F64.h"
 
 extern "C" {
-
-typedef struct E08949F64 {
-    u32 unk_00;
-} E08949F64;
-
-typedef struct N08949F64 {
-    struct N08949F64 *unk_00;
-    u8 pad_04[4];
-    E08949F64 unk_08;
-} N08949F64;
-
-typedef struct O08949F64 {
-    u8 pad_00[0x108];
-    E08949F64 *unk_108;
-    u8 pad_10C[0x514 - 0x10C];
-    s32 unk_514;
-    s32 unk_518;
-    u8 pad_51C[0x1753C - 0x51C];
-    N08949F64 *unk_1753C;
-} O08949F64;
-
-void func_08949F64(O08949F64 *);
 
 void func_08949F0C(O08949F64 *arg0) {
     struct { N08949F64 *unk_00; } it;
