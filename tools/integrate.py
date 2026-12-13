@@ -3,7 +3,8 @@
 """Put matched C files into the build: src/f/<FUNC>.c plus a `c` subsegment in the splat config.
 
   tools/integrate.py FILE.c [FILE.c ...] [--no-check]
-      Each FILE.c (or .cpp) defines one function FUNC (its name is the file name). The file is checked with
+      Each FILE.c (or .cpp) defines one function FUNC. Runtime units keep the address-based file name
+      and export the name used by the compiler in symbol_addrs.boot.txt. The file is checked with
       `fmatch.py diff` first (skip a non-match), copied to src/f/FUNC.c, and the text subsegments of
       config/<VERSION>/splat.boot.yaml are rewritten: one `[off, c, f/FUNC]` per C unit, asm chunks
       `text_<VRAM>` between them. Then run `make split` and `make check`.
@@ -19,6 +20,7 @@ it defines must follow the previous one in functions.tsv.
 """
 import argparse
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -26,29 +28,23 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+from fmatch import functions as function_table, runtime_symbols, version
+
 TEXT_VRAM, TEXT_OFF = 0x08804000, 0x54
 FIRST = "      - [0x54, asm, text]\n"
-DEF = re.compile(r"^(?:extern[ \t]+\"C\"[ \t]+)?[A-Za-z_][\w \t\*]*?\b(func_[0-9A-F]{8})\s*\([^;{]*\)\s*\{", re.M)
-
-
-def version():
-    return open(os.path.join(ROOT, "config/VERSION")).read().strip()
+DEF = re.compile(r"^(?:extern[ \t]+\"C\"[ \t]+)?[A-Za-z_][\w \t\*]*?\b(func_[0-9A-F]{8}|__\w+)\s*\([^;{]*\)\s*\{", re.M)
 
 
 def functions():
-    rows = []
-    for line in open(os.path.join(ROOT, f"config/{version()}/functions.tsv")):
-        if line.startswith("#") or not line.strip():
-            continue
-        addr, size, name = line.split()[:3]
-        rows.append((int(addr, 16), int(size, 16), name))
-    return rows
+    return [(addr, size, name) for name, (addr, size) in function_table().items()]
 
 
 def unit_range(path, table):
     """(start, end) VRAM of the unit: its functions must be contiguous and in address order."""
     by_name = {n: (a, s) for a, s, n in table}
-    names = DEF.findall(open(path, encoding="utf-8").read())
+    ids = {symbol: name for name, symbol in runtime_symbols().items()}
+    names = [ids.get(n, n) for n in DEF.findall(Path(path).read_text(encoding="utf-8"))
+             if n in ids or n.startswith("func_")]
     if not names:
         sys.exit(f"{path}: no func_XXXXXXXX definition found")
     start = by_name[names[0]][0]

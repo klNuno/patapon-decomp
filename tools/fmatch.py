@@ -15,6 +15,7 @@ Work files go to build/fmatch/<FUNC>/. A 100 % here is necessary, not sufficient
 on the whole executable decides.
 """
 import argparse
+from functools import cache
 import glob
 from itertools import accumulate
 import os
@@ -41,12 +42,12 @@ def make_var(name):
 
 
 def version():
-    return open(os.path.join(ROOT, "config/VERSION")).read().strip()
+    return Path(ROOT, "config/VERSION").read_text().strip()
 
 
 def functions():
     out = {}
-    for line in open(os.path.join(ROOT, f"config/{version()}/functions.tsv")):
+    for line in Path(ROOT, f"config/{version()}/functions.tsv").read_text().splitlines():
         if line.startswith("#") or not line.strip():
             continue
         addr, size, name = line.split()[:3]
@@ -58,9 +59,17 @@ def named_symbols():
     """name -> address from symbol_addrs (imports, exports, later our own names)."""
     out = {}
     path = os.path.join(ROOT, f"config/{version()}/symbol_addrs.boot.txt")
-    for m in re.finditer(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", open(path).read(), re.M):
+    for m in re.finditer(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", Path(path).read_text(), re.M):
         out[m.group(1)] = int(m.group(2), 16)
     return out
+
+
+@cache
+def runtime_symbols():
+    """Map table IDs to the external names MWCC emits for calls to its runtime."""
+    ids = {addr: name for name, (addr, _) in functions().items()}
+    return {ids[addr]: symbol for symbol, addr in named_symbols().items()
+            if symbol.startswith("__") and addr in ids}
 
 
 def jump_table_sizes(obj):
@@ -186,9 +195,11 @@ def cmd_diff(a):
         else:
             print(f"symbol {s} has no address: name it func_X/D_X or add it to symbol_addrs")
             sys.exit(2)
-    defined = {p[2]: int(p[0], 16) for p in (l.split() for l in nm.splitlines()) if len(p) == 3 and p[1] in "Tt?"}
-    if a.func not in defined:
-        print(f"{a.file} does not define {a.func}")
+    defined = {p[2]: p[1] for p in (l.split() for l in nm.splitlines()) if len(p) == 3 and p[1] in "Tt?"}
+    symbol = runtime_symbols().get(a.func, a.func)
+    if symbol not in defined or (symbol != a.func and defined[symbol] != "T"):
+        action = "export" if symbol != a.func else "define"
+        print(f"{a.file} does not {action} {symbol}")
         sys.exit(2)
     base = addr
     for _ in range(2):
@@ -203,9 +214,9 @@ def cmd_diff(a):
             sys.exit(2)
         lnm = run([os.path.join(BIN, "mipsel-linux-gnu-nm"), elf]).stdout
         at = {l.split()[-1]: int(l.split()[0], 16) for l in lnm.splitlines() if len(l.split()) == 3}
-        if at[a.func] == addr:
+        if at[symbol] == addr:
             break
-        base += addr - at[a.func]
+        base += addr - at[symbol]
     else:
         print(f"{a.func} did not link at {addr:#010x}")
         sys.exit(1)

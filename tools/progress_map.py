@@ -23,8 +23,12 @@ import json
 import pathlib
 import re
 import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from fmatch import runtime_symbols
+
 # Metrowerks game code sits between them (0x08827000-0x08828FFF, 0x0884E000-0x08853FFF, 0x08858000-0x0885FFFF):
 # m2c drafts built with mwccpsp match functions of 0x20 bytes and more there and nowhere else in 0x0882-0x0885.
 SONY_RANGES = [(0x08820000, 0x08827000), (0x08829000, 0x0884E000), (0x08854000, 0x08858000)]
@@ -161,8 +165,9 @@ def collect():
     for a, s, n in rows:
         sony = any(lo <= a < hi for lo, hi in SONY_RANGES)
         f = {"name": n, "address": f"0x{a:08X}", "bytes": s}
-        if n in bodies:
-            body, path = bodies[n]
+        symbol = runtime_symbols().get(n, n)
+        if symbol in bodies:
+            body, path = bodies[symbol]
             f["file"] = path
             for key, rx in UNKNOWN.items():
                 f[key] = len(set(rx.findall(body)) - {n})

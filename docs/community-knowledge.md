@@ -87,6 +87,8 @@ The [timing of the first two items](discoveries.md#-two-short-updates-can-delay-
 
 The two [checks on a number and its shadow](discoveries.md#-a-number-and-its-shadow-can-pass-the-screen-check-separately) come from the European formatter and its caller. The sources here give no example of that number reaching an edge in play. [Question 46](mysteries.md#patapon-1) asks where to look.
 
+The [group bar and count](discoveries.md#-two-groups-can-have-the-same-bar-and-different-counts) come from tracing the European executable with sample groups. The sources here do not identify the two values per member as health. [Question 47](mysteries.md#patapon-1) suggests checking them during combat.
+
 ### Disc access
 
 The sources above give no timing for a missing or slow disc. The [European drive code](discoveries.md#-a-one-second-disc-wait-can-repeat) can repeat a one-second wait. [Question 39](mysteries.md#patapon-1) asks whether the player can still interact with the game during that wait.

@@ -1,6 +1,6 @@
 # Open questions
 
-Of the 46 open questions, 32 concern Patapon 1 (1 to 9 and 24 to 46), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 46 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
+Of the 47 open questions, 33 concern Patapon 1 (1 to 9 and 24 to 47), 6 concern Patapon 2 (10 to 15) and 8 concern Patapon 3 (16 to 23). Questions 1, 6 and 24 through 47 have leads. A box is checked once the code has answered it, and each answer links to an entry in [discoveries.md](discoveries.md) that cites its function and address. This project builds only Patapon 1 (UCES-00995) so far, so questions 10 to 23 wait for the executables of Patapon 2 and 3. What the community already believes, with sources: [community-knowledge.md](community-knowledge.md). The project itself: the [README](../README.md).
 
 ## Patapon 1
 
@@ -36,6 +36,7 @@ Of the 46 open questions, 32 concern Patapon 1 (1 to 9 and 24 to 46), 6 concern 
 - [ ] 44. Which screen uses [the list that draws items in stages](discoveries.md#-two-short-updates-can-delay-the-first-two-items)? Watch `0x088D46E0` and `0x088F2794`. Can the first step passed to the list cover several item delays during play?
 - [ ] 45. Can a player reach [Labo Font Test](discoveries.md#-labo-font-test-checks-one-byte-and-skips-two) and see the 256th letter? Compare a plain sample with the same letters in 16-bit pairs after `FF FE`. Check the buffer at `0x088AE418` and the preview separately.
 - [ ] 46. Which screen uses [the number with two color passes](discoveries.md#-a-number-and-its-shadow-can-pass-the-screen-check-separately)? Watch the position at `0x08934B9C`. Does either pass ever disappear on its own in play?
+- [ ] 47. Does the [bar beside the group count](discoveries.md#-two-groups-can-have-the-same-bar-and-different-counts) show squad health? Watch the two words behind member offset `+0x114` when a Patapon takes damage. Can you see any of the bar when the count reaches zero?
 
 ## Patapon 2
 

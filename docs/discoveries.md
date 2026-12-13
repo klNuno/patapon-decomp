@@ -38,6 +38,7 @@ Positioning
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
 - 🆕 [A rectangle can reach full size before the game places its contents](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). The two steps can fall on separate updates when the timer lands exactly on its limit.
 - 🆕 [Two short updates can delay the first two items](#-two-short-updates-can-delay-the-first-two-items). The list gets the whole step that takes the timer past its limit.
+- 🆕 [Two groups can have the same bar and different counts](#-two-groups-can-have-the-same-bar-and-different-counts). In a test, changing two values from 50 and 50 to 100 and 0 left the width unchanged. The count fell from 2 to 1.
 - 🆕 [A number and its shadow can pass the screen check separately](#-a-number-and-its-shadow-can-pass-the-screen-check-separately). At the left edge, the game can send just the shadow to the text routine.
 
 Disc access
@@ -857,6 +858,66 @@ for x, y in [(-2, 48), (-1, 48), (-0.5, 48), (479.5, 48),
     colors = [color for color, d in [("black", 1), ("white", 0)]
               if passes(x + d, y + d)]
     print(x, y, " ".join(colors) or "neither")
+```
+
+</details>
+
+### 🆕 Two groups can have the same bar and different counts
+
+Imagine two Patapons at half health. Now give one all its health back and leave the other at zero. In a test with those values, the game asked for a half-length bar both times. The number beside it went from 2 to 1. Even with both at zero, the game still requested one unit of width.
+
+📖 The calculations fit a squad health display. We traced the European code with sample groups and recorded what it sent to the drawing and text routines. We have yet to identify the screen, confirm that the values mean health or see whether the last sliver is visible. See [question 47](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+We call the two values for each member "current" and "maximum" below. The bar uses the totals. A member with a larger maximum has more weight. For example, 10/10 and 0/90 together give a tenth of a bar. The number counts members whose current value is above zero.
+
+| First member | Second member | Number | Width requested | Table index |
+| --- | --- | ---: | ---: | ---: |
+| 0/100 | 0/100 | 0 | 1 | 0 |
+| 1/100 | 0/100 | 1 | 1 | 0 |
+| 50/100 | 50/100 | 2 | 10.5 | 1 |
+| 100/100 | 0/100 | 1 | 10.5 | 1 |
+| 100/100 | 50/100 | 2 | 15.75 | 2 |
+| 100/100 | 100/100 | 2 | 21 | 3 |
+| 10/10 | 0/90 | 1 | 2.1 | 0 |
+| 0/0 | 0/0 | 0 | 1 | 0 |
+
+To repeat the trace with a debugger or an instruction simulator, start at `0x089343C4` with these settings.
+
+1. Clear byte `+0x90` of the object in `a0` and set `+0x91` to 1. The loop at `0x08934464` through `0x089344AC` checks three slots. Return a group from `0x08894FBC` for the first slot and null for the other two. Set the group's byte at `+0x14CF` (read at `0x08934474`) and the byte at `+0x690` to 1. Link the members in a circular list with its sentinel at `+0x60C`. Each node holds the previous and next pointers, then a pointer to a member pointer. At member offset `+0x114`, supply a pointer to two signed words, maximum first and current second.
+2. Follow [the sum routine](../src/f/func_0889039C.cpp) at `0x089347D8`. If the total maximum is positive, the calls at `0x08934800` and `0x08934814` supply the current and maximum totals for the division at `0x08934824`. Otherwise the ratio stays at zero. At `0x0893482C`, [the count routine](../src/f/func_0888FCFC.cpp) uses [a test for zero or less](../src/f/func_088F5BA0.c) to skip depleted members.
+3. At `0x08934894`, [the first drawing routine](../src/f/func_08934C38.cpp) takes the point at `0x089E7AF8 + 8 * i`, with `i` counting down from the number of accepted groups to 1. It adds (13, 21) before the call at `0x08934D00`. At `0x08934B9C` the caller passes the original point in `a1`, the ratio in `f12` and the count in `a3` to `0x08934E6C`.
+4. Watch the middle of the next three draws. At `0x08934F18` the code multiplies the ratio by 21, then sets a minimum width of 1. At `0x0893508C`, `a0` points to four floats (3, 3, width, 5). The callee reads the width at `0x088651E0`, halves it at `0x088651F8` and adds it to x at `0x0886520C`. For ratios from 0 to 1, `a2` points to `0x089E7B60 + 16 * int(3 * ratio)`. We do not know what the four entries look like in play. The count reaches [both text requests](#-a-number-and-its-shadow-can-pass-the-screen-check-separately) at `0x089351E0` and `0x08935218`.
+
+We simulated group lookup, graphics setup, drawing and text output. We returned zero from `0x0888F7B4` to skip an optional path. Alongside the eight examples, we tested all eight combinations of the three slot flags with the group display on and off and 22 values from 0/21 through 21/21 for the first group. All 352 cases agreed with the formulas. Widths here are rounded for display.
+
+This Python 3 example checks the calls and constants in your European executable, then models the eight rows. Run it from the repository root.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def read(address, fmt="<I"):
+    return unpack_from(fmt, boot, address - 0x08803FAC)[0]
+
+for pc, target in [(0x089347D8, 0x0889039C), (0x08934800, 0x0889039C),
+                   (0x08934814, 0x0889039C), (0x0893482C, 0x0888FCFC),
+                   (0x08934894, 0x08934C38), (0x08934B9C, 0x08934E6C),
+                   (0x0893508C, 0x088651A4)]:
+    assert read(pc) == 0x0C000000 + (target >> 2)
+assert read(0x08934F0C) == 0x3C0241A8  # 21.0
+assert read(0x08A02F34, "<f") == 1.0
+assert read(0x08935030) == 0x3C024040  # 3.0
+
+for a, b, c, d in [(0, 100, 0, 100), (1, 100, 0, 100), (50, 100, 50, 100),
+                   (100, 100, 0, 100), (100, 100, 50, 100), (100, 100, 100, 100),
+                   (10, 10, 0, 90), (0, 0, 0, 0)]:
+    ratio = (a + c) / (b + d) if b + d > 0 else 0
+    count = (a > 0) + (c > 0)
+    print(f"{a}/{b} {c}/{d} {count} {max(1, 21 * ratio):g} {int(3 * ratio)}")
 ```
 
 </details>
