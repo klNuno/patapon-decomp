@@ -10,7 +10,7 @@ public:
     virtual void unk_10();
     virtual void unk_14();
     virtual void unk_18();
-    virtual void unk_1C(f32, V *, V *);
+    virtual void unk_1C(V *, V *, f32);
 };
 class T2 {
 public:
@@ -145,7 +145,7 @@ void func_088D4730(T0 *arg0) {
             temp6 += temp9;
             temp4.unk_04 = temp7;
             temp4.unk_00 = temp6;
-            arg0->unk_6E0->unk_1C(1.0f, &temp4, &temp5);
+            arg0->unk_6E0->unk_1C(&temp4, &temp5, 1.0f);
         } else {
             s32 temp0 = arg0->unk_718;
             if (temp0 == 2 || temp0 == 3U) {
@@ -193,7 +193,7 @@ void func_088D4730(T0 *arg0) {
                 temp5 += temp9;
                 ((V &)temp1).unk_04 = temp6;
                 ((V &)temp1).unk_00 = temp5;
-                arg0->unk_6E0->unk_1C(temp3, (V *)&temp1, (V *)&temp2);
+                arg0->unk_6E0->unk_1C((V *)&temp1, (V *)&temp2, temp3);
             } else if (temp0 == 5) {
                 f32 temp3 = func_088D4730_00(arg0, temp0);
                 f32 temp5;
@@ -237,7 +237,7 @@ void func_088D4730(T0 *arg0) {
                 temp4 += temp9;
                 ((V &)temp1).unk_04 = temp5;
                 ((V &)temp1).unk_00 = temp4;
-                arg0->unk_6E0->unk_1C(temp3, (V *)&temp1, (V *)&temp2);
+                arg0->unk_6E0->unk_1C((V *)&temp1, (V *)&temp2, temp3);
             }
         }
     }

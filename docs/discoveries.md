@@ -36,6 +36,7 @@ Mission scripts
 Positioning
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
 - 🆕 [A rectangle can reach full size before the game places its contents](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). The two steps can fall on separate updates when the timer lands exactly on its limit.
+- 🆕 [Two short updates can delay the first two items](#-two-short-updates-can-delay-the-first-two-items). The list gets the whole step that takes the timer past its limit.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -671,6 +672,76 @@ for step in (3, 1, 1, 1):
     scale = elapsed / duration
     point = (80, 50) if mode == 4 else None
     print(step, elapsed, mode, 40 * scale, 20 * scale, point, update)
+```
+
+</details>
+
+### 🆕 Two short updates can delay the first two items
+
+Suppose a panel is almost open. One more update can bring up its first two items together. Split that same amount of time across two updates and the panel can finish opening with neither item drawn yet. The difference comes from which update the game counts toward the first item.
+
+📖 We traced the European code with three sample entries. We counted calls to draw four vertices. We have yet to identify the screen, the timing values it uses or whether a player can see the difference. See [question 44](mysteries.md#patapon-1).
+
+<details><summary>Technical details</summary>
+
+Start each row in mode 2 with 3 of 4 time units elapsed. Give the three entries delays of 2, 0 and 3. Start with zero time saved and the cursor at the first entry. The last column counts draw calls for these entries on the final update.
+
+| Steps | Final mode | Time saved | Entries passed | Draw calls |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 2 | 0 | 0 | 0 |
+| 2 | 4 | 0 | 2 | 2 |
+| 1+1 | 4 | 1 | 0 | 0 |
+| 1+1+1 | 4 | 0 | 2 | 2 |
+| 5 | 4 | 0 | 3 | 3 |
+| 1+4 | 4 | 2 | 2 | 2 |
+| 1+4+1 | 4 | 0 | 3 | 3 |
+
+At exactly 4 the object stays in mode 2. Crossing 4 switches it to mode 4. This object uses a different update routine from [the growing rectangle](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). It checks the mode after advancing the timer and passes the whole step to the list when the mode is 4. A single step of 2 pays the first delay in full. The second entry costs zero, so it follows immediately. With two steps of 1, only the second step reaches the list.
+
+To follow the calls in UCES-00995, subtract `0x08803FAC` from each address for its file offset.
+
+1. [The initializer](../src/f/func_088D4220.c) installs the table at `0x08A46228`. [The base object](../src/f/func_088D4ED4.cpp) points `+0x6E0` at its own `+0x10`. [The list there](../src/f/func_088F2288.c) uses table `0x08A4667C`. Leave `+0x8E0` and `+0x734` on the outer object clear and `+0x8EC` set.
+2. [The update](../src/f/func_088D4634.cpp) calls [the position routine](../src/f/func_0892D030.cpp) at `0x088D46BC`. It runs [the timer](../src/f/func_088D4F70.cpp) and sets `+0x899` on this path. Check mode `+0x718` at `0x088D46C4`. In mode 4 the call at `0x088D46E0` passes the original step in `a1` in its delay slot.
+3. In [the list update](../src/f/func_088F272C.c), `+0x684` points to the array of entry pointers and `+0x688` holds the count. While entries remain, the routine adds the step to `+0x6B4` once. At `0x088F2794` it reads each delay from entry offset `+0x14`. If enough time remains, it subtracts that delay and advances the cursor at `+0x6B8` by one pointer. [The setup call](../src/f/func_088D4448.cpp) even passes zero at `0x088D449C`, enough to pass any leading zero delays.
+4. [The draw wrapper](../src/f/func_088D4DB4.c) enters [the dispatcher](../src/f/func_088D5264.cpp). With `+0x734` clear, mode 4 reaches [the placement routine](../src/f/func_088D4730.cpp). Its call at `0x088D4834` passes the offset, unit scale and a factor of 1 to [the list draw routine](../src/f/func_088F2A54.c). At `0x088F2AD8` and `0x088F2C1C` the cursor limits how many entries it copies and draws. [The vertex routine](../src/f/func_088B0338.cpp) needs a positive value at entry offset `+0x38` and an 80-byte allocation. Count calls at `0x088B04A8` with `a1 = 0x800183` and `a2 = 4`.
+
+For a check on the coordinates, set the four floats at outer offsets `+0x700` through `+0x70C` to 100, 60, 40 and 20. Leave `+0x14`, `+0x8C8` and `+0x8CC` at zero. The offset is then `(80, 50)`. With `(12, 24)` at the first entry offset `+0x20`, the first vertex has `(92, 74)` at `t0 + 8` on entry to `0x08814E2C`.
+
+We ran those instructions with `+0x38` set to 8, simulated the allocation and graphics calls, and skipped the separate draw at `0x0892D3A4` and two other child updates. The three delays are test inputs. A successful call alone cannot tell us which pixels appear.
+
+Run this Python 3 example from the repository root with your own European executable. It checks the method tables and key instructions, then models the counters above. It stops at the cursor.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08803FAC)[0]
+
+assert [word(0x08A46228 + k) for k in (0x10, 0x14, 0x2C)] == [
+    0x088D4634, 0x088D4DB4, 0x088D4730
+]
+assert [word(0x08A4667C + k) for k in (0x18, 0x1C)] == [0x088F272C, 0x088F2A54]
+assert word(0x088D4F8C) == 0x0065082B  # duration < elapsed
+assert word(0x088D46E4) == 0x02002821  # copy the step to a1
+assert word(0x088F2798) == 0x0065082B  # saved time < delay
+assert word(0x088F2AD8) == 0x8E6206B8  # load the cursor
+
+delays = [2, 0, 3]
+for steps in ([1], [2], [1, 1], [1, 1, 1], [5], [1, 4], [1, 4, 1]):
+    elapsed, mode, saved, cursor = 3, 2, 0, 0
+    for step in steps:
+        elapsed += step
+        if elapsed > 4:
+            elapsed, mode = 4, 4
+        if mode == 4 and cursor < len(delays):
+            saved += step
+            while cursor < len(delays) and saved >= delays[cursor]:
+                saved -= delays[cursor]
+                cursor += 1
+    print("+".join(map(str, steps)), mode, saved, cursor)
 ```
 
 </details>

@@ -18,7 +18,7 @@ typedef struct {
     f32 unk_48;
 } R;
 
-typedef struct {
+typedef struct Obj_088A0400 {
     u8 pad_00[0x40];
     s32 unk_40;
     u8 pad_44[0x4C];
@@ -42,8 +42,8 @@ R *func_0885AB7C(s32, s32, s32);
 S1 *func_08877444(u8 *);
 void func_08856F00(void *);
 void func_088A03B4(void *);
-extern s32 func_089278C8(s32);
-void func_088A0A68(S *, s32, s32);
+void func_089278C8(void *);
+s32 func_088A0A68(S *, s32, s32);
 
 void func_088A0400(S *arg0) {
     R *r;
@@ -71,7 +71,7 @@ void func_088A0400(S *arg0) {
     func_08856F00(arg0->unk_D0);
     arg0->unk_E0 = -1;
     func_088A03B4(arg0->unk_E4);
-    func_089278C8((s32)arg0->unk_170);
+    func_089278C8(arg0->unk_170);
     if (arg0->unk_40 != 0) {
         func_088A0A68(arg0, 1, 1);
     }

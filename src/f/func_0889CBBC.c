@@ -18,16 +18,17 @@ typedef struct Obj_0889CBBC {
 } Obj_0889CBBC;
 
 void func_0896758C(Obj_0889CBBC *);
-extern s32 func_088A0400(s32);
+struct Obj_088A0400;
+void func_088A0400(struct Obj_088A0400 *);
 void func_0889DA38(Obj_0889CBBC *);
-void func_0889CFD8(Obj_0889CBBC *);
+s32 func_0889CFD8(Obj_0889CBBC *);
 void func_0889DC90(void *);
 
 void func_0889CBBC(Obj_0889CBBC *arg0) {
     s32 i;
 
     func_0896758C(arg0);
-    func_088A0400((s32)arg0);
+    func_088A0400((struct Obj_088A0400 *)arg0);
     arg0->unk_400 = 0;
     arg0->unk_408 = 1.0f;
     func_0889DA38(arg0);
