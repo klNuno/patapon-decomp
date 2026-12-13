@@ -1,5 +1,5 @@
-extern void func_0885F234(char *);
+#include "list_08860820.h"
 
-void func_08860820(char *arg0) {
-    func_0885F234(arg0 + 0x20);
+s32 func_08860820(void *object, s32 arg1) {
+    return func_0885F234((S_0885F234 *)((u8 *)object + 0x20));
 }

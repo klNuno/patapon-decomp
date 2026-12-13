@@ -1,3 +1,5 @@
+#include "object_089436B4.h"
+#include "list_08860820.h"
 #include "controller_0887C240.h"
 
 extern "C" {
@@ -17,30 +19,15 @@ public:
     virtual s32 vfunc_10(S_089434E0 *);
 };
 
-typedef struct {
-    u8 pad_00[4];
-    s32 unk_04;
-    u8 pad_08[0x1510 - 8];
-    u8 unk_1510[0x16BC - 0x1510];
-    s32 unk_16BC;
-    u8 pad_16C0[0x16D4 - 0x16C0];
-    u8 unk_16D4;
-    u8 pad_16D5[3];
-    u8 unk_16D8[8];
-    u8 unk_16E0[4];
-} T_089434E0;
-
 extern void *D_08A8812C[];
 extern void *D_08AD2070[];
 extern char D_08A03D94[];
-s32 func_08860820(void *, s32);
 s32 func_0886E580(T_089434E0 *, s32);
 void func_0886F33C(T_089434E0 *, s32, s32);
 void func_08899188(void);
 void func_088E64E0(s32, s32, s32, s32, s32);
 void func_0894259C(S_089434E0 *);
 void func_089425C8(S_089434E0 *, s32, s32, s32, s32, s32, s32);
-void func_089436B4(T_089434E0 *, s32);
 s32 func_089437BC(T_089434E0 *, void *);
 s32 func_089450E8(void *, char *);
 
@@ -55,7 +42,7 @@ s32 func_089434E0(T_089434E0 *arg0, s32 arg1) {
     } else {
         if (arg0->unk_16D4 == 0) {
             func_0894259C(&sp18);
-            func_089425C8(&sp18, func_089450E8(arg0->unk_16E0, D_08A03D94), -1, 0, 0, 1, 0);
+            func_089425C8(&sp18, func_089450E8(&arg0->unk_16E0, D_08A03D94), -1, 0, 0, 1, 0);
             o = ((C_089434E0 *)arg0->unk_1510)->vfunc_10(&sp18);
             arg0->unk_16BC = o;
             if (o != 0) {

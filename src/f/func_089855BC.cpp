@@ -1,4 +1,4 @@
-#include "common.h"
+#include "list_08860820.h"
 
 extern "C" {
 
@@ -25,14 +25,12 @@ public:
 
 extern Derived_089855BC *D_08A8812C[];
 
-u8 func_08860820(Base_089855BC *, s32);
-
 u8 func_089855BC(Obj_089855BC *arg0) {
     if (arg0->unk_148 == 1) {
         return 1;
     }
     Derived_089855BC *d = D_08A8812C[0];
-    if (func_08860820(d != NULL ? (Base_089855BC *)d : NULL, 0) == 1) {
+    if ((u8)func_08860820(d != NULL ? d : NULL, 0) == 1) {
         return 0;
     }
     if (arg0->unk_158++ < 2) {

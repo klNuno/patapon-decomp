@@ -1,17 +1,5 @@
-#include "common.h"
+#include "text_088AF2FC.h"
 
-typedef struct { f32 unk_00, unk_04; } A;
-typedef struct {
-    u8 pad_00[8];
-    A *unk_08;
-    u8 pad_0C[4];
-    f32 unk_10, unk_14, unk_18, unk_1C;
-    u8 pad_20[0x40];
-    s32 unk_60;
-    u8 pad_64[8];
-    s32 unk_6C;
-    u32 unk_70;
-} T;
 typedef struct { u8 unk_00[4]; } B4;
 typedef struct {
     f32 unk_00, unk_04, unk_08, unk_0C;
@@ -29,17 +17,17 @@ typedef struct { S0 unk_00; u8 pad_44[0xC]; } R;
 
 u16 *func_088AD774(u16 *, u16 *);
 u16 *func_088AD8BC(u16 *, P *);
-s32 func_088AC958(A *, const A *, const u16 *, u32, s32);
-void func_088AF7D0(S0 *, T *, f32, f32, u16, P *);
+s32 func_088AC958(Size_088AF2FC *, const Size_088AF2FC *, const u16 *, u32, s32);
+void func_088AF7D0(S0 *, Text_088AF2FC *, f32, f32, u16, P *);
 
-s32 func_088AF2FC(A *arg0, T *arg1, u16 *arg2) {
+s32 func_088AF2FC(Size_088AF2FC *arg0, Text_088AF2FC *arg1, u16 *arg2) {
     f32 temp0;
     u16 temp1[0x180];
-    struct { A unk_00, unk_08; f32 unk_10; } temp2;
-    A temp3;
+    struct { Size_088AF2FC unk_00, unk_08; f32 unk_10; } temp2;
+    Size_088AF2FC temp3;
     P temp4;
     R temp5;
-    A *temp6;
+    Size_088AF2FC *temp6;
     s32 temp8;
     u16 *temp7;
     s32 temp9;

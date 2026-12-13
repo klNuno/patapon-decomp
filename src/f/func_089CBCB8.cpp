@@ -1,3 +1,4 @@
+#include "list_08860820.h"
 #include "file_manager_0886095C.h"
 
 extern "C" {
@@ -28,7 +29,6 @@ extern void *D_08A8812C[];
 extern u8 *D_08AD1F14[];
 extern u8 D_08A09BE0[];
 extern void func_0886E558(s32);
-void func_08860820(void *, s32);
 void func_08864938(char *, s8);
 void func_088698FC(void *, void *, void *, s32, s32, s32, s32, s32, s32);
 void func_0888382C(void);

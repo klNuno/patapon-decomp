@@ -174,6 +174,65 @@ print(sum(len(sites) for _, _, sites in ranges), sum(size for _, size, _ in rang
 
 </details>
 
+### Six functions in three ranges
+
+Three indirect jumps end just before a second function. Each jump has a `nop` in its delay slot. The next instruction starts a new stack frame, and a table points directly to it. The split took the count from 8,870 of 9,781 to 8,870 of 9,784 game functions. The six matches added 428 bytes, bringing the count to 8,876. Changes to existing declarations added no bytes.
+
+| Original start | First function | Second function | Pointers to the second function |
+| --- | --- | --- | --- |
+| `089436B4` | [24 bytes](../src/f/func_089436B4.cpp) | [089436CC](../src/f/func_089436CC.cpp), 128 bytes | `08A47570` |
+| `089D17AC` | [16 bytes](../src/f/func_089D17AC.cpp) | [089D17BC](../src/f/func_089D17BC.cpp), 184 bytes | `08A48EF4`, `08A48F24` |
+| `08827A70` | [28 bytes](../src/f/func_08827A70.cpp) | [08827A8C](../src/f/func_08827A8C.c), 48 bytes | `08A447E0` |
+
+<details><summary>Checking the calls, arguments and boundaries</summary>
+
+Offsets below are hexadecimal. [08942C3C](../src/f/func_08942C3C.cpp) sets table `08A47554` at `+50`. It also calls [08945234](../src/f/func_08945234.c), which puts `08A47660` at the start of the child at `+16E0`. Slot `+14` of the outer table leads to [089434E0](../src/f/func_089434E0.cpp). Its call at `089435E0` passes the second argument through `089436B4` to child slot `+38`.
+
+Outer slot `+1C` leads to `089436CC`. [0886F2FC](../src/f/func_0886F2FC.cpp) first calls a method on the pointer at `+C` if present. Then [08860820](../src/f/func_08860820.c) adds `0x20` to its first argument and jumps to [0885F234](../src/f/func_0885F234.cpp). The list check returns 1 if it finds a nonzero word at item offset `+AC`, otherwise 0. All 23 direct calls to `08860820` supply zero in `a1`. The list check does not read that input. [089855BC](../src/f/func_089855BC.cpp) compares the low byte of the result with 1.
+
+When the check returns 1, `089436CC` stops. When it returns 0, the routine reads `+C` again. A null pointer lets it replace the signed counter at `08AD9858` with its remainder modulo 60 plus 1. Try 59, 60 and -1 to get 60, 1 and 0. Child slot `+3C` runs for either pointer value after a zero result.
+
+The [text positioning test](discoveries.md#-one-text-layout-shifts-the-center-two-units-left) follows `089D17AC` to slot `+18`. Two tables reach `089D17BC`. A third leads to an immediate return.
+
+[088587CC](../src/f/func_088587CC.c) reads the allocator from `+4`. `08827A8C` takes it from its third argument. Both ask `08827A70` for four bytes with alignment four, then clear the word if the returned pointer is non-null. `08827A8C` returns the pointer. [08827AE0](../src/f/func_08827AE0.c) installs table `08A447D8` and replaces it with `08A447EC`. The slot at `08A447E0` establishes an entry point. Whether the game ever calls it remains open.
+
+The adjacent `08827A50` stays in assembly. It selects alignment 32 and takes the allocator from `a1`. Of 98 C and C++ units calling it, 79 declare `void *(s32, s32)`. Six declare a more specific pointer return, ten return an integer, one takes an unsigned size and two declare only a size. In [08883AEC](../src/f/func_08883AEC.c) and [08884388](../src/f/func_08884388.c), the machine code retains the incoming allocator in `a1` across the call setup. The original source types remain unknown.
+
+Run this Python 3 check from the repository root. Expect `6 428`.
+
+```python
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+rows = Path("config/UCES-00995/functions.tsv").read_text().splitlines()
+sizes = {int(a, 16): int(z, 16) for a, z, _ in
+         (line.split() for line in rows if line.startswith("0x"))}
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+pairs = [(0x089436B4, 0x089436CC, 152), (0x089D17AC, 0x089D17BC, 200),
+         (0x08827A70, 0x08827A8C, 76)]
+for start, second, size in pairs:
+    assert start + sizes[start] == second
+    assert sizes[start] + sizes[second] == size
+    assert word(second - 8) == (25 << 21) | 8 and word(second - 4) == 0
+    assert word(second) >> 16 == (9 << 10) | (29 << 5) | 29
+    assert word(second) & 0x8000
+for site, dest in [(0x089435E0, 0x089436B4), (0x088587DC, 0x08827A70),
+                   (0x08827A9C, 0x08827A70)]:
+    assert word(site) == (3 << 26) | (dest >> 2)
+assert word(0x08A47554 + 0x1C) == 0x089436CC
+assert word(0x08A447D8 + 8) == 0x08827A8C
+for table in (0x08A48EAC, 0x08A48EDC, 0x08A48F0C):
+    assert word(table + 0x1C) == 0x089D17AC
+    assert word(table + 0x18) == (0x089D1E58 if table == 0x08A48EAC else 0x089D17BC)
+print(len(pairs) * 2, sum(size for _, _, size in pairs))
+```
+
+</details>
+
 ## Matching a function
 
 ```sh

@@ -1,11 +1,10 @@
-#include "common.h"
+#include "list_08860820.h"
 
 extern void *D_08AD1E28[];
 extern void *D_08A8812C[];
 extern u8 *D_08AD1F14[];
 extern u8 D_08A0087C[];
 extern void func_0886E558(s32);
-void func_08860820(void *, s32);
 void func_088698FC(void *, void *, void *, s32, s32, s32, s32, s32, s32);
 void func_0888382C(void);
 void func_08876C60(void *);

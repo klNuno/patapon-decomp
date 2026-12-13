@@ -38,6 +38,7 @@ Mission scripts
 - 🆕 [Adding the same keyword twice replaces both texts](#-adding-the-same-keyword-twice-replaces-both-texts). A script can also put braces around the first text and leave the second one alone.
 
 Positioning
+- 🆕 [One text layout shifts the center two units left](#-one-text-layout-shifts-the-center-two-units-left). Modes 6 and 7 use the measured width without the extra 16 units from mode 2.
 - 🆕 [An animation can advance when the game skips its draw call](#-an-animation-can-advance-when-the-game-skips-its-draw-call). The counter reached 3.5 with or without a draw call.
 - 🆕 [Code 3 can put a point halfway down the left edge](#-code-3-can-put-a-point-halfway-down-the-left-edge). Another routine picks the top left corner for the same code.
 - 🆕 [A rectangle can reach full size before the game places its contents](#-a-rectangle-can-reach-full-size-before-the-game-places-its-contents). The two steps can fall on separate updates when the timer lands exactly on its limit.
@@ -873,6 +874,72 @@ To check the model against the instructions, start at `0x088F09CC` with a zeroed
 </details>
 
 ## Positioning
+
+### 🆕 One text layout shifts the center two units left
+
+Take a line 80 units wide in a space 240 units wide. Centering it puts its left edge at 80. Two of the game's text modes send 78 to the drawing routine instead. Adding a horizontal offset of 7 moves it to 85. The vertical offset goes through unchanged.
+
+📖 We traced the European code with sample inputs. [Question 63](mysteries.md#patapon-1) asks which screen uses this layout and whether the shift survives on screen.
+
+<details><summary>Technical details</summary>
+
+[089D1670](../src/f/func_089D1670.cpp) selects a method using the first word of the context. Mode 6 goes to slot `+18`. Mode 7 takes slot `+1C` and [forwards the same context](../src/f/func_089D17AC.cpp) to `+18`. Offsets here are hexadecimal.
+
+| Initializer | Table at +8 | Mode 2 | Modes 6 and 7 |
+| --- | --- | --- | --- |
+| [089D057C](../src/f/func_089D057C.c) | `08A48F0C` | Measure | Position and draw |
+| [089D04F0](../src/f/func_089D04F0.c) | `08A48EDC` | Measure | Position and draw |
+| [089D05A8](../src/f/func_089D05A8.c) | `08A48EAC` | [Set width 0 and height 5](../src/f/func_089D1E44.c) | [Return zero](../src/f/func_089D1E58.c) |
+
+On the first two paths, [mode 2](../src/f/func_089D1874.c) reports the measured width plus 16. The [drawing method](../src/f/func_089D17BC.cpp) measures the text again and uses the width before that addition. It gets the available width through the object at context offset `+38`, table pointer at `+91C`, slot `+10`. With [table 08A48060](../src/f/func_0897CF28.c), [the getter](../src/f/func_088F1AC0.c) returns the address of the pair at `+950`. The draw call at `089D1858` passes x in `f12` and y in `f13`. Its delay slot subtracts 2 from x.
+
+To repeat the trace, initialize a separate object for each row and call `089D1670(object, context)`. Put the mode at offset zero, a pointer to the 16-bit value 0x41 followed by zero at `+4`, the text state at `+C`, the x and y offsets at `+18` and `+1C`, and the view at `+38`. Put the table and available width in the view as above. Point text state offset `+8` at two floats, 8 and 6. Start the rest of the test memory at zero.
+
+Keep the [measurement routine](../src/f/func_088AF2FC.c), its [text copy](../src/f/func_088AD774.c) and [088AC958](../src/f/func_088AC958.c). Supply the test glyph width and height 14 at offsets `+28` and `+2C` of the first argument to `088AF7D0`. Record the arguments on entry to `088AE388` and skip rendering. Across three tables, three modes, three available widths (240, 241.5, 50), three glyph widths (0, 80, 99.5) and two offset pairs (0, 0 and 7, -4.25), the 162 trials followed the paths in the table. These are coordinates at the call site. We have no screen capture to establish the final pixel positions.
+
+This Python 3 check reads the dispatch targets and decodes the single-precision operations in the European executable. Run it from the repository root. Expect `78.0 85.0`.
+
+```python
+from pathlib import Path
+from struct import unpack_from, pack, unpack
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+for mode, target, slot in [(6, 0x089D16EC, 0x18), (7, 0x089D1704, 0x1C)]:
+    assert word(0x089F47C4 + 4 * mode) == target
+    assert word(target + 4) & 0xFFFF == slot
+for table in (0x08A48F0C, 0x08A48EDC):
+    assert word(table + 0x1C) == 0x089D17AC
+    assert word(table + 0x18) == 0x089D17BC
+assert word(0x089D17B0) & 0xFFFF == 0x18
+assert word(0x08A48070) == 0x088F1AC0
+assert word(0x089D1858) == (3 << 26) | (0x088AE388 >> 2)
+
+def constant(pc):
+    op = word(pc)
+    assert op >> 26 == 15
+    return unpack("<f", pack("<I", (op & 0xFFFF) << 16))[0]
+
+def position(offset):
+    f = {0: 240.0, 1: 80.0, 3: constant(0x089D1824)}
+    for pc in (0x089D182C, 0x089D1840, 0x089D184C, 0x089D1850, 0x089D185C):
+        if pc == 0x089D184C:
+            f[0] = offset
+        if pc == 0x089D185C:
+            f[0] = constant(0x089D1830)
+        op = word(pc)
+        assert op >> 21 == (17 << 5) | 16
+        a, b = f[(op >> 11) & 31], f[(op >> 16) & 31]
+        f[(op >> 6) & 31] = {0: a + b, 1: a - b, 2: a * b}[op & 63]
+    return f[12]
+
+assert (position(0), position(7)) == (78.0, 85.0)
+print(position(0), position(7))
+```
+
+</details>
 
 ### 🆕 An animation can advance when the game skips its draw call
 

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "list_08860820.h"
 
 extern "C" {
 class T {
@@ -28,7 +28,6 @@ struct S : T {
 };
 
 extern void *D_08A8812C[];
-void func_08860820(void *, s32);
 
 void func_088CE7A8(S *arg0) {
     u8 temp[0x40];
