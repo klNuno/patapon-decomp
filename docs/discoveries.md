@@ -44,6 +44,7 @@ Positioning
 - 🆕 [A number and its shadow can pass the screen check separately](#-a-number-and-its-shadow-can-pass-the-screen-check-separately). At the left edge, the game can send just the shadow to the text routine.
 - 🆕 [Reversing the same steps can delay eight slots](#-reversing-the-same-steps-can-delay-eight-slots). In a test, putting the shorter steps first delayed the panel by one update.
 - 🆕 [A transition keeps drawing while it waits for a screen copy](#-a-transition-keeps-drawing-while-it-waits-for-a-screen-copy). The transition still draws eight strips if the PSP reports an error. It asks again on the next active draw.
+- 🆕 [A memory address can reverse two draw calls](#-a-memory-address-can-reverse-two-draw-calls). In a test with two objects, changing one pointer reversed the order of the calls.
 
 Disc access
 - 🆕 [A one-second disc wait can repeat](#-a-one-second-disc-wait-can-repeat). The game can keep asking for the disc before it even tries to open a file.
@@ -1214,6 +1215,73 @@ for draw, response in enumerate([-1, 1, 0, 0, 0, 0], 1):
 ```
 
 For an independent check, run the instructions at `0x089397E4`, `0x08939B98`, `0x08939FF4` and `0x08939DCC` with the same object in memory. Start with a zeroed object and set `+4` to a test buffer. Pass the object in `a0` and the setup argument in `a1`. We returned the results above at `0x089D7BC0`, supplied a source pointer through its first argument on success and copied just the marker at `0x0881F120` after checking the length in `a2`. We read the marker through `t0` at `0x088159A8`, recorded the rectangles through `a0` at `0x088651A4` and skipped rendering. We held the floating result of `0x0881A1E0` at 1 and skipped the other helpers. With `+0x48` clear and a copy pending, no query or rectangle call ran.
+
+</details>
+
+### 🆕 A memory address can reverse two draw calls
+
+If two effects overlap, which one appears on top? The game can change the order in which it sends them to the drawing routine even when their positions stay the same. In a test with two sample objects, changing just one pointer reversed the two calls.
+
+📖 We traced the European executable up to the draw calls with synthetic objects. We have yet to identify a pair of effects in play that changes order this way. Blending and depth tests can also affect the final picture. See [question 52](mysteries.md#patapon-1).
+
+<details>
+<summary>Technical details</summary>
+
+[The game sets up three queues](../src/f/func_089B4814.cpp) at `0x089B4BF0`, `0x089B4C14` and `0x089B4C38`. Their capacities are 32, 128 and 256 groups. All three go through [the same setup](../src/f/func_088C2EB0.c). At `0x088C0138`, [the caller](../src/f/func_088C00E0.c) passes 4 as the third argument to [the table initializer](../src/f/func_088BF97C.c). It doubles 4 to allocate eight list heads and stores 7 at table offset `+0x14`. That word is the divisor used to choose a list.
+
+- At `0x088C06EC`, the routine at `0x088C06D4` reads a descriptor pointer at object offset `+0xC4`. For a new group it uses the pointer at descriptor offset `+8` as a key. The flags come from the word at offset `+4` of the record selected by object index `+0x8C`. The record array starts at the pointer at descriptor offset `+0x20`, with 128 bytes per record.
+- At `0x088C0830` to `0x088C0874`, bit `0x400000` selects code 3. Otherwise bit `0x200000` selects 2. With neither bit set, the code is 1. [The setter](../src/f/func_088BFEDC.c) writes the key and code at group offsets `+0x0C` and `+0x10`.
+- At `0x088BFC94`, [the queue](../src/f/func_088BFC38.c) divides the low 32 bits of `4 * key + (code & 3)` by 7. [Insertion](../src/f/func_088BFCB4.c) uses the remainder. [The draw pass](../src/f/func_088C0274.c) calls [the list walker](../src/f/func_088BFAE4.cpp) at `0x088C03F4`. It checks [the heads](../src/f/func_088BFE2C.c) from 0 to 6 and can stop once it has visited every group.
+- We supplied one object per group. For types `0x4A0` and `0x5D0`, both callback records at `0x089FB5F4` and `0x089FB600` lead to [the drawing routine](../src/f/func_088C11CC.c). It reads the key as a pointer at `0x088C1258` and reads the word at that address plus 16. The call at `0x088C1328` submits the draw.
+
+We submitted A first and B second. B kept key `0x30040` and flags zero. Compare the third row with the last one.
+
+| A key | A flags | A list | B list | Draw calls |
+| --- | --- | ---: | ---: | --- |
+| 0x30080 | 0x000000 | 5 | 1 | B then A |
+| 0x30080 | 0x200000 | 6 | 1 | B then A |
+| 0x30080 | 0x400000 | 0 | 1 | A then B |
+| 0x30080 | 0x600000 | 0 | 1 | A then B |
+| 0x30000 | 0x400000 | 6 | 1 | B then A |
+
+Run this model from the repository root with Python 3 and your own European executable. It checks the setup, division and draw sites. The example uses different lists for A and B. Groups in the same list also depend on the insertion logic.
+
+```python
+from hashlib import sha1
+from pathlib import Path
+from struct import unpack_from
+
+boot = Path("orig/UCES-00995/BOOT.BIN").read_bytes()
+assert sha1(boot).hexdigest() == "55c6c7fec2dc8349d27146bea3113f8b637d57c0"
+
+def word(address):
+    return unpack_from("<I", boot, address - 0x08804000 + 0x54)[0]
+
+for site, target in [(0x088C0138, 0x088BF97C), (0x088C0870, 0x088BFEDC),
+                     (0x088C03F4, 0x088BFAE4), (0x088C1328, 0x08858260)]:
+    assert word(site) == 0x0C000000 | (target >> 2)
+assert word(0x088C0134) & 0xFFFF == 4
+assert word(0x088BF990) >> 6 & 31 == 1
+assert word(0x088BF998) & 0xFFFF == 0xFFFF
+assert word(0x088BFC94) & 63 == 27
+assert word(0x089FB5FC) == word(0x089FB608) == 0x088C11CC
+
+def group(key, flags):
+    code = 3 if flags & 0x400000 else 2 if flags & 0x200000 else 1
+    return ((4 * key + code) & 0xFFFFFFFF) % (2 * 4 - 1)
+
+b = group(0x30040, 0)
+cases = [(0x30080, m << 21) for m in range(4)] + [(0x30000, 0x400000)]
+for key, flags in cases:
+    a = group(key, flags)
+    assert a != b
+    order = "A then B" if a < b else "B then A"
+    print(f"| 0x{key:05X} | 0x{flags:06X} | {a} | {b} | {order} |")
+```
+
+To repeat the instruction trace, start with zeroed memory and run `0x088C00E0` on a queue with a manager pointer at offset 0. Give the manager allocation and release callbacks at `+0x24` and `+0x28`. Use the capacity pairs (32, 96), (128, 256) and (256, 768). Supply separate buffers for the list heads, 56-byte group records and object pointers. Clear memory as requested by `0x0881F5C0` and skip the logging call at `0x088BFA7C`.
+
+Call `0x088C06D4` on that queue for each object with index zero, the same type at descriptor offset `+0x0C` and the keys and flags above. Leave both target words at key plus 16 zero. Skip the vector helpers at `0x08854BD8` and `0x08855428` with zero depth. [Finish the last group](../src/f/func_088C01F8.c) at `0x088C01F8`, then call `0x088BFAE4` with the table at queue offset `+0xA8` and the queue itself. Return a fresh buffer from `0x08859B14` for each call. Skip texture and graphics setup, record the object in `a1` at `0x088C0938` and return 4. Record the buffer in `t1` at `0x08858260` and skip rendering. All five rows agreed with the instruction trace for both types and all three capacities.
 
 </details>
 

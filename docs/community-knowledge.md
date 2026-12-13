@@ -69,6 +69,10 @@ The debug menu reports above give no instructions for previewing sounds in PlayS
 
 The debug menu reports above give us no way to enter Window Test. We traced the [two color controls](discoveries.md#-window-test-checks-alignment-when-stepping-back-through-colors) from the European scene table to its input handler. The last row can select an index outside the five choices. [Question 29](mysteries.md#patapon-1) asks what the scene would display.
 
+### Draw order
+
+The sources above do not describe how the European game groups draw calls. We traced [a change in draw order](discoveries.md#-a-memory-address-can-reverse-two-draw-calls) with two sample pointers. [Question 52](mysteries.md#patapon-1) asks whether a scene reload can change which effect appears in front.
+
 ### Rhythm clock
 
 The sources above do not describe how the game handles several half beats in one update. Our [clock test](discoveries.md#-the-clock-counts-at-most-one-half-beat-per-update) uses the European executable and synthetic intervals. Whether the delay can affect a player's timing remains [question 30](mysteries.md#patapon-1).
