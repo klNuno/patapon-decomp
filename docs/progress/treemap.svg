@@ -6,13 +6,13 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · d0c198f1 + edits · 9,786 game functions, 1,717,912 code bytes</text>
-<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.8% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,923 of 9,786 functions are C</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · ed77b171 + edits · 9,786 game functions, 1,717,912 code bytes</text>
+<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">76.0% in C · 0.0% read</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,954 of 9,786 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
-<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.2%</text>
+<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.0%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
-<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 75.8%</text>
+<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 76.0%</text>
 <rect x="429.59999999999997" y="92" width="12" height="12" rx="2" fill="#8fe0a0"/>
 <text x="448.59999999999997" y="103" font-size="14" fill="#f0efec">Read: every name ours 0.0%</text>
 <rect x="28.0" y="124.0" width="31.1" height="56.3" class="asm"><title>func_0899B900 4464 B, Assembly</title></rect>
@@ -604,7 +604,7 @@
 <rect x="109.9" y="418.9" width="14.4" height="13.9" class="c"><title>func_088E5150 512 B, C, names left to find</title></rect>
 <rect x="124.3" y="418.9" width="14.2" height="13.9" class="c"><title>func_088EA2C0 504 B, C, names left to find</title></rect>
 <rect x="138.4" y="418.9" width="13.4" height="13.9" class="c"><title>func_088E2548 476 B, C, names left to find</title></rect>
-<rect x="151.8" y="418.9" width="13.3" height="13.9" class="asm"><title>func_088E33F8 472 B, Assembly</title></rect>
+<rect x="151.8" y="418.9" width="13.3" height="13.9" class="c"><title>func_088E33F8 472 B, C, names left to find</title></rect>
 <rect x="165.1" y="418.9" width="13.3" height="13.9" class="c"><title>func_088EA7E8 472 B, C, names left to find</title></rect>
 <rect x="178.3" y="418.9" width="13.0" height="13.9" class="c"><title>func_088E0AB8 464 B, C, names left to find</title></rect>
 <rect x="191.4" y="418.9" width="13.0" height="13.9" class="c"><title>func_088E7E0C 464 B, C, names left to find</title></rect>
@@ -1790,7 +1790,7 @@
 <rect x="324.5" y="369.5" width="6.9" height="6.4" class="c"><title>func_08976EF4 112 B, C, names left to find</title></rect>
 <rect x="324.5" y="375.9" width="6.9" height="6.4" class="c"><title>func_08979FC4 112 B, C, names left to find</title></rect>
 <rect x="324.5" y="382.2" width="6.9" height="6.4" class="asm"><title>func_0897AEA0 112 B, Assembly</title></rect>
-<rect x="324.5" y="388.6" width="6.9" height="5.9" class="asm"><title>func_089732D4 104 B, Assembly</title></rect>
+<rect x="324.5" y="388.6" width="6.9" height="5.9" class="c"><title>func_089732D4 104 B, C, names left to find</title></rect>
 <rect x="324.5" y="394.5" width="6.9" height="5.9" class="c"><title>func_089737CC 104 B, C, names left to find</title></rect>
 <rect x="324.5" y="400.5" width="6.9" height="5.9" class="c"><title>func_08973EB8 104 B, C, names left to find</title></rect>
 <rect x="324.5" y="406.4" width="6.9" height="5.9" class="c"><title>func_08974068 104 B, C, names left to find</title></rect>
@@ -2403,7 +2403,7 @@
 <rect x="356.6" y="618.2" width="7.8" height="8.0" class="c"><title>func_08938924 160 B, C, names left to find</title></rect>
 <rect x="364.4" y="618.2" width="7.6" height="8.0" class="c"><title>func_08935B44 156 B, C, names left to find</title></rect>
 <rect x="372.0" y="618.2" width="7.6" height="8.0" class="c"><title>func_0893AC98 156 B, C, names left to find</title></rect>
-<rect x="292.8" y="626.2" width="7.6" height="8.1" class="asm"><title>func_0893AFEC 156 B, Assembly</title></rect>
+<rect x="292.8" y="626.2" width="7.6" height="8.1" class="c"><title>func_0893AFEC 156 B, C, names left to find</title></rect>
 <rect x="292.8" y="634.2" width="7.6" height="8.1" class="c"><title>func_0893D67C 156 B, C, names left to find</title></rect>
 <rect x="292.8" y="642.3" width="7.6" height="7.9" class="c"><title>func_08932544 152 B, C, names left to find</title></rect>
 <rect x="292.8" y="650.2" width="7.6" height="7.9" class="c"><title>func_089398D4 152 B, C, names left to find</title></rect>
@@ -2598,8 +2598,8 @@
 <rect x="376.2" y="683.0" width="3.4" height="3.3" class="c"></rect>
 <rect x="350.8" y="686.2" width="3.2" height="3.4" class="c"></rect>
 <rect x="350.8" y="689.6" width="3.2" height="3.4" class="asm"></rect>
-<rect x="350.8" y="693.0" width="3.2" height="3.4" class="asm"></rect>
-<rect x="350.8" y="696.4" width="3.2" height="3.4" class="asm"></rect>
+<rect x="350.8" y="693.0" width="3.2" height="3.4" class="c"></rect>
+<rect x="350.8" y="696.4" width="3.2" height="3.4" class="c"></rect>
 <rect x="350.8" y="699.8" width="3.2" height="3.4" class="asm"></rect>
 <rect x="350.8" y="703.2" width="3.2" height="2.9" class="c"></rect>
 <rect x="350.8" y="706.2" width="3.2" height="2.9" class="c"></rect>
@@ -2617,8 +2617,8 @@
 <rect x="354.0" y="692.1" width="2.8" height="2.8" class="c"></rect>
 <rect x="354.0" y="695.0" width="2.8" height="2.8" class="c"></rect>
 <rect x="354.0" y="697.8" width="2.8" height="2.8" class="c"></rect>
-<rect x="354.0" y="700.6" width="2.8" height="2.8" class="asm"></rect>
-<rect x="354.0" y="703.5" width="2.8" height="2.8" class="asm"></rect>
+<rect x="354.0" y="700.6" width="2.8" height="2.8" class="c"></rect>
+<rect x="354.0" y="703.5" width="2.8" height="2.8" class="c"></rect>
 <rect x="354.0" y="706.3" width="2.8" height="2.8" class="asm"></rect>
 <rect x="354.0" y="709.2" width="2.8" height="2.8" class="asm"></rect>
 <rect x="356.8" y="689.3" width="2.8" height="2.8" class="c"></rect>
@@ -2917,7 +2917,7 @@
 <rect x="548.2" y="220.9" width="6.2" height="6.4" class="c"></rect>
 <rect x="510.3" y="227.2" width="5.8" height="6.5" class="c"></rect>
 <rect x="510.3" y="233.7" width="5.8" height="6.5" class="c"></rect>
-<rect x="510.3" y="240.2" width="5.8" height="6.5" class="asm"></rect>
+<rect x="510.3" y="240.2" width="5.8" height="6.5" class="c"></rect>
 <rect x="510.3" y="246.7" width="5.8" height="6.5" class="c"></rect>
 <rect x="510.3" y="253.1" width="5.8" height="6.2" class="c"></rect>
 <rect x="510.3" y="259.3" width="5.8" height="5.9" class="c"></rect>
@@ -3282,8 +3282,8 @@
 <rect x="539.2" y="386.7" width="4.0" height="3.9" class="c"></rect>
 <rect x="543.2" y="386.7" width="4.0" height="3.9" class="c"></rect>
 <rect x="547.2" y="386.7" width="3.6" height="3.9" class="asm"></rect>
-<rect x="550.8" y="386.7" width="3.6" height="3.9" class="asm"></rect>
-<rect x="525.9" y="390.6" width="3.5" height="4.1" class="asm"></rect>
+<rect x="550.8" y="386.7" width="3.6" height="3.9" class="c"></rect>
+<rect x="525.9" y="390.6" width="3.5" height="4.1" class="c"></rect>
 <rect x="525.9" y="394.7" width="3.5" height="4.1" class="c"></rect>
 <rect x="525.9" y="398.7" width="3.5" height="4.1" class="c"></rect>
 <rect x="525.9" y="402.8" width="3.5" height="4.1" class="c"></rect>
@@ -3656,7 +3656,7 @@
 <rect x="533.8" y="548.0" width="2.8" height="3.4" class="c"></rect>
 <rect x="533.8" y="551.4" width="2.8" height="3.4" class="c"></rect>
 <rect x="533.8" y="554.8" width="2.8" height="3.4" class="c"></rect>
-<rect x="533.8" y="558.3" width="2.8" height="3.4" class="asm"></rect>
+<rect x="533.8" y="558.3" width="2.8" height="3.4" class="c"></rect>
 <rect x="533.8" y="561.7" width="2.8" height="3.4" class="c"></rect>
 <rect x="536.5" y="544.6" width="3.0" height="2.6" class="c"></rect>
 <rect x="539.5" y="544.6" width="3.0" height="2.6" class="c"></rect>
@@ -4045,7 +4045,7 @@
 <rect x="537.6" y="685.7" width="3.3" height="2.9" class="c"></rect>
 <rect x="540.8" y="685.7" width="2.7" height="2.9" class="c"></rect>
 <rect x="543.5" y="685.7" width="2.7" height="2.9" class="c"></rect>
-<rect x="546.3" y="685.7" width="2.7" height="2.9" class="asm"></rect>
+<rect x="546.3" y="685.7" width="2.7" height="2.9" class="c"></rect>
 <rect x="549.0" y="685.7" width="2.7" height="2.9" class="c"></rect>
 <rect x="551.7" y="685.7" width="2.7" height="2.9" class="c"></rect>
 <rect x="531.1" y="688.6" width="2.9" height="2.7" class="c"></rect>
@@ -4063,7 +4063,7 @@
 <rect x="531.1" y="702.3" width="2.6" height="2.4" class="c"></rect>
 <rect x="531.1" y="704.7" width="2.6" height="2.4" class="c"></rect>
 <rect x="531.1" y="707.1" width="2.6" height="2.4" class="c"></rect>
-<rect x="531.1" y="709.6" width="2.6" height="2.4" class="asm"></rect>
+<rect x="531.1" y="709.6" width="2.6" height="2.4" class="c"></rect>
 <rect x="533.6" y="691.3" width="2.4" height="2.6" class="c"></rect>
 <rect x="533.6" y="693.9" width="2.4" height="2.6" class="c"></rect>
 <rect x="533.6" y="696.5" width="2.4" height="2.6" class="c"></rect>
@@ -4959,7 +4959,7 @@
 <rect x="554.4" y="418.1" width="34.1" height="72.0" class="asm"><title>func_088DBB34 6268 B, Assembly</title></rect>
 <rect x="554.4" y="490.1" width="34.1" height="20.8" class="asm"><title>func_088D809C 1812 B, Assembly</title></rect>
 <rect x="554.4" y="510.9" width="34.1" height="18.8" class="c"><title>func_088D4730 1636 B, C, names left to find</title></rect>
-<rect x="554.4" y="529.7" width="34.1" height="17.7" class="asm"><title>func_088DB070 1540 B, Assembly</title></rect>
+<rect x="554.4" y="529.7" width="34.1" height="17.7" class="c"><title>func_088DB070 1540 B, C, names left to find</title></rect>
 <rect x="554.4" y="547.4" width="34.1" height="17.7" class="c"><title>func_088DD4B8 1540 B, C, names left to find</title></rect>
 <rect x="588.5" y="418.1" width="25.0" height="18.6" class="c"><title>func_088D3B48 1188 B, C, names left to find</title></rect>
 <rect x="613.5" y="418.1" width="22.6" height="18.6" class="asm"><title>func_088D1420 1076 B, Assembly</title></rect>
@@ -7474,7 +7474,7 @@
 <rect x="888.7" y="535.6" width="3.5" height="3.6" class="c"></rect>
 <rect x="892.1" y="535.6" width="3.5" height="3.6" class="c"></rect>
 <rect x="895.6" y="535.6" width="3.5" height="3.6" class="c"></rect>
-<rect x="899.1" y="535.6" width="3.5" height="3.6" class="asm"></rect>
+<rect x="899.1" y="535.6" width="3.5" height="3.6" class="c"></rect>
 <rect x="902.6" y="535.6" width="3.5" height="3.6" class="asm"></rect>
 <rect x="906.1" y="535.6" width="3.5" height="3.6" class="asm"></rect>
 <rect x="909.5" y="535.6" width="3.5" height="3.6" class="asm"></rect>
@@ -7531,7 +7531,7 @@
 <rect x="900.4" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="903.5" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="906.7" y="546.2" width="3.2" height="3.5" class="asm"></rect>
-<rect x="909.9" y="546.2" width="3.2" height="3.5" class="asm"></rect>
+<rect x="909.9" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="887.8" y="549.6" width="3.3" height="3.3" class="asm"></rect>
 <rect x="887.8" y="552.9" width="3.3" height="3.3" class="asm"></rect>
 <rect x="887.8" y="556.2" width="3.3" height="3.3" class="asm"></rect>
@@ -7557,7 +7557,7 @@
 <rect x="891.1" y="571.1" width="2.9" height="2.7" class="c"></rect>
 <rect x="894.0" y="552.4" width="2.9" height="2.7" class="asm"></rect>
 <rect x="896.9" y="552.4" width="2.9" height="2.7" class="asm"></rect>
-<rect x="899.8" y="552.4" width="2.9" height="2.7" class="asm"></rect>
+<rect x="899.8" y="552.4" width="2.9" height="2.7" class="c"></rect>
 <rect x="902.6" y="552.4" width="2.9" height="2.7" class="asm"></rect>
 <rect x="905.5" y="552.4" width="2.9" height="2.7" class="asm"></rect>
 <rect x="908.4" y="552.4" width="2.3" height="2.7" class="c"></rect>
@@ -7582,9 +7582,9 @@
 <rect x="896.4" y="565.8" width="2.4" height="2.7" class="c"></rect>
 <rect x="896.4" y="568.4" width="2.4" height="2.7" class="asm"></rect>
 <rect x="896.4" y="571.1" width="2.4" height="2.7" class="asm"></rect>
-<rect x="898.7" y="557.8" width="2.6" height="2.4" class="asm"></rect>
-<rect x="901.3" y="557.8" width="2.6" height="2.4" class="asm"></rect>
-<rect x="903.9" y="557.8" width="2.6" height="2.4" class="asm"></rect>
+<rect x="898.7" y="557.8" width="2.6" height="2.4" class="c"></rect>
+<rect x="901.3" y="557.8" width="2.6" height="2.4" class="c"></rect>
+<rect x="903.9" y="557.8" width="2.6" height="2.4" class="c"></rect>
 <rect x="906.5" y="557.8" width="2.6" height="2.4" class="asm"></rect>
 <rect x="909.1" y="557.8" width="1.9" height="2.4" class="c"></rect>
 <rect x="911.1" y="557.8" width="1.9" height="2.4" class="asm"></rect>
@@ -7696,7 +7696,7 @@
 <rect x="789.6" y="668.4" width="11.6" height="11.2" class="c"><title>func_0896611C 332 B, C, names left to find</title></rect>
 <rect x="789.6" y="679.7" width="11.6" height="11.1" class="c"><title>func_08962EA0 328 B, C, names left to find</title></rect>
 <rect x="789.6" y="690.8" width="11.6" height="10.7" class="c"><title>func_0896EA40 316 B, C, names left to find</title></rect>
-<rect x="789.6" y="701.4" width="11.6" height="10.6" class="asm"><title>func_08960FFC 312 B, Assembly</title></rect>
+<rect x="789.6" y="701.4" width="11.6" height="10.6" class="c"><title>func_08960FFC 312 B, C, names left to find</title></rect>
 <rect x="801.1" y="599.2" width="11.6" height="10.4" class="c"><title>func_0896285C 308 B, C, names left to find</title></rect>
 <rect x="812.7" y="599.2" width="11.3" height="10.4" class="c"><title>func_08961DD4 300 B, C, names left to find</title></rect>
 <rect x="824.0" y="599.2" width="11.3" height="10.4" class="c"><title>func_089634E8 300 B, C, names left to find</title></rect>
@@ -7948,7 +7948,7 @@
 <rect x="905.8" y="690.3" width="2.4" height="2.6" class="c"></rect>
 <rect x="908.2" y="690.3" width="2.4" height="2.6" class="c"></rect>
 <rect x="910.6" y="690.3" width="2.4" height="2.6" class="asm"></rect>
-<rect x="891.3" y="692.9" width="2.6" height="2.4" class="asm"></rect>
+<rect x="891.3" y="692.9" width="2.6" height="2.4" class="c"></rect>
 <rect x="891.3" y="695.3" width="2.6" height="2.4" class="c"></rect>
 <rect x="891.3" y="697.7" width="2.6" height="2.4" class="c"></rect>
 <rect x="891.3" y="700.0" width="2.6" height="2.4" class="c"></rect>
@@ -8287,7 +8287,7 @@
 <rect x="1016.7" y="489.2" width="4.0" height="3.1" class="c"></rect>
 <rect x="1020.8" y="470.5" width="3.3" height="3.3" class="c"></rect>
 <rect x="1020.8" y="473.8" width="3.3" height="3.3" class="c"></rect>
-<rect x="1020.8" y="477.1" width="3.3" height="3.3" class="asm"></rect>
+<rect x="1020.8" y="477.1" width="3.3" height="3.3" class="c"></rect>
 <rect x="1020.8" y="480.5" width="3.3" height="3.3" class="c"></rect>
 <rect x="1020.8" y="483.8" width="3.3" height="2.8" class="c"></rect>
 <rect x="1020.8" y="486.6" width="3.3" height="2.8" class="c"></rect>
@@ -9408,9 +9408,9 @@
 <rect x="1085.2" y="676.9" width="4.2" height="4.1" class="c"></rect>
 <rect x="1058.8" y="681.0" width="4.2" height="4.1" class="c"></rect>
 <rect x="1062.9" y="681.0" width="3.8" height="4.1" class="c"></rect>
-<rect x="1066.7" y="681.0" width="3.8" height="4.1" class="asm"></rect>
-<rect x="1070.5" y="681.0" width="3.8" height="4.1" class="asm"></rect>
-<rect x="1074.3" y="681.0" width="3.8" height="4.1" class="asm"></rect>
+<rect x="1066.7" y="681.0" width="3.8" height="4.1" class="c"></rect>
+<rect x="1070.5" y="681.0" width="3.8" height="4.1" class="c"></rect>
+<rect x="1074.3" y="681.0" width="3.8" height="4.1" class="c"></rect>
 <rect x="1078.1" y="681.0" width="3.8" height="4.1" class="c"></rect>
 <rect x="1081.9" y="681.0" width="3.8" height="4.1" class="c"></rect>
 <rect x="1085.7" y="681.0" width="3.8" height="4.1" class="c"></rect>
@@ -9437,7 +9437,7 @@
 <rect x="1066.2" y="688.8" width="3.2" height="3.9" class="asm"></rect>
 <rect x="1066.2" y="692.7" width="3.2" height="3.9" class="asm"></rect>
 <rect x="1066.2" y="696.5" width="3.2" height="3.9" class="asm"></rect>
-<rect x="1066.2" y="700.4" width="3.2" height="3.9" class="asm"></rect>
+<rect x="1066.2" y="700.4" width="3.2" height="3.9" class="c"></rect>
 <rect x="1066.2" y="704.3" width="3.2" height="3.9" class="c"></rect>
 <rect x="1066.2" y="708.1" width="3.2" height="3.9" class="c"></rect>
 <rect x="1069.4" y="688.8" width="3.7" height="3.0" class="c"></rect>
@@ -9461,7 +9461,7 @@
 <rect x="1069.4" y="709.1" width="2.7" height="2.9" class="c"></rect>
 <rect x="1072.1" y="694.7" width="3.0" height="2.6" class="c"></rect>
 <rect x="1075.1" y="694.7" width="2.4" height="2.6" class="c"></rect>
-<rect x="1077.5" y="694.7" width="2.4" height="2.6" class="asm"></rect>
+<rect x="1077.5" y="694.7" width="2.4" height="2.6" class="c"></rect>
 <rect x="1079.9" y="694.7" width="2.4" height="2.6" class="asm"></rect>
 <rect x="1082.3" y="694.7" width="2.4" height="2.6" class="c"></rect>
 <rect x="1084.7" y="694.7" width="2.4" height="2.6" class="c"></rect>
@@ -9641,7 +9641,7 @@
 <rect x="1154.1" y="606.9" width="4.5" height="4.9" class="c"></rect>
 <rect x="1158.6" y="606.9" width="4.5" height="4.9" class="c"></rect>
 <rect x="1163.1" y="606.9" width="4.5" height="4.9" class="asm"></rect>
-<rect x="1167.5" y="606.9" width="4.5" height="4.9" class="asm"></rect>
+<rect x="1167.5" y="606.9" width="4.5" height="4.9" class="c"></rect>
 <rect x="1149.7" y="611.8" width="4.6" height="4.8" class="asm"></rect>
 <rect x="1149.7" y="616.6" width="4.6" height="4.5" class="c"></rect>
 <rect x="1149.7" y="621.0" width="4.6" height="4.5" class="asm"></rect>
@@ -9816,11 +9816,11 @@
 <rect x="1168.4" y="700.7" width="3.6" height="2.6" class="c"></rect>
 <rect x="1164.3" y="703.3" width="2.6" height="3.0" class="c"></rect>
 <rect x="1166.8" y="703.3" width="2.6" height="3.0" class="asm"></rect>
-<rect x="1169.4" y="703.3" width="2.6" height="3.0" class="asm"></rect>
+<rect x="1169.4" y="703.3" width="2.6" height="3.0" class="c"></rect>
 <rect x="1164.3" y="706.3" width="2.5" height="1.9" class="c"></rect>
 <rect x="1164.3" y="708.2" width="2.5" height="1.9" class="c"></rect>
 <rect x="1164.3" y="710.1" width="2.5" height="1.9" class="c"></rect>
-<rect x="1166.7" y="706.3" width="2.3" height="2.1" class="asm"></rect>
+<rect x="1166.7" y="706.3" width="2.3" height="2.1" class="c"></rect>
 <rect x="1169.0" y="706.3" width="1.5" height="2.1" class="c"></rect>
 <rect x="1170.5" y="706.3" width="1.5" height="2.1" class="c"></rect>
 <rect x="1166.7" y="708.4" width="1.8" height="1.8" class="c"></rect>
@@ -9883,8 +9883,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="776.66" height="30" fill="#3fa35a"/>
-<rect x="804.66" y="746" width="247.87" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="778.65" height="30" fill="#3fa35a"/>
+<rect x="806.65" y="746" width="245.88" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>
