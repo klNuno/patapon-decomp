@@ -3,7 +3,7 @@
 u32 *func_088147A4(s32 *arg0);
 void func_088147E0(u32 *arg0);
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 s32 func_0882C250(s32);
 void func_0882BCA0(s32, u32 **, s32 *, s32);
 

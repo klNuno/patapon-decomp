@@ -59,7 +59,7 @@ typedef struct {
 } E;
 
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 s32 func_08814CF4(s32);
 void func_088155BC(s32);
 f32 func_08855060(void *, void *);

@@ -3,7 +3,7 @@
 extern void func_0881587C(s32, s32);
 extern void func_08814BB4(s32);
 extern void func_08815C6C(s32);
-extern s32 func_08814C0C(s32);
+extern void func_08814C0C(s32);
 extern void func_08858024(s32);
 extern void func_088576F8(void);
 

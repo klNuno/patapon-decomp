@@ -37,7 +37,7 @@ typedef struct {
 
 void func_088145A0(f32, f32);
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_088157E8(s32, s32);
 void func_08815814(s32, s32);
 void func_0881587C(s32, s32);

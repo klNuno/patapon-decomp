@@ -16,7 +16,7 @@ typedef struct S {
     E *unk_68;
 } S;
 
-extern s32 func_08814C0C(s32);
+extern void func_08814C0C(s32);
 void func_08813E98(s32);
 void func_08814BB4(s32);
 void func_088157E8(s32, s32);

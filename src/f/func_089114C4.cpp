@@ -31,7 +31,7 @@ extern u8 D_08AD8650[];
 void func_0890C2AC(void *);
 void func_0890D438(void *);
 void func_0886575C(s32, s32, s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08911624(V_089114C4 *, s32, M_089114C4 *);
 s32 func_0890D058(s32);
 void func_08865870(void);

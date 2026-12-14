@@ -4,17 +4,17 @@ A matching decompilation of **Patapon** (PlayStation Portable, Pyramid and SCE J
 
 ## At a glance
 
-- **9,043 of 9,786 game functions in C** (92.4 %), **76.44 % of game code bytes** (1,313,240 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
+- **9,072 of 9,786 game functions in C** (92.7 %), **76.71 % of game code bytes** (1,317,732 of 1,717,912). `make check` compares the SHA-1 of the rebuilt `BOOT.BIN` with the retail one in [config/UCES-00995/BOOT.BIN.sha1](config/UCES-00995/BOOT.BIN.sha1).
 - **11,099 functions in `BOOT.BIN`**, a plain ELF of 2,381,348 bytes that needs no decryption: 9,786 of the game and 1,313 in Sony's libraries.
 - **Two compilers, measured on the game's own functions**: Metrowerks CodeWarrior for PSP, `mwccpsp` 3.0.1 build 219 at `-O4,p`, for almost all of it; builds 180 to 219 give the same code, 121 to 151 do not. A text conversion library (UTF-8, UTF-16 and Shift JIS, 0x088B2934-0x088B36AB) was built by Sony's psp-gcc 3.3.3 (kit 1.7.1) at `-O3 -G0`, like the graphics library block at 0x0881xxxx and small helpers spread over the game's range ( 0x08828F64, 0x08853Exx, 0x0893D0xx, the GIM image block at 0x088C6688, the gzip code at 0x089D7xxx), some of them at `-O2`.
-- **6,523 C and 2,393 C++ units** in `src/f/` and **127 psp-gcc C units** in `src/gcc/`, one file per unit, named after its first function.
+- **6,523 C and 2,393 C++ units** in `src/f/` and **156 psp-gcc C units** in `src/gcc/`, one file per unit, named after its first function.
 - **44 findings** in [docs/discoveries.md](docs/discoveries.md), read in the code or measured on the disc files (there is no emulator run yet), and **65 open questions** about the three games in [docs/mysteries.md](docs/mysteries.md), none answered yet.
 
 ## Progress
 
 [![Progress map: one rectangle per function of BOOT.BIN, sized by its code bytes](docs/progress/treemap.svg)](docs/progress/treemap.svg)
 
-One rectangle per game function, sized by its code bytes and grouped by 64 KB of address. Grey is still assembly. Mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`). Light green is C where every name is ours: no function has reached it yet, and `progress.json` still counts 30,261 `unk_` fields, 16,534 m2c names, 4,901 `D_` globals and 17,820 `func_` calls in the C. Open the map to hover each function. [docs/progress/progress.json](docs/progress/progress.json) holds the totals and one row per C function under `c_functions` (columns named in `c_columns`); `tools/progress_map.py` regenerates both after a green `make check`.
+One rectangle per game function, sized by its code bytes and grouped by 64 KB of address. Grey is still assembly. Mid green is matching C whose body still uses names we did not choose (`unk_` fields, m2c locals, `D_` globals, calls to `func_`). Light green is C where every name is ours: no function has reached it yet, and `progress.json` still counts 30,327 `unk_` fields, 16,611 m2c names, 4,925 `D_` globals and 17,830 `func_` calls in the C. Open the map to hover each function. [docs/progress/progress.json](docs/progress/progress.json) holds the totals and one row per C function under `c_functions` (columns named in `c_columns`); `tools/progress_map.py` regenerates both after a green `make check`.
 
 The bar under the map is the whole executable's code. About 10 % of it is Sony's libraries: 1,313 functions and 196,584 bytes in 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF. They were built with another compiler than the game's, they stay in assembly, and they are not part of Patapon's own figures above.
 

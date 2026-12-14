@@ -2,7 +2,7 @@
 
 extern "C" {
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 extern void func_089693C0(char *);
 
 struct L {

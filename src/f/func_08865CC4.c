@@ -10,7 +10,7 @@ extern char D_089DD024[], D_089DD02C[];
 extern E_088C11CC D_089F8BB8[];
 extern B D_089F8CA8[];
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08815514(s32);
 void func_088155E4(s32);
 void func_0881F120(void *, void *, s32);

@@ -51,7 +51,7 @@ extern char D_08A04000[];
 extern char D_08A04018[];
 extern char D_08A0402C[];
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08815A6C(void);
 void func_08855354(char *);
 void func_08858F88(void *, s32, s32, const char *, ...);

@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_088BA020(void *);
 void func_088BB914(void *);
 void func_0891E000(char *);

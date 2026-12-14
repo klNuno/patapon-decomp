@@ -15,7 +15,7 @@ typedef struct Obj_0895CE84 {
 
 void func_0895CF0C(Obj_0895CE84 *);
 s32 sceKernelDeleteEventFlag(s32);
-void func_0881762C(s32, s32, s32);
+s32 func_0881762C(s32, void *, void *);
 
 void func_0895CE84(Obj_0895CE84 *arg0) {
     s32 *p;

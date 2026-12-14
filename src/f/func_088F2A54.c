@@ -23,7 +23,7 @@ typedef struct {
     Vec2 unk_6C0, unk_6C8;
 } Obj;
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814BB4(s32);
 void func_088154E8(s32, s32);
 void func_0886575C(s32, s32, s32);

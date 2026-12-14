@@ -29,7 +29,7 @@ extern f32 D_08A09F70[];
 extern f32 D_08A09F78[];
 extern f32 D_08A09F80[];
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08855354(char *);
 L_089D38F0 *func_08864A30(L_089D38F0 *);
 L_089D38F0 *func_08864A68(L_089D38F0 *, s16);

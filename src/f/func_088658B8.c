@@ -12,7 +12,7 @@ extern V D_089F8C38[];
 extern V D_089F8C40[];
 extern s32 D_089F8C50[];
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814E2C(s32, u32, s32, char *, u8 *);
 void func_088159A8(s32, s32, s32, s32, void *);
 void func_08815A6C(void);

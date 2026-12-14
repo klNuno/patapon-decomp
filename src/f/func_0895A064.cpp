@@ -7,7 +7,7 @@ struct S;
 
 L *func_08864A30(L *);
 L *func_08864A68(L *, s16);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814BB4(s32);
 char *func_08864E80(char *, char *);
 void func_088664DC(M_088E5458 *, void *, s32);

@@ -37,7 +37,7 @@ extern f32 D_089E79F4[];
 extern f32 D_089E7B20[];
 
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_088651A4(void *, Matrix_08934C38 *, void *, s32, s32);
 void func_0886575C(s32, s32, s32);
 void func_08865870(void);

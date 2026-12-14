@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08815C6C(s32);
 extern void (*D_089F9B40[])(void *, s32);
 

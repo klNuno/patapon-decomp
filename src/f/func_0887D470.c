@@ -71,7 +71,7 @@ extern char *D_089F98A4[];
 extern char *D_089F9874[];
 extern s32 D_089DDC38[];
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_0881F5C0(void *, s32, s32);
 void func_08858F88(T *, s32, s32, const char *, ...);
 void func_088651A4(void *, M *, void *, s32, s32);

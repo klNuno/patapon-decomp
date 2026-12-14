@@ -90,7 +90,7 @@ struct T {
 };
 
 extern void *D_08AD8DD8[];
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_088649A4(s32 *);
 void func_088649D8(s32 *, s32);
 extern int func_08864FC0(s32);

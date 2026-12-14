@@ -22,7 +22,7 @@ extern f32 D_08A04298[];
 extern f32 D_08A0429C[];
 extern char D_089E9494[];
 extern char D_089E949C[];
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814E2C(s32, u32, s32, char *, u8 *);
 void func_0886575C(Unk *, s32, s32);
 extern s32 func_08865870(void);

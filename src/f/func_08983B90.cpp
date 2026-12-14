@@ -31,7 +31,7 @@ typedef struct {
     f32 unk_3DA8;
 } S;
 
-extern s32 func_08814C0C(s32);
+extern void func_08814C0C(s32);
 void func_08814BB4(s32);
 void func_08815320(s32);
 void func_088154E8(s32, s32);

@@ -49,8 +49,8 @@ GCC_KIT   ?= psp-gcc-1.7.1
 GCC_CC1   := tools/bin/i386-run $(firstword $(wildcard tools/compilers/$(GCC_KIT)/lib/gcc-lib/psp/*/cc1))
 GCCFLAGS  ?= -quiet -nostdinc -Iinclude -O3 -G0
 # Units whose code needs another level than their compiler's default, measured function by function: two float helpers
-# at 0x0893D0D4 are Metrowerks at -O2 (-O4,p fills the jr ra delay slot), and eight psp-gcc units (two at 0x08828F64, two in
-# the GIM image block at 0x088C6688, four in the graphics and C library blocks at 0x0881xxxx) are GCC at -O2.
+# at 0x0893D0D4 are Metrowerks at -O2 (-O4,p fills the jr ra delay slot), and nine psp-gcc units (two at 0x08828F64, two in
+# the GIM image block at 0x088C6688, five in the graphics and C library blocks at 0x0881xxxx) are GCC at -O2.
 MWCCFLAGS_func_0893D0D4 := -O2,p
 MWCCFLAGS_func_0893D0F0 := -O2,p
 GCCFLAGS_func_08828F64 := -O2
@@ -61,6 +61,7 @@ GCCFLAGS_func_0881AD24 := -O2
 GCCFLAGS_func_0881CB10 := -O2
 GCCFLAGS_func_0881E218 := -O2
 GCCFLAGS_func_0881E2C4 := -O2
+GCCFLAGS_func_0881CB68 := -O2
 GCC_STRIP := -R .reginfo -R .pdr -R .comment -R .gnu.attributes -R .MIPS.abiflags -R .mdebug.eabi32 -R .gcc_compiled_long32
 LDSCRIPT := $(BUILD)/boot.ld
 UNDEF    := $(BUILD)/undefined_syms_auto.txt $(BUILD)/undefined_funcs_auto.txt

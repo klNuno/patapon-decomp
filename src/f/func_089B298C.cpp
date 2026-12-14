@@ -52,7 +52,7 @@ typedef struct {
 } T_089B298C;
 
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08855354(M_089B298C *);
 void func_088651A4(void *, M_089B298C *, void *, s32, s32);
 

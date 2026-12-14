@@ -15,7 +15,7 @@ void func_08864A30(L_0893CEA8 *);
 void func_08864A68(L_0893CEA8 *, s32);
 void func_0891E000(char *);
 void func_0891E048(char *);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814BB4(s32);
 void func_088BB7FC(void *);
 

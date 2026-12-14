@@ -22,7 +22,7 @@ void func_088576F8(void);
 void func_08858F88(void *, s32, s32, void *);
 void func_08864A30(L_0893CEA8 *);
 void func_088155E4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814BB4(s32);
 extern s32 func_088581B0(s32);
 void func_08857B68(V *);

@@ -13,7 +13,7 @@ typedef struct {
 } S_0886615C;
 
 void func_08814BB4(s32);
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_088154A8(s32);
 void func_0881587C(s32, s32);
 void func_08857754(void);

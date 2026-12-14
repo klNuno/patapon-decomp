@@ -24,7 +24,7 @@ typedef struct {
 } S;
 
 s32 func_088148F0(s32, s32);
-void func_088140CC(void);
+s32 func_088140CC(void);
 void func_0885A43C(s32 *);
 s32 sceDisplayGetVcount(void);
 s32 sceDisplayWaitVblankStartCB(void);

@@ -1,5 +1,5 @@
 #include "common.h"
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08815D9C(s32, s32, s32, s32, s32);
 void func_088154E8(s32, s32);
 

@@ -17,7 +17,7 @@ typedef struct {
     u8 unk_334;
 } S;
 
-s32 func_08814C0C(s32);
+void func_08814C0C(s32);
 void func_08814E2C(s32, u32, s32, char *, u8 *);
 void func_0881F120(void *, void *, u32);
 void func_0881F5C0(void *, s32, s32);
