@@ -6,13 +6,13 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · da6b752e + edits · 9,786 game functions, 1,717,912 code bytes</text>
-<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">76.3% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,968 of 9,786 functions are C</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 3b1c26fd + edits · 9,786 game functions, 1,717,912 code bytes</text>
+<text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">76.4% in C · 0.0% read</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">9,043 of 9,786 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
-<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 23.7%</text>
+<text x="47" y="103" font-size="14" fill="#f0efec">Assembly 23.6%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
-<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 76.3%</text>
+<text x="198.39999999999998" y="103" font-size="14" fill="#f0efec">C, names left to find 76.4%</text>
 <rect x="429.59999999999997" y="92" width="12" height="12" rx="2" fill="#8fe0a0"/>
 <text x="448.59999999999997" y="103" font-size="14" fill="#f0efec">Read: every name ours 0.0%</text>
 <rect x="28.0" y="124.0" width="31.1" height="56.3" class="asm"><title>func_0899B900 4464 B, Assembly</title></rect>
@@ -3333,14 +3333,14 @@
 <rect x="535.5" y="404.9" width="2.4" height="2.6" class="c"></rect>
 <rect x="535.5" y="407.6" width="2.4" height="2.6" class="c"></rect>
 <rect x="535.5" y="410.2" width="2.4" height="2.6" class="c"></rect>
-<rect x="535.5" y="412.9" width="2.4" height="2.6" class="asm"></rect>
-<rect x="535.5" y="415.5" width="2.4" height="2.6" class="asm"></rect>
-<rect x="537.9" y="399.6" width="2.4" height="2.7" class="asm"></rect>
-<rect x="540.2" y="399.6" width="2.4" height="2.7" class="asm"></rect>
-<rect x="542.6" y="399.6" width="2.4" height="2.7" class="asm"></rect>
-<rect x="545.0" y="399.6" width="2.4" height="2.7" class="asm"></rect>
-<rect x="547.3" y="399.6" width="2.4" height="2.7" class="asm"></rect>
-<rect x="549.7" y="399.6" width="2.4" height="2.7" class="asm"></rect>
+<rect x="535.5" y="412.9" width="2.4" height="2.6" class="c"></rect>
+<rect x="535.5" y="415.5" width="2.4" height="2.6" class="c"></rect>
+<rect x="537.9" y="399.6" width="2.4" height="2.7" class="c"></rect>
+<rect x="540.2" y="399.6" width="2.4" height="2.7" class="c"></rect>
+<rect x="542.6" y="399.6" width="2.4" height="2.7" class="c"></rect>
+<rect x="545.0" y="399.6" width="2.4" height="2.7" class="c"></rect>
+<rect x="547.3" y="399.6" width="2.4" height="2.7" class="c"></rect>
+<rect x="549.7" y="399.6" width="2.4" height="2.7" class="c"></rect>
 <rect x="552.0" y="399.6" width="2.4" height="2.7" class="c"></rect>
 <rect x="537.9" y="402.3" width="2.3" height="2.8" class="c"></rect>
 <rect x="537.9" y="405.0" width="2.3" height="2.8" class="c"></rect>
@@ -3351,13 +3351,13 @@
 <rect x="540.2" y="402.3" width="2.0" height="2.3" class="c"></rect>
 <rect x="542.2" y="402.3" width="2.0" height="2.3" class="c"></rect>
 <rect x="544.2" y="402.3" width="2.0" height="2.3" class="c"></rect>
-<rect x="546.3" y="402.3" width="2.0" height="2.3" class="asm"></rect>
-<rect x="548.3" y="402.3" width="2.0" height="2.3" class="asm"></rect>
-<rect x="550.3" y="402.3" width="2.0" height="2.3" class="asm"></rect>
-<rect x="552.4" y="402.3" width="2.0" height="2.3" class="asm"></rect>
-<rect x="540.2" y="404.6" width="2.1" height="2.3" class="asm"></rect>
-<rect x="540.2" y="406.9" width="2.1" height="2.3" class="asm"></rect>
-<rect x="540.2" y="409.1" width="2.1" height="2.3" class="asm"></rect>
+<rect x="546.3" y="402.3" width="2.0" height="2.3" class="c"></rect>
+<rect x="548.3" y="402.3" width="2.0" height="2.3" class="c"></rect>
+<rect x="550.3" y="402.3" width="2.0" height="2.3" class="c"></rect>
+<rect x="552.4" y="402.3" width="2.0" height="2.3" class="c"></rect>
+<rect x="540.2" y="404.6" width="2.1" height="2.3" class="c"></rect>
+<rect x="540.2" y="406.9" width="2.1" height="2.3" class="c"></rect>
+<rect x="540.2" y="409.1" width="2.1" height="2.3" class="c"></rect>
 <rect x="540.2" y="411.4" width="2.1" height="2.3" class="c"></rect>
 <rect x="540.2" y="413.6" width="2.1" height="2.3" class="c"></rect>
 <rect x="540.2" y="415.9" width="2.1" height="2.3" class="c"></rect>
@@ -7330,11 +7330,11 @@
 <rect x="846.1" y="519.6" width="5.7" height="6.3" class="asm"></rect>
 <rect x="846.1" y="525.9" width="5.7" height="6.0" class="c"></rect>
 <rect x="846.1" y="531.9" width="5.7" height="6.0" class="asm"></rect>
-<rect x="846.1" y="537.9" width="5.7" height="6.0" class="asm"></rect>
+<rect x="846.1" y="537.9" width="5.7" height="6.0" class="c"></rect>
 <rect x="846.1" y="544.0" width="5.7" height="6.0" class="asm"></rect>
 <rect x="846.1" y="550.0" width="5.7" height="6.0" class="asm"></rect>
-<rect x="846.1" y="556.0" width="5.7" height="6.0" class="asm"></rect>
-<rect x="846.1" y="562.0" width="5.7" height="6.0" class="asm"></rect>
+<rect x="846.1" y="556.0" width="5.7" height="6.0" class="c"></rect>
+<rect x="846.1" y="562.0" width="5.7" height="6.0" class="c"></rect>
 <rect x="846.1" y="568.0" width="5.7" height="5.7" class="c"></rect>
 <rect x="851.8" y="507.1" width="5.8" height="5.6" class="c"></rect>
 <rect x="857.7" y="507.1" width="5.8" height="5.6" class="asm"></rect>
@@ -7342,7 +7342,7 @@
 <rect x="869.3" y="507.1" width="5.8" height="5.6" class="asm"></rect>
 <rect x="875.2" y="507.1" width="5.6" height="5.6" class="asm"></rect>
 <rect x="880.7" y="507.1" width="5.6" height="5.6" class="asm"></rect>
-<rect x="886.3" y="507.1" width="5.6" height="5.6" class="asm"></rect>
+<rect x="886.3" y="507.1" width="5.6" height="5.6" class="c"></rect>
 <rect x="891.9" y="507.1" width="5.3" height="5.6" class="c"></rect>
 <rect x="897.2" y="507.1" width="5.3" height="5.6" class="c"></rect>
 <rect x="902.4" y="507.1" width="5.3" height="5.6" class="c"></rect>
@@ -7364,30 +7364,30 @@
 <rect x="867.8" y="512.7" width="5.1" height="5.3" class="c"></rect>
 <rect x="872.9" y="512.7" width="5.1" height="5.3" class="c"></rect>
 <rect x="877.9" y="512.7" width="5.1" height="5.3" class="c"></rect>
-<rect x="883.0" y="512.7" width="5.1" height="5.3" class="asm"></rect>
+<rect x="883.0" y="512.7" width="5.1" height="5.3" class="c"></rect>
 <rect x="888.0" y="512.7" width="5.1" height="5.3" class="asm"></rect>
-<rect x="893.1" y="512.7" width="5.1" height="5.3" class="asm"></rect>
+<rect x="893.1" y="512.7" width="5.1" height="5.3" class="c"></rect>
 <rect x="898.2" y="512.7" width="5.1" height="5.3" class="asm"></rect>
-<rect x="903.2" y="512.7" width="5.1" height="5.3" class="asm"></rect>
+<rect x="903.2" y="512.7" width="5.1" height="5.3" class="c"></rect>
 <rect x="908.3" y="512.7" width="4.8" height="5.3" class="c"></rect>
 <rect x="857.4" y="518.0" width="5.2" height="4.8" class="c"></rect>
 <rect x="862.6" y="518.0" width="5.2" height="4.8" class="c"></rect>
 <rect x="867.8" y="518.0" width="5.2" height="4.8" class="asm"></rect>
 <rect x="873.0" y="518.0" width="5.2" height="4.8" class="asm"></rect>
-<rect x="878.2" y="518.0" width="5.2" height="4.8" class="asm"></rect>
+<rect x="878.2" y="518.0" width="5.2" height="4.8" class="c"></rect>
 <rect x="883.4" y="518.0" width="5.2" height="4.8" class="asm"></rect>
 <rect x="888.6" y="518.0" width="4.9" height="4.8" class="c"></rect>
 <rect x="893.5" y="518.0" width="4.9" height="4.8" class="c"></rect>
-<rect x="898.4" y="518.0" width="4.9" height="4.8" class="asm"></rect>
-<rect x="903.3" y="518.0" width="4.9" height="4.8" class="asm"></rect>
-<rect x="908.1" y="518.0" width="4.9" height="4.8" class="asm"></rect>
-<rect x="857.4" y="522.8" width="5.1" height="4.6" class="asm"></rect>
-<rect x="857.4" y="527.4" width="5.1" height="4.6" class="asm"></rect>
-<rect x="857.4" y="532.0" width="5.1" height="4.6" class="asm"></rect>
-<rect x="857.4" y="536.7" width="5.1" height="4.6" class="asm"></rect>
-<rect x="857.4" y="541.3" width="5.1" height="4.6" class="asm"></rect>
-<rect x="857.4" y="545.9" width="5.1" height="4.6" class="asm"></rect>
-<rect x="857.4" y="550.6" width="5.1" height="4.6" class="asm"></rect>
+<rect x="898.4" y="518.0" width="4.9" height="4.8" class="c"></rect>
+<rect x="903.3" y="518.0" width="4.9" height="4.8" class="c"></rect>
+<rect x="908.1" y="518.0" width="4.9" height="4.8" class="c"></rect>
+<rect x="857.4" y="522.8" width="5.1" height="4.6" class="c"></rect>
+<rect x="857.4" y="527.4" width="5.1" height="4.6" class="c"></rect>
+<rect x="857.4" y="532.0" width="5.1" height="4.6" class="c"></rect>
+<rect x="857.4" y="536.7" width="5.1" height="4.6" class="c"></rect>
+<rect x="857.4" y="541.3" width="5.1" height="4.6" class="c"></rect>
+<rect x="857.4" y="545.9" width="5.1" height="4.6" class="c"></rect>
+<rect x="857.4" y="550.6" width="5.1" height="4.6" class="c"></rect>
 <rect x="857.4" y="555.2" width="5.1" height="4.6" class="asm"></rect>
 <rect x="857.4" y="559.9" width="5.1" height="4.6" class="asm"></rect>
 <rect x="857.4" y="564.5" width="5.1" height="4.6" class="asm"></rect>
@@ -7399,29 +7399,29 @@
 <rect x="881.2" y="522.8" width="4.6" height="4.8" class="c"></rect>
 <rect x="885.8" y="522.8" width="4.6" height="4.8" class="asm"></rect>
 <rect x="890.4" y="522.8" width="4.6" height="4.8" class="c"></rect>
-<rect x="895.0" y="522.8" width="4.6" height="4.8" class="asm"></rect>
-<rect x="899.6" y="522.8" width="4.6" height="4.8" class="asm"></rect>
+<rect x="895.0" y="522.8" width="4.6" height="4.8" class="c"></rect>
+<rect x="899.6" y="522.8" width="4.6" height="4.8" class="c"></rect>
 <rect x="904.2" y="522.8" width="4.6" height="4.8" class="asm"></rect>
-<rect x="908.8" y="522.8" width="4.3" height="4.8" class="asm"></rect>
-<rect x="862.5" y="527.6" width="4.4" height="4.7" class="asm"></rect>
-<rect x="862.5" y="532.2" width="4.4" height="4.7" class="asm"></rect>
+<rect x="908.8" y="522.8" width="4.3" height="4.8" class="c"></rect>
+<rect x="862.5" y="527.6" width="4.4" height="4.7" class="c"></rect>
+<rect x="862.5" y="532.2" width="4.4" height="4.7" class="c"></rect>
 <rect x="862.5" y="536.9" width="4.4" height="4.7" class="asm"></rect>
 <rect x="862.5" y="541.5" width="4.4" height="4.3" class="asm"></rect>
-<rect x="862.5" y="545.8" width="4.4" height="4.3" class="asm"></rect>
+<rect x="862.5" y="545.8" width="4.4" height="4.3" class="c"></rect>
 <rect x="862.5" y="550.1" width="4.4" height="3.9" class="c"></rect>
 <rect x="862.5" y="554.1" width="4.4" height="3.9" class="c"></rect>
 <rect x="862.5" y="558.0" width="4.4" height="3.9" class="c"></rect>
-<rect x="862.5" y="561.9" width="4.4" height="3.9" class="asm"></rect>
-<rect x="862.5" y="565.9" width="4.4" height="3.9" class="asm"></rect>
-<rect x="862.5" y="569.8" width="4.4" height="3.9" class="asm"></rect>
-<rect x="866.9" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="871.1" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="875.3" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="879.5" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="883.7" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="887.9" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="892.0" y="527.6" width="4.2" height="4.1" class="asm"></rect>
-<rect x="896.2" y="527.6" width="4.2" height="4.1" class="asm"></rect>
+<rect x="862.5" y="561.9" width="4.4" height="3.9" class="c"></rect>
+<rect x="862.5" y="565.9" width="4.4" height="3.9" class="c"></rect>
+<rect x="862.5" y="569.8" width="4.4" height="3.9" class="c"></rect>
+<rect x="866.9" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="871.1" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="875.3" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="879.5" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="883.7" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="887.9" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="892.0" y="527.6" width="4.2" height="4.1" class="c"></rect>
+<rect x="896.2" y="527.6" width="4.2" height="4.1" class="c"></rect>
 <rect x="900.4" y="527.6" width="4.2" height="4.1" class="asm"></rect>
 <rect x="904.6" y="527.6" width="4.2" height="4.1" class="asm"></rect>
 <rect x="908.8" y="527.6" width="4.2" height="4.1" class="asm"></rect>
@@ -7432,15 +7432,15 @@
 <rect x="866.9" y="547.0" width="4.1" height="3.8" class="c"></rect>
 <rect x="866.9" y="550.8" width="4.1" height="3.8" class="c"></rect>
 <rect x="866.9" y="554.6" width="4.1" height="3.8" class="c"></rect>
-<rect x="866.9" y="558.4" width="4.1" height="3.8" class="asm"></rect>
-<rect x="866.9" y="562.3" width="4.1" height="3.8" class="asm"></rect>
-<rect x="866.9" y="566.1" width="4.1" height="3.8" class="asm"></rect>
-<rect x="866.9" y="569.9" width="4.1" height="3.8" class="asm"></rect>
-<rect x="871.0" y="531.7" width="4.0" height="3.9" class="asm"></rect>
-<rect x="874.9" y="531.7" width="4.0" height="3.9" class="asm"></rect>
-<rect x="878.9" y="531.7" width="4.0" height="3.9" class="asm"></rect>
+<rect x="866.9" y="558.4" width="4.1" height="3.8" class="c"></rect>
+<rect x="866.9" y="562.3" width="4.1" height="3.8" class="c"></rect>
+<rect x="866.9" y="566.1" width="4.1" height="3.8" class="c"></rect>
+<rect x="866.9" y="569.9" width="4.1" height="3.8" class="c"></rect>
+<rect x="871.0" y="531.7" width="4.0" height="3.9" class="c"></rect>
+<rect x="874.9" y="531.7" width="4.0" height="3.9" class="c"></rect>
+<rect x="878.9" y="531.7" width="4.0" height="3.9" class="c"></rect>
 <rect x="882.9" y="531.7" width="4.0" height="3.9" class="asm"></rect>
-<rect x="886.8" y="531.7" width="4.0" height="3.9" class="asm"></rect>
+<rect x="886.8" y="531.7" width="4.0" height="3.9" class="c"></rect>
 <rect x="890.8" y="531.7" width="4.0" height="3.9" class="asm"></rect>
 <rect x="894.8" y="531.7" width="4.0" height="3.9" class="asm"></rect>
 <rect x="898.7" y="531.7" width="3.6" height="3.9" class="c"></rect>
@@ -7452,7 +7452,7 @@
 <rect x="871.0" y="543.3" width="3.7" height="3.9" class="c"></rect>
 <rect x="871.0" y="547.2" width="3.7" height="3.9" class="c"></rect>
 <rect x="871.0" y="551.0" width="3.7" height="3.9" class="c"></rect>
-<rect x="871.0" y="554.9" width="3.7" height="3.9" class="asm"></rect>
+<rect x="871.0" y="554.9" width="3.7" height="3.9" class="c"></rect>
 <rect x="871.0" y="558.8" width="3.7" height="3.9" class="c"></rect>
 <rect x="871.0" y="562.6" width="3.7" height="3.9" class="c"></rect>
 <rect x="871.0" y="566.5" width="3.7" height="3.9" class="asm"></rect>
@@ -7475,8 +7475,8 @@
 <rect x="892.1" y="535.6" width="3.5" height="3.6" class="c"></rect>
 <rect x="895.6" y="535.6" width="3.5" height="3.6" class="c"></rect>
 <rect x="899.1" y="535.6" width="3.5" height="3.6" class="c"></rect>
-<rect x="902.6" y="535.6" width="3.5" height="3.6" class="asm"></rect>
-<rect x="906.1" y="535.6" width="3.5" height="3.6" class="asm"></rect>
+<rect x="902.6" y="535.6" width="3.5" height="3.6" class="c"></rect>
+<rect x="906.1" y="535.6" width="3.5" height="3.6" class="c"></rect>
 <rect x="909.5" y="535.6" width="3.5" height="3.6" class="asm"></rect>
 <rect x="878.2" y="539.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="878.2" y="542.7" width="3.2" height="3.5" class="c"></rect>
@@ -7525,24 +7525,24 @@
 <rect x="884.6" y="566.9" width="3.2" height="3.5" class="c"></rect>
 <rect x="884.6" y="570.3" width="3.2" height="3.5" class="c"></rect>
 <rect x="887.8" y="546.2" width="3.2" height="3.5" class="c"></rect>
-<rect x="890.9" y="546.2" width="3.2" height="3.5" class="asm"></rect>
-<rect x="894.1" y="546.2" width="3.2" height="3.5" class="asm"></rect>
-<rect x="897.2" y="546.2" width="3.2" height="3.5" class="asm"></rect>
+<rect x="890.9" y="546.2" width="3.2" height="3.5" class="c"></rect>
+<rect x="894.1" y="546.2" width="3.2" height="3.5" class="c"></rect>
+<rect x="897.2" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="900.4" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="903.5" y="546.2" width="3.2" height="3.5" class="c"></rect>
-<rect x="906.7" y="546.2" width="3.2" height="3.5" class="asm"></rect>
+<rect x="906.7" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="909.9" y="546.2" width="3.2" height="3.5" class="c"></rect>
 <rect x="887.8" y="549.6" width="3.3" height="3.3" class="asm"></rect>
 <rect x="887.8" y="552.9" width="3.3" height="3.3" class="asm"></rect>
-<rect x="887.8" y="556.2" width="3.3" height="3.3" class="asm"></rect>
+<rect x="887.8" y="556.2" width="3.3" height="3.3" class="c"></rect>
 <rect x="887.8" y="559.6" width="3.3" height="2.8" class="c"></rect>
 <rect x="887.8" y="562.4" width="3.3" height="2.8" class="c"></rect>
 <rect x="887.8" y="565.2" width="3.3" height="2.8" class="c"></rect>
 <rect x="887.8" y="568.1" width="3.3" height="2.8" class="c"></rect>
-<rect x="887.8" y="570.9" width="3.3" height="2.8" class="asm"></rect>
+<rect x="887.8" y="570.9" width="3.3" height="2.8" class="c"></rect>
 <rect x="891.1" y="549.6" width="3.4" height="2.8" class="asm"></rect>
-<rect x="894.5" y="549.6" width="3.4" height="2.8" class="asm"></rect>
-<rect x="897.8" y="549.6" width="3.4" height="2.8" class="asm"></rect>
+<rect x="894.5" y="549.6" width="3.4" height="2.8" class="c"></rect>
+<rect x="897.8" y="549.6" width="3.4" height="2.8" class="c"></rect>
 <rect x="901.2" y="549.6" width="3.4" height="2.8" class="c"></rect>
 <rect x="904.6" y="549.6" width="2.8" height="2.8" class="c"></rect>
 <rect x="907.4" y="549.6" width="2.8" height="2.8" class="c"></rect>
@@ -7556,7 +7556,7 @@
 <rect x="891.1" y="568.4" width="2.9" height="2.7" class="c"></rect>
 <rect x="891.1" y="571.1" width="2.9" height="2.7" class="c"></rect>
 <rect x="894.0" y="552.4" width="2.9" height="2.7" class="asm"></rect>
-<rect x="896.9" y="552.4" width="2.9" height="2.7" class="asm"></rect>
+<rect x="896.9" y="552.4" width="2.9" height="2.7" class="c"></rect>
 <rect x="899.8" y="552.4" width="2.9" height="2.7" class="c"></rect>
 <rect x="902.6" y="552.4" width="2.9" height="2.7" class="asm"></rect>
 <rect x="905.5" y="552.4" width="2.9" height="2.7" class="asm"></rect>
@@ -7580,21 +7580,21 @@
 <rect x="896.4" y="560.4" width="2.4" height="2.7" class="c"></rect>
 <rect x="896.4" y="563.1" width="2.4" height="2.7" class="c"></rect>
 <rect x="896.4" y="565.8" width="2.4" height="2.7" class="c"></rect>
-<rect x="896.4" y="568.4" width="2.4" height="2.7" class="asm"></rect>
-<rect x="896.4" y="571.1" width="2.4" height="2.7" class="asm"></rect>
+<rect x="896.4" y="568.4" width="2.4" height="2.7" class="c"></rect>
+<rect x="896.4" y="571.1" width="2.4" height="2.7" class="c"></rect>
 <rect x="898.7" y="557.8" width="2.6" height="2.4" class="c"></rect>
 <rect x="901.3" y="557.8" width="2.6" height="2.4" class="c"></rect>
 <rect x="903.9" y="557.8" width="2.6" height="2.4" class="c"></rect>
 <rect x="906.5" y="557.8" width="2.6" height="2.4" class="asm"></rect>
 <rect x="909.1" y="557.8" width="1.9" height="2.4" class="c"></rect>
 <rect x="911.1" y="557.8" width="1.9" height="2.4" class="asm"></rect>
-<rect x="898.7" y="560.2" width="2.1" height="2.3" class="asm"></rect>
-<rect x="898.7" y="562.4" width="2.1" height="2.3" class="asm"></rect>
+<rect x="898.7" y="560.2" width="2.1" height="2.3" class="c"></rect>
+<rect x="898.7" y="562.4" width="2.1" height="2.3" class="c"></rect>
 <rect x="898.7" y="564.7" width="2.1" height="2.3" class="c"></rect>
 <rect x="898.7" y="567.0" width="2.1" height="2.3" class="c"></rect>
 <rect x="898.7" y="569.2" width="2.1" height="2.3" class="c"></rect>
 <rect x="898.7" y="571.5" width="2.1" height="2.3" class="c"></rect>
-<rect x="900.8" y="560.2" width="2.3" height="2.1" class="asm"></rect>
+<rect x="900.8" y="560.2" width="2.3" height="2.1" class="c"></rect>
 <rect x="903.1" y="560.2" width="2.3" height="2.1" class="c"></rect>
 <rect x="905.4" y="560.2" width="1.5" height="2.1" class="c"></rect>
 <rect x="906.9" y="560.2" width="1.5" height="2.1" class="c"></rect>
@@ -9883,8 +9883,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="781.44" height="30" fill="#3fa35a"/>
-<rect x="809.44" y="746" width="243.09" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="783.19" height="30" fill="#3fa35a"/>
+<rect x="811.19" y="746" width="241.34" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>
