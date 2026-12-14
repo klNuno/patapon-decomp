@@ -6,9 +6,9 @@
 <rect width="1200" height="820" rx="16" fill="#1a1a19"/>
 <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
 <text x="28" y="44" font-size="25" font-weight="700" fill="#f0efec">Patapon (PSP, UCES-00995) · decompilation</text>
-<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · a7f4e09a + edits · 9,786 game functions, 1,717,912 code bytes</text>
+<text x="28" y="72" font-size="14" fill="#c3c2b7">BOOT.BIN rebuilt byte for byte · 6e8d6394 + edits · 9,786 game functions, 1,717,912 code bytes</text>
 <text x="1172" y="44" text-anchor="end" font-size="30" font-weight="700" fill="#f0efec">75.4% in C · 0.0% read</text>
-<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,904 of 9,786 functions are C</text>
+<text x="1172" y="72" text-anchor="end" font-size="14" fill="#c3c2b7">8,906 of 9,786 functions are C</text>
 <rect x="28" y="92" width="12" height="12" rx="2" fill="#4a4f57"/>
 <text x="47" y="103" font-size="14" fill="#f0efec">Assembly 24.6%</text>
 <rect x="179.39999999999998" y="92" width="12" height="12" rx="2" fill="#3fa35a"/>
@@ -8213,7 +8213,7 @@
 <rect x="986.2" y="471.9" width="7.4" height="7.0" class="c"><title>func_088B489C 132 B, C, names left to find</title></rect>
 <rect x="986.2" y="478.8" width="7.4" height="6.7" class="c"><title>func_088B2160 128 B, C, names left to find</title></rect>
 <rect x="986.2" y="485.6" width="7.4" height="6.7" class="c"><title>func_088B21E0 128 B, C, names left to find</title></rect>
-<rect x="993.6" y="436.1" width="7.2" height="6.7" class="asm"><title>func_088B2A14 124 B, Assembly</title></rect>
+<rect x="993.6" y="436.1" width="7.2" height="6.7" class="c"><title>func_088B2A14 124 B, C, names left to find</title></rect>
 <rect x="1000.8" y="436.1" width="7.2" height="6.7" class="c"><title>func_088B932C 124 B, C, names left to find</title></rect>
 <rect x="1008.1" y="436.1" width="7.2" height="6.7" class="c"><title>func_088BFBBC 124 B, C, names left to find</title></rect>
 <rect x="1015.3" y="436.1" width="7.2" height="6.7" class="c"><title>func_088BFC38 124 B, C, names left to find</title></rect>
@@ -8225,7 +8225,7 @@
 <rect x="1006.4" y="442.8" width="6.3" height="7.0" class="c"><title>func_088BBFCC 112 B, C, names left to find</title></rect>
 <rect x="1012.7" y="442.8" width="6.3" height="7.0" class="c"><title>func_088BCE24 112 B, C, names left to find</title></rect>
 <rect x="1019.0" y="442.8" width="6.1" height="7.0" class="c"><title>func_088B2588 108 B, C, names left to find</title></rect>
-<rect x="1025.1" y="442.8" width="6.1" height="7.0" class="asm"><title>func_088B2934 108 B, Assembly</title></rect>
+<rect x="1025.1" y="442.8" width="6.1" height="7.0" class="c"><title>func_088B2934 108 B, C, names left to find</title></rect>
 <rect x="1031.1" y="442.8" width="6.1" height="7.0" class="c"><title>func_088B4788 108 B, C, names left to find</title></rect>
 <rect x="1037.2" y="442.8" width="5.8" height="7.0" class="c"><title>func_088B3BD0 104 B, C, names left to find</title></rect>
 <rect x="993.6" y="449.8" width="6.5" height="6.3" class="c"><title>func_088B4710 104 B, C, names left to find</title></rect>
@@ -9883,8 +9883,8 @@
 <rect x="918.0" y="607.6" width="90" height="21" rx="4" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="925.0" y="622.6" font-size="12.5" fill="#f0efec">0x08850000</text>
 <text x="28" y="737" font-size="13" fill="#c3c2b7">All the code of BOOT.BIN</text>
-<rect x="28.00" y="746" width="772.83" height="30" fill="#3fa35a"/>
-<rect x="800.83" y="746" width="251.70" height="30" fill="#4a4f57"/>
+<rect x="28.00" y="746" width="772.97" height="30" fill="#3fa35a"/>
+<rect x="800.97" y="746" width="251.57" height="30" fill="#4a4f57"/>
 <rect x="34" y="751" width="214" height="20" rx="3" fill="#1a1a19" fill-opacity="0.82"/>
 <text x="41" y="766" font-size="13" fill="#f0efec">Game code 90%: mapped above</text>
 <rect x="1056.53" y="746" width="115.47" height="30" rx="4" fill="url(#hatch)"><title>Sony libraries, 0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF</title></rect>

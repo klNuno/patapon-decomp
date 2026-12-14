@@ -401,7 +401,7 @@ Work files go to `build/fmatch/<FUNC>/`. m2c has no MIPS Metrowerks mode, so its
 | Path | What it holds |
 |---|---|
 | [`src/f/`](../src/f) | Matched units, one file per unit named after its first function (6,503 `.c`, 2,379 `.cpp`) |
-| [`src/gcc/`](../src/gcc) | Matched psp-gcc units of the text conversion library, same naming (22 `.c`) |
+| [`src/gcc/`](../src/gcc) | Matched psp-gcc units of the text conversion library, same naming (24 `.c`) |
 | [`include/`](../include) | Shared types (`common.h`), the `INCLUDE_ASM` macros and assembler includes |
 | [`config/UCES-00995/`](../config/UCES-00995) | splat config, symbol addresses, the list of every function, jump tables, target SHA-1 |
 | [`config/VERSION`](../config/VERSION) | Serial of the dump being built |
