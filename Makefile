@@ -40,6 +40,15 @@ MWCCFLAGS ?= -c -nostdinc -Iinclude -O4,p
 # tail call `j`; most game code has no tail calls. Their .exceptix tables are dropped by the link (/DISCARD/ in boot.ld).
 # A unit built with exceptions off sets MWCCFLAGS_<unit> = -Cpp_exceptions off.
 MWCCPPFLAGS ?= -Cpp_exceptions on
+# Sony psp-gcc 3.3.3 (kit 1.7.1), a 32-bit x86 cc1 run by i386-run, builds the units in src/gcc/: the text conversion
+# library at 0x088B2934 was built with GCC at -O3 -G0, not with Metrowerks. cc1 writes assembly that the project's as
+# turns into an object; the sections GCC adds for its own tools (.reginfo, .pdr, .mdebug, .comment) are removed so only
+# .text and .rodata reach the link. The retail code has `addu rd,rs,zero` for GCC's `move`, which the current as
+# writes as `or`: the rule spells it out first.
+GCC_KIT   ?= psp-gcc-1.7.1
+GCC_CC1   := tools/bin/i386-run $(firstword $(wildcard tools/compilers/$(GCC_KIT)/lib/gcc-lib/psp/*/cc1))
+GCCFLAGS  ?= -quiet -nostdinc -Iinclude -O3 -G0
+GCC_STRIP := -R .reginfo -R .pdr -R .comment -R .gnu.attributes -R .MIPS.abiflags -R .mdebug.eabi32 -R .gcc_compiled_long32
 LDSCRIPT := $(BUILD)/boot.ld
 UNDEF    := $(BUILD)/undefined_syms_auto.txt $(BUILD)/undefined_funcs_auto.txt
 
@@ -105,6 +114,13 @@ $(BUILD)/boot.elf: $(OBJS) $(LDSCRIPT) $(UNDEF)
 $(BUILD)/src/%.c.o: src/%.c $(wildcard include/*.h) Makefile
 	@mkdir -p $(@D)
 	$(MWCC) $(MWCCFLAGS) $(MWCCFLAGS_$(*F)) -o $@ $<
+
+$(BUILD)/src/gcc/%.c.o: src/gcc/%.c $(wildcard include/*.h) Makefile
+	@mkdir -p $(@D)
+	$(GCC_CC1) $(GCCFLAGS) $(GCCFLAGS_$(*F)) -o $(@:.o=.s) $<
+	sed -i -E 's/^\tmove\t([^,]+),(.+)$$/\taddu\t\1,\2,$$0/' $(@:.o=.s)
+	$(AS) $(ASFLAGS) -o $@ $(@:.o=.s)
+	$(OBJCOPY) $(GCC_STRIP) $@
 
 $(BUILD)/src/%.cpp.o: src/%.cpp $(wildcard include/*.h) Makefile
 	@mkdir -p $(@D)

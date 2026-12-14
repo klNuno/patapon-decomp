@@ -11,6 +11,7 @@ flowchart TD
     ext -->|"SHA-1 checked against config/"| orig["orig/UCES-00995/BOOT.BIN"]
     orig -->|"splat, config/UCES-00995/splat.boot.yaml"| asm["asm/UCES-00995/ and build/UCES-00995/boot.ld"]
     src["src/f/*.c and *.cpp"] -->|"mwccpsp under wibo"| obj["objects, one .text section per function"]
+    gsrc["src/gcc/*.c"] -->|"psp-gcc cc1, then GNU as"| obj
     asm -->|"GNU as, -march=allegrex"| obj
     obj -->|"ld with boot.ld, then objcopy -O binary"| out["build/UCES-00995/BOOT.BIN"]
     out -->|"make check"| sha{"SHA-1 equal to config/UCES-00995/BOOT.BIN.sha1?"}
@@ -35,8 +36,11 @@ flowchart TD
 | Flags | `-c -nostdinc -Iinclude -O4,p` |
 | C++ units | `-Cpp_exceptions on`, the compiler's default; their `.exceptix` tables are dropped at link time |
 | Per-unit override | `MWCCFLAGS_<unit file name>` in the Makefile |
+| GCC units | `src/gcc/`: Sony psp-gcc 3.3.3 (kit `psp-gcc-1.7.1`, `GCC_KIT`), `cc1 -quiet -nostdinc -Iinclude -O3 -G0` run by `tools/bin/i386-run`, per-unit `GCCFLAGS_<unit file name>` |
 
 `-O4,p` is the optimisation level of the game's runtime (loop rotation with branch-likely). The linker, not the compiler, writes the `MW MIPS C Compiler (2.4.1.01)` string found in the retail `.comment` section. Sony's library code (0x08820000-0x08826FFF, 0x08829000-0x0884DFFF and 0x08854000-0x08857FFF) was built with another compiler and stays in assembly.
+
+The text conversion library at 0x088B2934-0x088B36AB (UTF-8, UTF-16 and Shift JIS readers, writers and string converters) is GCC code inside the game's range: saved registers in GCC's order, `seb`/`seh`, sign tests with `srl`/`xori`. Its functions match psp-gcc 3.3.3 at `-O3 -G0` and no other level (`-O2`, `-Os` and `-O1` differ). The retail code writes GCC's `move` as `addu rd,rs,zero` while today's GNU as writes `or`, so the Makefile rewrites `move` in cc1's output before assembling, and strips GCC's extra sections (`.reginfo`, `.pdr`, `.mdebug`, `.comment`). The kit's cc1 never emits `ext`/`ins`, so the three functions of the block that use them (0x088B2CC8, 0x088B3444, 0x088B3504) stay in assembly. GCC inlined some of the library's calls into the callers: 0x088B34D4 into 0x088B29A0, 0x088B3654 into 0x088B2F24 and 0x088B3218, 0x088B368C into 0x088B3034 and 0x088B3120. Those units keep a `static inline` copy of the callee; the other calls stay `jal`. GCC 3.3 lays out stack slots for address-taken locals in the order it first expands `&x`, and it expands a `for` condition after the loop body, which is how the string converters' slots come out in the retail order. `tools/fmatch.py diff --gcc` and `tools/integrate.py --gcc` run the same steps for one function.
 
 The member function relays use the compiler's `#pragma exceptions off` inside their own files. For example, [the tip update](../src/f/func_08916DD0.cpp) ends in a jump to `__ptmf_scall` with the receiver load in the delay slot. With exceptions on, build 219 emits a stack frame and a call instead. The [two callback layouts](../include/callback_08916DD0.h) each occupy 20 bytes on the PSP. A host compiler can use a different size for a member function pointer.
 
@@ -374,7 +378,7 @@ Work files go to `build/fmatch/<FUNC>/`. m2c has no MIPS Metrowerks mode, so its
 
 ## Rules for source files
 
-- One unit per file in `src/f/`, named after its first function. A unit may hold several contiguous functions, in address order.
+- One unit per file in `src/f/` (Metrowerks) or `src/gcc/` (psp-gcc), named after its first function. A unit may hold several contiguous functions, in address order.
 - No inline assembly and no forced registers in C or C++ files. Only `include/include_asm.h` uses `__asm__`, for the `INCLUDE_ASM` macros.
 - Names not yet chosen keep their generated form: `func_XXXXXXXX` for functions, `D_XXXXXXXX` for globals, `unk_` for fields. The [progress map](progress/treemap.svg) counts them.
 
@@ -396,7 +400,8 @@ Work files go to `build/fmatch/<FUNC>/`. m2c has no MIPS Metrowerks mode, so its
 
 | Path | What it holds |
 |---|---|
-| [`src/f/`](../src/f) | Matched units, one file per unit named after its first function (6,333 `.c`, 2,131 `.cpp`) |
+| [`src/f/`](../src/f) | Matched units, one file per unit named after its first function (6,503 `.c`, 2,379 `.cpp`) |
+| [`src/gcc/`](../src/gcc) | Matched psp-gcc units of the text conversion library, same naming (22 `.c`) |
 | [`include/`](../include) | Shared types (`common.h`), the `INCLUDE_ASM` macros and assembler includes |
 | [`config/UCES-00995/`](../config/UCES-00995) | splat config, symbol addresses, the list of every function, jump tables, target SHA-1 |
 | [`config/VERSION`](../config/VERSION) | Serial of the dump being built |

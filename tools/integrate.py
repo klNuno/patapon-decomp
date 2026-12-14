@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: MIT
 """Put matched C files into the build: src/f/<FUNC>.c plus a `c` subsegment in the splat config.
 
-  tools/integrate.py FILE.c [FILE.c ...] [--no-check]
+  tools/integrate.py FILE.c [FILE.c ...] [--no-check] [--gcc]
       Each FILE.c (or .cpp) defines one function FUNC. Runtime units keep the address-based file name
       and export the name used by the compiler in symbol_addrs.boot.txt. The file is checked with
       `fmatch.py diff` first (skip a non-match), copied to src/f/FUNC.c, and the text subsegments of
       config/<VERSION>/splat.boot.yaml are rewritten: one `[off, c, f/FUNC]` per C unit, asm chunks
-      `text_<VRAM>` between them. Then run `make split` and `make check`.
+      `text_<VRAM>` between them. Then run `make split` and `make check`. --gcc checks with psp-gcc and
+      copies to src/gcc/FUNC.c instead (the Makefile builds that folder with GCC).
   tools/integrate.py --rebuild-yaml
       Rewrite the subsegment block from the units already in src/ (after removing one by hand).
 
@@ -127,6 +128,7 @@ def main():
     p.add_argument("files", nargs="*")
     p.add_argument("--no-check", action="store_true", help="skip the fmatch gate")
     p.add_argument("--rebuild-yaml", action="store_true")
+    p.add_argument("--gcc", action="store_true", help="a psp-gcc unit: check with fmatch --gcc, copy to src/gcc/")
     a = p.parse_args()
     table = functions()
     names = {n for _, _, n in table}
@@ -136,18 +138,24 @@ def main():
         if func not in names:
             print(f"skip {f}: {func} is not a function of functions.tsv")
             continue
-        dst = os.path.join(ROOT, "src/f", func + ext)
-        if os.path.exists(dst):
-            print(f"skip {f}: {os.path.relpath(dst, ROOT)} exists")
+        folder = "gcc" if a.gcc else "f"
+        if a.gcc and ext != ".c":
+            print(f"skip {f}: GCC units are C")
+            continue
+        dst = os.path.join(ROOT, "src", folder, func + ext)
+        other = [os.path.join(ROOT, "src", d, func + e) for d in ("f", "gcc") for e in (".c", ".cpp")]
+        if any(os.path.exists(o) for o in other):
+            print(f"skip {f}: {func} already has a unit in src/")
             continue
         if not a.no_check:
             r = subprocess.run([os.path.join(ROOT, ".venv/bin/python"), "-I", os.path.join(ROOT, "tools/fmatch.py"),
-                                "diff", func, os.path.abspath(f)], cwd=ROOT, capture_output=True, text=True)
+                                "diff", func, os.path.abspath(f)] + (["--gcc"] if a.gcc else []),
+                               cwd=ROOT, capture_output=True, text=True)
             if r.returncode:
                 print(f"skip {f}: {r.stdout.splitlines()[0] if r.stdout else r.stderr.strip()}")
                 continue
             if m := re.search(r"jump tables (0x[0-9a-f]+) (0x[0-9a-f]+)", r.stdout):
-                add_jump_table("f/" + func, int(m.group(1), 16), int(m.group(2), 16))
+                add_jump_table(folder + "/" + func, int(m.group(1), 16), int(m.group(2), 16))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(f, dst)
         added.append(func)

@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MIT
 """Match one function in isolation, built exactly like the game (compiler and flags come from the Makefile).
 
-  tools/fmatch.py diff FUNC FILE.c [--flags "-O4,p"] [--kit mwccpsp_3.0.1_219]
+  tools/fmatch.py diff FUNC FILE.c [--flags "-O4,p"] [--kit mwccpsp_3.0.1_219] [--gcc]
       Compile FILE.c, link its .text at FUNC's address (every func_/D_/jtbl_ symbol at the address in its
       name), compare the bytes with the retail BOOT.BIN. Prints "MATCH FUNC 100%" (exit 0) or the percent
       and the rows side by side, differing rows marked "!!" (exit 1). A compile error or a C file that
-      defines data prints the reason (exit 2).
+      defines data prints the reason (exit 2). --gcc builds it with psp-gcc as the Makefile builds src/gcc/.
   tools/fmatch.py asm FUNC     the original asm of FUNC (splat text, labels and %hi/%lo kept)
   tools/fmatch.py m2c FUNC     first-pass C from m2c (mipsel, gcc style: m2c has no MIPS Metrowerks mode)
   tools/fmatch.py decls FUNC   declarations already in src/ for the func_ and D_ symbols FUNC's asm uses
@@ -154,10 +154,29 @@ def cmd_diff(a):
         flags = re.sub(r"-O\S*", a.flags, flags)
     if a.file.endswith(".cpp"):
         flags += " " + make_var("MWCCPPFLAGS")
+    # per-unit settings of the Makefile (MWCCFLAGS_<unit>, GCCFLAGS_<unit>): a unit is named after its first function
+    unit = a.func
+    flags += " " + make_var(f"MWCCFLAGS_{unit}")
     for f in (obj, elf, raw):
         if os.path.exists(f):
             os.remove(f)
-    r = run(mwcc.split() + flags.split() + ["-o", obj, os.path.abspath(a.file)])
+    if a.gcc:
+        # the src/gcc/ rule of the Makefile: cc1, then the project's as, then strip GCC's own sections
+        gflags = make_var("GCCFLAGS")
+        if a.flags:
+            gflags = re.sub(r"-O\S*", lambda m: a.flags, gflags)
+        gflags += " " + make_var(f"GCCFLAGS_{unit}")
+        asm = os.path.join(work, "cand.s")
+        r = run(make_var("GCC_CC1").split() + gflags.split() + ["-o", asm, os.path.abspath(a.file)])
+        if not r.returncode:
+            # as the Makefile's sed: the retail code has addu for GCC's move, the current as writes or
+            text = Path(asm).read_text()
+            Path(asm).write_text(re.sub(r"(?m)^\tmove\t([^,]+),(.+)$", r"\taddu\t\1,\2,$0", text))
+            r = run(make_var("AS").split() + make_var("ASFLAGS").split() + ["-o", obj, asm])
+        if not r.returncode:
+            r = run(make_var("OBJCOPY").split() + make_var("GCC_STRIP").split() + [obj])
+    else:
+        r = run(mwcc.split() + flags.split() + ["-o", obj, os.path.abspath(a.file)])
     if r.returncode or not os.path.exists(obj):
         print(r.stdout + r.stderr)
         sys.exit(2)
@@ -307,6 +326,8 @@ def main():
     d.add_argument("func")
     d.add_argument("file")
     d.add_argument("--flags", help="replace the -O option of MWCCFLAGS (e.g. -O4,s or -O3)")
+    d.add_argument("--gcc", action="store_true",
+                   help="build with psp-gcc like the src/gcc/ units (GCCFLAGS of the Makefile) instead of Metrowerks")
     d.add_argument("--kit", help="another compiler kit in tools/compilers/ (e.g. mwccpsp_3.0.1_180)")
     for name in ("asm", "m2c", "decls"):
         sub.add_parser(name).add_argument("func")
