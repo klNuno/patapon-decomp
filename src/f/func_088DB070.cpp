@@ -191,7 +191,7 @@ extern u8 D_08A46340[];
 extern u8 D_08A46410[];
 
 void func_0880416C(void *);
-void func_08852758(void *, s32);
+void *func_08852758(void *, s16);
 void func_08865F78(void *, s32);
 void func_08870834(void *, s32);
 void func_08871248(void *, s32);
