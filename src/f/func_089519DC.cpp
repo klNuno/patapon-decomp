@@ -26,7 +26,7 @@ typedef struct {
 } T;
 
 void func_08879610(void *, s32);
-P_08956380 *func_0888AA78(P_08956380 *, s32, s32, s32, s32, s32, f32);
+P_08956380 *func_0888AA78(P_08956380 *, s32, s32, f32, s32, s32, s32);
 void func_0887A12C(void *, s32);
 void func_088A3A88(void *, P_08956380 *);
 void func_088A3B14(void *, P_08956380 *);
@@ -55,7 +55,7 @@ void func_089519DC(T *arg0, s32 arg1, s32 arg2) {
     b = (u8)b;
     c = arg2 != 0 ? 0x10 : 0;
     b |= c;
-    func_0888AA78(&p, 0, b, a, a, -1, 0.0f);
+    func_0888AA78(&p, 0, b, 0.0f, a, a, -1);
     func_088A3B14(arg0->unk_25CC, &p);
     func_088A3A88(arg0->unk_25CC, &p);
     func_0887A12C(arg0->unk_B90, 0);

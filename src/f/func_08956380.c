@@ -17,7 +17,7 @@ typedef struct {
     u8 unk_2217D;
 } Obj_08956380;
 
-P_08956380 *func_0888AA78(P_08956380 *, s32, s32, s32, s32, s32, f32);
+P_08956380 *func_0888AA78(P_08956380 *, s32, s32, f32, s32, s32, s32);
 void func_088A3A88(void *, P_08956380 *);
 void func_088A3B14(void *, P_08956380 *);
 void func_08957878(Obj_08956380 *);
@@ -32,7 +32,7 @@ void func_08956380(Obj_08956380 *arg0, u8 arg1, s32 arg2) {
     }
     if (arg2 != 0) {
         func_08957878(arg0);
-        func_0888AA78(&p, 0, 1, 0, 0, -1, 0.0f);
+        func_0888AA78(&p, 0, 1, 0.0f, 0, 0, -1);
         func_088A3B14(arg0->unk_431C, &p);
         func_088A3A88(arg0->unk_431C, &p);
     }

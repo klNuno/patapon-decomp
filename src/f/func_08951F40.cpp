@@ -91,7 +91,7 @@ void func_08878864(s32, s32, s32, f32, f32, f32);
 void func_08879610(void *, s32);
 void func_0887A12C(void *, s32);
 char *func_0888AA58(char *);
-P_08956380 *func_0888AA78(P_08956380 *, s32, s32, s32, s32, s32, f32);
+P_08956380 *func_0888AA78(P_08956380 *, s32, s32, f32, s32, s32, s32);
 void func_088A3A88(void *, P_08956380 *);
 void func_088A3B14(void *, P_08956380 *);
 f32 func_0894B664(s32);
@@ -159,7 +159,7 @@ void func_08951F40(T *arg0, A *arg1) {
         ret = arg1->unk_34;
         s32 temp2 = func_089525B4((s32 *)arg0);
         if (ret != -1) {
-            func_0888AA78(&a, (s32)arg1, arg0->unk_1E0, 0, 0, -1, 1.0f);
+            func_0888AA78(&a, (s32)arg1, arg0->unk_1E0, 1.0f, 0, 0, -1);
             func_088A3B14(arg0->unk_25CC, &a);
             func_0887A12C(arg0->unk_B90, 1);
         } else {

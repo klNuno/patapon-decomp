@@ -40,7 +40,7 @@ typedef struct {
 } S;
 
 void func_08879610(void *, s32);
-P *func_0888AA78(P *, s32, s32, s32, s32, s32, f32);
+P *func_0888AA78(P *, s32, s32, f32, s32, s32, s32);
 void func_088A39FC(void *, P *);
 void func_0894BD6C(s32);
 void func_0894CF90(f32, void *);
@@ -68,7 +68,7 @@ void func_08951AF8(S *arg0) {
         func_0894CF90(0.2f, arg0->unk_1C);
         func_0894BD6C(arg0->unk_18);
         func_08879610(arg0->unk_30C, 0);
-        func_088A39FC(arg0->unk_25CC, func_0888AA78(&p, 0, 2, 0, -1, -1, 0.0f));
+        func_088A39FC(arg0->unk_25CC, func_0888AA78(&p, 0, 2, 0.0f, 0, -1, -1));
         func_0894D050(arg0->unk_1C);
         arg0->unk_25F4 = 0;
     }
